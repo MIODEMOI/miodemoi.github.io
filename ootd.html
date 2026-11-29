@@ -169,7 +169,7 @@ const sbGet=async(code,app)=>{
   const r=await fetch(u,{headers:{apikey:SBKEY,authorization:'Bearer '+SBKEY}});
   return await r.text();
 };
-const shopKey=x=>String(x.img||x.url||((+x.round||0)+'|'+(x.name||''))).slice(0,500);
+const shopKey=x=>String(x.img||x.url||((+x.round||0)+'|'+(x.name||x.brand||''))).slice(0,500);   // 서버 shop_key 와 같은 식 (이름이 비면 브랜드)
 let BOUGHT=new Set();
 function loadBought(){BOUGHT=new Set(D.bought||[])}
 /* 정리 시점 = SQL과 같은 규칙: 매일 04:00 KST에 (오늘 - 3개월, 월말 보정) >= added 이면 삭제 */
@@ -335,7 +335,7 @@ function shopList(){
   $('shop').innerHTML=(HB?`<p class="buyhint">구입했거나 구입할 옷에 체크해 주세요. <b>${nb}/${L.length}</b><br>${EXEMPT()?'':`<small>체크하지 않은 옷은 미구입으로 표시되고, 리스트에 올린 날부터 3개월이 지나면 그 옷이 들어간 코디와 함께 정리돼요.</small>`}</p>`:'')+rounds.map(r=>`${rounds.length>1||r?`<p class="shop-r">${r?r+'회차 쇼핑':'추천'}${r===rounds[0]?' · 최근':''}</p>`:''}`+L.filter(x=>(+x.round||0)===r).map(x=>{const its=(x.items||[]).map(id=>[id,D.items[id]]).filter(y=>y[1]);
     const bk=shopKey(x),on=BOUGHT.has(bk),zN=shSz(x.note);return `<div class="card sh${on?' got':''}"><div style="display:flex;align-items:center;gap:8px">${x.cat?`<div class="tags" style="flex:1;margin:0"><span>${esc(x.cat)}</span></div>`:'<span style="flex:1"></span>'}${HB?`${on?'':`<span class="nobuy">미구입${dLeft(x.added)}</span>`}<button class="buy${on?' on':''}" data-bk="${esc(bk)}">${on?'✓ 구입 · 구입 예정':'구입 체크'}</button>`:''}</div>
     ${its.length?`<div class="sh-row">${its.map(([id,i])=>`<button class="sh-it" data-id="${esc(id)}"><img src="${esc(i.img)}" alt="" loading="lazy" referrerpolicy="no-referrer"><span>${esc(i.name)}</span></button>`).join('')}</div>`:''}
-    ${(x.img||x.img2)?`<img class="shimg" src="${esc(x.img||x.img2)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:''}${x.name?`<b style="display:block;margin-top:4px">${esc(x.name)}</b>`:''}${szTag(x.season)}
+    ${(x.img||x.img2)?`<img class="shimg" src="${esc(x.img||x.img2)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:''}${x.brand?`<b style="display:block;margin-top:4px">${esc(x.brand)}</b>${x.name?`<span style="display:block;font-size:13.5px;color:var(--muted)">${esc(x.name)}</span>`:''}`:(x.name?`<b style="display:block;margin-top:4px">${esc(x.name)}</b>`:'')}${szTag(x.season)}
     ${zN.sz?`<span class="sh-sz">사이즈 ${esc(zN.sz)}</span>`:''}
     ${zN.body?`<p class="sh-note">${esc(zN.body)}</p>`:''}
     ${x.url?`<a class="btn ghost sm" href="${esc(x.url)}" target="_blank" rel="noopener">상품 페이지 보기 →</a>`:''}</div>`}).join('')).join('');
