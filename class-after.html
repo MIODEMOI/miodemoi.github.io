@@ -45,7 +45,8 @@ p{margin:0;text-wrap:pretty}
 button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 button{font:inherit;font-weight:700;font-size:15px;border:0;border-radius:12px;padding:13px 16px;cursor:pointer;background:var(--fg);color:var(--bg)}
 .done{font-size:14px;color:var(--accent);min-height:1.2em}
-pre{white-space:pre-wrap;word-break:keep-all;overflow-wrap:break-word;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px;margin:0;font-family:var(--body);font-size:14px;line-height:1.6;max-height:280px;overflow:auto}
+/* the prompt is the whole point of this page: show it in full, no inner scroll box */
+pre{white-space:pre-wrap;word-break:keep-all;overflow-wrap:break-word;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px;margin:0;font-family:var(--body);font-size:14px;line-height:1.6}
 .review{background:var(--accent-soft);border-color:var(--accent)}
 .small{font-size:13px;color:var(--muted);text-wrap:pretty}
 footer{font-size:13px;color:var(--muted);text-align:center;text-wrap:balance}
@@ -61,7 +62,7 @@ footer{font-size:13px;color:var(--muted);text-align:center;text-wrap:balance}
 </header>
 
 <section id="after">
-  <div class="when">수업 후</div>
+  <div class="when">녹음 정리</div>
   <h2>녹음을 부위별 노트와 5분&nbsp;메이크업&nbsp;루틴으로 정리하기</h2>
   <div class="card">
     <p><b>ChatGPT · Gemini · Claude</b> 중 편한 앱에 <b>녹음을 문서로 바꾼 내용</b>을 붙여 넣고, 아래&nbsp;문장을 같이 보내 주세요.</p>
