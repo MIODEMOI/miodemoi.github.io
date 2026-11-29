@@ -233,11 +233,15 @@ function coverAssign(P){
     if(M[u]==null||put(M[u],seen)){M[u]=i;C[i]=u;return true}}
     return false};
   cand.map((a,i)=>i).sort((a,b)=>cand[a].length-cand[b].length).forEach(i=>{if(!put(i,new Set()))C[i]=null});
-  const use={};C.forEach(u=>{if(u)use[u]=(use[u]||0)+1});
+  const use={},pos={};C.forEach((u,i)=>{if(!u)return;use[u]=(use[u]||0)+1;(pos[u]=pos[u]||[]).push(i)});
   P.forEach((o,i)=>{if(C[i])return;const a=cand[i];if(!a.length)return;
     let low=Infinity;a.forEach(u=>{const n=use[u]||0;if(n<low)low=n});
-    const pick=a.filter(u=>(use[u]||0)===low);const u=pick[Math.floor(Math.random()*pick.length)];
-    C[i]=u;use[u]=(use[u]||0)+1});
+    let pick=a.filter(u=>(use[u]||0)===low);
+    if(pick.length>1){/* 같은 사진을 다시 써야 할 때는 이미 쓴 페이지에서 가장 먼 사진을 골라, 겹친 표지가 나란히 보이지 않게 */
+      const far=u=>{const p=pos[u];return p&&p.length?Math.min.apply(null,p.map(x=>Math.abs(x-i))):1e6};
+      const best=Math.max.apply(null,pick.map(far));pick=pick.filter(u=>far(u)===best)}
+    const u=pick[Math.floor(Math.random()*pick.length)];
+    C[i]=u;use[u]=(use[u]||0)+1;(pos[u]=pos[u]||[]).push(i)});
   return C}
 const rnd=i=>i.round!=null?+i.round:(/구매|새|new/i.test(i.own||'')?1:0);
 let LATEST=0;
