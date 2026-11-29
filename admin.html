@@ -595,7 +595,7 @@ function shopInit(d){const sp=d.shopper||{};S.shopOn=!!d.shopper;S.pub=d.shopper
 const maxRound=()=>S.sp.book.concat(S.sp.shop).reduce((m,x)=>Math.max(m,+x.round||0),0);
 const rounds=()=>Array.from({length:Math.max(10,maxRound()+1)},(_,k)=>String(k+1));
 const busyTag='<span class="up" style="position:absolute;inset:0;display:grid;place-items:center;background:rgba(255,255,255,.7);font-weight:700;color:#2f3d86;font-size:12px">올리는 중</span>';
-const cutTag='<span class="up" style="position:absolute;inset:0;display:grid;place-items:center;background:rgba(255,255,255,.78);font-weight:700;color:#2f3d86;font-size:12px;text-align:center;line-height:1.3">배경 제거 중…</span>';
+const cutTag='<span class="up" style="position:absolute;inset:0;display:grid;place-items:center;background:rgba(255,255,255,.93);font-weight:700;color:#2f3d86;font-size:12px;text-align:center;line-height:1.3">배경 제거 중…</span>';
 const inShop=(u,x)=>!!u&&(u===x.img||(!!x.img2&&u===x.img2));const coPic=x=>x.img2?{img:x.img2,local:x.local2}:{img:x.img,local:x.local};/* 코디(스타일링북)에는 2번 단면 사진 우선 */
 function renderShop(){
   $('shopBody').hidden=!S.shopOn;$('pubRow').hidden=$('pubHint').hidden=!S.shopOn;const rs=rounds();
