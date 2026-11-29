@@ -83,8 +83,18 @@ const code=new URLSearchParams(location.search).get('c')||'';
 const $=id=>document.getElementById(id);
 const SZN=['봄','여름','가을','겨울'];const szs=a=>(a&&a.length)?(a.length===4?'사계절':SZN.filter(z=>a.includes(z)).join(' · ')):'';
 const SHORT=n=>String(n||'').replace(/\[[^\]]*\]|\([^)]*\)|_[A-Z0-9]+$|\b\d{4,}\b/g,' ').replace(/\s+/g,' ').trim();
-function mkKeys(P,S){const UC={},NM={};P.forEach(o=>new Set(o.photos).forEach(u=>UC[u]=(UC[u]||0)+1));(S||[]).forEach(x=>{if(x.name){if(x.img)NM[x.img]=SHORT(x.name);if(x.img2)NM[x.img2]=SHORT(x.name)}});
-  const ord=ph=>ph.slice().sort((a,b)=>(UC[a]||0)-(UC[b]||0));const keys=o=>ord(o.photos).map(u=>NM[u]).filter(Boolean).slice(0,2);return {ord,keys}}
+/* 아이템 순서는 입는 순서대로: 이너 → 셔츠 → 팬츠 → 아우터 → 신발 → 가방 → 소품/액세서리 (스커트·원피스는 팬츠 자리) */
+const CARD={이너:10,셔츠:20,팬츠:30,스커트:30,원피스:35,아우터:40,신발:50,가방:60,소품:70,액세서리:80};
+const CALIAS={상의:'이너',하의:'팬츠',바지:'팬츠',슬랙스:'팬츠',청바지:'팬츠',자켓:'아우터',재킷:'아우터',코트:'아우터',패딩:'아우터',악세사리:'액세서리',액세사리:'액세서리',양말:'소품'};
+const CKW=[[/원피스|드레스/i,35],[/스커트|치마/,30],[/팬츠|바지|슬랙스|청바지|데님|트라우저|쇼츠|반바지/,30],[/아우터|자켓|재킷|코트|패딩|점퍼|블루종|바람막이|트렌치|무스탕|MA-?1/i,40],[/티셔츠|이너|니트|블라우스|가디건|터틀넥|맨투맨|후드|나시|탑/,10],[/셔츠/,20],[/신발|부츠|스니커즈|로퍼|슈즈|샌들|힐|슬립온/,50],[/가방|백팩|토트|크로스백|클러치/,60],[/액세서리|악세사리|주얼리|목걸이|귀걸이|반지|벨트|스카프|머플러|모자|양말/,70]];
+const cRank=(cat,name)=>{let k=String(cat||'').replace(/\s+/g,'').toLowerCase();k=CALIAS[k]||k;if(CARD[k]!=null)return CARD[k];
+  const t=String(name||'');for(const re_r of CKW)if(re_r[0].test(t))return re_r[1];return 90};
+function mkKeys(P,S){const UC={},NM={},CR={};P.forEach(o=>new Set(o.photos).forEach(u=>UC[u]=(UC[u]||0)+1));
+  (S||[]).forEach(x=>{if(x.name){if(x.img)NM[x.img]=SHORT(x.name);if(x.img2)NM[x.img2]=SHORT(x.name)}
+    const r=cRank(x.cat,x.name);if(x.img)CR[x.img]=r;if(x.img2)CR[x.img2]=r});
+  /* 사진은 아이템 순서대로, 같은 카테고리 안에서는 기존처럼 덜 쓰인 사진부터 */
+  const ord=ph=>ph.map((u,i)=>({u,i})).sort((a,b)=>((CR[a.u]??90)-(CR[b.u]??90))||((UC[a.u]||0)-(UC[b.u]||0))||(a.i-b.i)).map(x=>x.u);
+  const keys=o=>ord(o.photos).map(u=>NM[u]).filter(Boolean).slice(0,2);return {ord,keys,NM,CR}}
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 /* 쇼핑 리스트 코멘트가 '사이즈 M' 첫 줄로 시작하면 사이즈 줄과 코멘트로 나눠 인쇄합니다 */
 const shNote=n=>{const t=String(n||'').trim();const m=t.match(/^사이즈[\s:：]+([A-Za-z0-9.+]{1,8})(?:\n([\s\S]*))?$/);const z=m?m[1]:'',b=m?(m[2]||'').trim():t;
