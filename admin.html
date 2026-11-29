@@ -284,7 +284,7 @@ h4.sh{margin:22px 0 8px;font-size:15px;border-top:1px solid var(--line);padding-
    </div>
    <h4 class="sh">스타일링북 <small id="bookCnt"></small></h4>
    <p class="hint" style="margin-top:0">PPT 한 장 = 한 페이지예요. 첫 사진이 대표 사진(목록 썸네일)이 되니, 그 코디만의 옷이 보이는 사진을 ★ 대표로 골라 주세요. 사진은 끌어다 놓거나, 칸을 한 번 누르고 Ctrl+V로 붙여넣어도 돼요. 사진 여러 장 + 코멘트를 넣고 상황·날씨를 고르면, 고객 앱 '오늘 코디'와 스타일링북(PDF 저장 가능)에 그대로 나와요.</p>
-   <label class="tog cutrow" style="margin:0 0 10px" title="켜 두면 2번 단면·스타일링북 사진을 올릴 때 배경을 지워 투명 PNG(최대 800px)로 저장해요"><input type="checkbox" id="autoCut" checked> 사진 올릴 때 자동 누끼 <small>2번 단면 · 스타일링북 사진</small></label>
+   <label class="tog cutrow" style="margin:0 0 10px" title="켜 두면 2번 단면·스타일링북 사진을 올릴 때 배경을 지워 투명 800×800(정사각·여백 7%)로 저장해요"><input type="checkbox" id="autoCut" checked> 사진 올릴 때 자동 누끼 <small>2번 단면 · 스타일링북 사진</small></label>
    <div id="sBook"></div>
    <button class="btn sm ghost" id="addPage" style="margin-top:10px">＋ 스타일링북 페이지 추가</button>
    <h4 class="sh">쇼핑 리스트</h4>
@@ -390,9 +390,10 @@ function resize(file,max=800){return new Promise((ok,no)=>{const u=URL.createObj
 let uploading=0;
 async function upload(file,label,cut){uploading++;upd();try{let data;if(cut){const r=await cutout(file);data=r.data;if(r.how==='none')toast('자동 누끼를 못 해서 원본 그대로 올렸어요')}else data=await resize(file);const j=await api({action:'upload',data,name:(S.name||'customer')+'_'+label,code:S.code});return {url:j.url,local:data}}finally{uploading--;upd()}}
 function upd(){$('save').disabled=uploading>0;$('save').textContent=uploading?'사진 처리 중 '+uploading:'저장하기'}
-/* ---------- 2번 사진 자동 누끼 (배경 제거 → 투명 PNG · 최대 800px) ---------- */
+/* ---------- 2번 사진 자동 누끼 (배경 제거 → 투명 PNG · 800×800 정사각 · 여백 7%) ---------- */
 const CUT_LIB='https://esm.sh/@imgly/background-removal@1.7.0?bundle';
 const CUT_QNT='https://esm.sh/upng-js@2.1.0';
+const SHOT=800, SHOT_PAD=0.07;   /* 결과 규격 800×800 · 각 변 7%(56px) 여백 */
 let cutMod=null,cutQnt=null,cutWarm=0,cutHow='';
 const autoCutPref=()=>{try{return localStorage.getItem('mio-autocut')!=='0'}catch(e){return true}};
 const autoCutSave=v=>{try{localStorage.setItem('mio-autocut',v?'1':'0')}catch(e){}};
@@ -406,19 +407,97 @@ async function cutIsClear(file){const im=await imgLoad(file);const s=Math.min(1,
   const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,w,h);const d=x.getImageData(0,0,w,h).data;
   let n=0,cl=0;for(let j=0;j<h;j++)for(let i=0;i<w;i++){if(i>1&&i<w-2&&j>1&&j<h-2)continue;n++;if(d[(j*w+i)*4+3]<24)cl++}
   return n>0&&cl/n>=0.6}
-/* 투명 PNG 는 색을 256색으로 줄여 용량을 1/3~1/5로 (앱 로딩용). 실패하면 원본 그대로 */
-async function cutSmall(dataURL){try{
+/* 알파 채널 박스 블러(분리형) — 누끼 가장자리의 점 노이즈를 지우기 위한 사전 처리 */
+function boxBlur(a,w,h,r){const t=new Float32Array(w*h),o=new Uint8Array(w*h),d=2*r+1;
+  for(let y=0;y<h;y++){const row=y*w;let s=0;for(let i=-r;i<=r;i++)s+=a[row+Math.min(w-1,Math.max(0,i))];
+    for(let x=0;x<w;x++){t[row+x]=s/d;if(x<w-1)s+=a[row+Math.min(w-1,x+r+1)]-a[row+Math.max(0,x-r)]}}
+  for(let x=0;x<w;x++){let s=0;for(let i=-r;i<=r;i++)s+=t[Math.min(h-1,Math.max(0,i))*w+x];
+    for(let y=0;y<h;y++){o[y*w+x]=s/d;if(y<h-1)s+=t[Math.min(h-1,y+r+1)*w+x]-t[Math.max(0,y-r)*w+x]}}
+  return o}
+/* 대상 마스크 — 알파>10 만 쓰면 누끼 노이즈(반투명 얼룩·점)가 경계 상자를 부풀려 옷이 작아진다.
+   축소본 알파를 흐리게 해 점 노이즈를 없앤 뒤 밝은 덩어리(연결 성분)만 남기고, 살짝 넓혀 부드러운 테두리를 만든다. */
+function cutMask(im){
+  const W=im.width,H=im.height,S=Math.min(1,640/Math.max(W,H));
+  const w=Math.max(4,Math.round(W*S)),h=Math.max(4,Math.round(H*S));
+  const c=document.createElement('canvas');c.width=w;c.height=h;
+  const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,w,h);
+  const d=x.getImageData(0,0,w,h).data,n=w*h,al=new Uint8Array(n);
+  for(let i=0;i<n;i++)al[i]=d[i*4+3];
+  const sm=boxBlur(al,w,h,2);
+  let mx=0;for(let i=0;i<n;i++)if(sm[i]>mx)mx=sm[i];
+  if(mx<8)return null;                                   /* 완전 투명 */
+  const th=Math.max(110,mx*0.55);
+  const seen=new Uint8Array(n),q=new Int32Array(n),comp=[];
+  for(let p=0;p<n;p++){
+    if(sm[p]<th||seen[p])continue;
+    let qh=0,qt=0;q[qt++]=p;seen[p]=1;
+    let x0=w,y0=h,x1=-1,y1=-1,cnt=0;const px=[];
+    while(qh<qt){const k=q[qh++],i=k%w,j=(k-i)/w;px.push(k);cnt++;
+      if(i<x0)x0=i;if(i>x1)x1=i;if(j<y0)y0=j;if(j>y1)y1=j;
+      for(let dy=-1;dy<=1;dy++){const jj=j+dy;if(jj<0||jj>=h)continue;
+        for(let dx=-1;dx<=1;dx++){const ii=i+dx;if(ii<0||ii>=w)continue;
+          const kk=jj*w+ii;if(!seen[kk]&&sm[kk]>=th){seen[kk]=1;q[qt++]=kk}}}}
+    comp.push({cnt,x0,y0,x1,y1,dens:cnt/((x1-x0+1)*(y1-y0+1)),px});
+  }
+  if(!comp.length)return null;
+  let big=0;comp.forEach(o=>{if(o.cnt>big)big=o.cnt});
+  /* 가장 큰 덩어리의 12% 이상이고 모양이 메워진(밀도 45% 이상) 덩어리만 대상으로 본다 */
+  const use=comp.filter(o=>o.cnt>=Math.max(4,big*0.12)&&o.dens>=0.45);
+  if(!use.length)return null;
+  const mk=new Uint8Array(n);
+  use.forEach(o=>{for(let i=0;i<o.px.length;i++)mk[o.px[i]]=255});
+  /* 2px 넓히고 부드럽게 — 옷 테두리의 반투명 가장자리를 잘라내지 않게 */
+  const fe=boxBlur(mk,w,h,2);
+  let bx0=w,by0=h,bx1=-1,by1=-1;
+  const mc=document.createElement('canvas');mc.width=w;mc.height=h;
+  const mx2=mc.getContext('2d');const mi=mx2.createImageData(w,h);
+  for(let i=0;i<n;i++){const v=Math.min(255,Math.round(fe[i]*1.9));mi.data[i*4]=255;mi.data[i*4+1]=255;mi.data[i*4+2]=255;mi.data[i*4+3]=v;
+    if(v>=48){const ii=i%w,jj=(i-ii)/w;if(ii<bx0)bx0=ii;if(ii>bx1)bx1=ii;if(jj<by0)by0=jj;if(jj>by1)by1=jj}}
+  if(bx1<0)return null;
+  mx2.putImageData(mi,0,0);
+  /* 경계 상자(원본 좌표) — 잘라낸 뒤 3% 여유 */
+  const pad=Math.max(2,Math.round(Math.max(bx1-bx0,by1-by0)*0.03));
+  return {mask:mc,
+    box:{x0:Math.max(0,(bx0-pad)/S),y0:Math.max(0,(by0-pad)/S),x1:Math.min(W,(bx1+1+pad)/S),y1:Math.min(H,(by1+1+pad)/S)}};
+}
+/* 마스크 밖(노이즈) 지우기 — 알파만 곱한다(destination-in). 색은 건드리지 않는다 */
+function applyMask(im,mask){
+  const c=document.createElement('canvas');c.width=im.width;c.height=im.height;
+  const x=c.getContext('2d');x.drawImage(im,0,0);
+  x.globalCompositeOperation='destination-in';
+  x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';
+  x.drawImage(mask,0,0,im.width,im.height);
+  return c}
+/* 800×800 정사각 — 대상만 잘라 7% 여백을 두고 가운데 맞춤(contain). 원본 비율·크기와 무관하게 항상 800×800 */
+function frameCanvas(im,mask){
+  const b=(mask&&mask.box)||{x0:0,y0:0,x1:im.width,y1:im.height};
+  const sx=b.x0,sy=b.y0,sw=Math.max(1,b.x1-b.x0),sh=Math.max(1,b.y1-b.y0);
+  const lim=SHOT-2*Math.round(SHOT*SHOT_PAD);        /* 688 */
+  const k=Math.min(lim/sw,lim/sh);
+  const dw=Math.max(1,Math.round(sw*k)),dh=Math.max(1,Math.round(sh*k));
+  const c=document.createElement('canvas');c.width=SHOT;c.height=SHOT;
+  const x=c.getContext('2d');x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';
+  x.drawImage(im,sx,sy,sw,sh,Math.round((SHOT-dw)/2),Math.round((SHOT-dh)/2),dw,dh);
+  return c}
+/* 256색 팔레트 PNG — WebP 를 못 만드는 브라우저용 (UPNG). 실패하면 기본 PNG */
+async function pngSmall(c){try{
   if(!cutQnt){const m=await withT(import(CUT_QNT),15000,'qnt');cutQnt=m.default||m}
-  const im=await imgLoad(dataURL);const c=document.createElement('canvas');c.width=im.width;c.height=im.height;
-  const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);
-  const d=x.getImageData(0,0,im.width,im.height);const enc=cutQnt.encode([d.data.buffer],im.width,im.height,256);
-  const raw=Math.round((String(dataURL).split(',')[1]||'').length*3/4);
-  if(!enc||enc.byteLength>=raw*0.92)return dataURL;
-  const b=new Blob([enc],{type:'image/png'});return await readURL(b)}catch(e){return dataURL}}
+  const x=c.getContext('2d',{willReadFrequently:true});const d=x.getImageData(0,0,c.width,c.height);
+  const enc=cutQnt.encode([d.data.buffer],c.width,c.height,256);
+  if(enc&&enc.byteLength)return await readURL(new Blob([enc],{type:'image/png'}))}catch(e){}
+  return c.toDataURL('image/png')}
+/* 800×800 투명본 저장 — WebP(알파, 0.86)가 되면 그걸로, 안 되는 브라우저면 256색 PNG 로 */
+async function encShot(c){try{
+  const b=await new Promise(ok=>c.toBlob(ok,'image/webp',0.86));
+  if(b&&b.type==='image/webp'&&b.size>0)return await readURL(b)}catch(e){}
+  return await pngSmall(c)}
 /* AI 누끼 — 처음 한 번 모델(약 42MB)을 받고, 그 뒤로는 브라우저 캐시에서 바로 */
 async function cutAI(file){const fn=await cutLib();if(!cutWarm){cutWarm=1;toast('처음 한 번만 AI 모델을 받아요 · 사진 1장에 몇 초 걸려요')}
   const b=await withT(fn(file,{model:'isnet_quint8',device:'cpu',output:{format:'image/png'}}),90000,'ai');
-  return await cutSmall(await resize(new File([b],'cut.png',{type:'image/png'})))}
+  const im=await imgLoad(new File([b],'cut.png',{type:'image/png'}));
+  const mk=cutMask(im)||{box:{x0:0,y0:0,x1:im.width,y1:im.height}};
+  const c=frameCanvas(mk.mask?applyMask(im,mk.mask):im,mk);
+  return await encShot(c)}
 /* 폴백 — 테두리와 이어진 단색(흰/회색) 배경만 지우기 */
 async function cutFlood(file){const im=await imgLoad(file);const W=Math.min(1200,im.width),H=Math.round(im.height*(W/im.width));
   const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,W,H);
@@ -438,14 +517,16 @@ async function cutFlood(file){const im=await imgLoad(file);const W=Math.min(1200
   for(let k=0;k<W*H;k++){if(M[k])continue;const i=k%W,j=(k-i)/W; /* 경계 1px 부드럽게 */
     if((i>0&&M[k-1])||(i<W-1&&M[k+1])||(j>0&&M[k-W])||(j<H-1&&M[k+W]))a[k*4+3]=Math.round(a[k*4+3]*0.45)}
   x.putImageData(D,0,0);
-  return await cutSmall(await resize(new File([await new Promise(ok=>c.toBlob(ok,'image/png'))],'cut.png',{type:'image/png'})))}
-/* 2번 사진용 변환 — 이미 투명한 PNG 는 손대지 않고, 배경 있으면 AI → 플러드필 → 그래도 안 되면 원본 */
+  const fc=frameCanvas(await imgLoad(new File([await new Promise(ok=>c.toBlob(ok,'image/png'))],'cut.png',{type:'image/png'})));
+  return await encShot(fc)}
+/* 2번 사진용 변환 — 이미 투명한 PNG 도 800×800 으로 규격 통일, 배경 있으면 AI → 플러드필 → 그래도 안 되면 원본 */
 async function cutout(file){cutHow='keep';
   try{
     if(await cutIsClear(file)){
       const im=await imgLoad(file);
-      if(/png/i.test(file.type||'')&&im.width<=800&&im.height<=800)return {data:await readURL(file),how:'keep'};
-      return {data:await cutSmall(await resize(file)),how:'keep'}}
+      const mk=cutMask(im)||{box:{x0:0,y0:0,x1:im.width,y1:im.height}};
+      const c=frameCanvas(mk.mask?applyMask(im,mk.mask):im,mk);
+      return {data:await encShot(c),how:'keep'}}
     cutHow='ai';return {data:await cutAI(file),how:'ai'}
   }catch(e){
     try{const d=await cutFlood(file);if(d){cutHow='flood';return {data:d,how:'flood'}}}catch(_){}
