@@ -130,7 +130,7 @@ h4.sh{margin:22px 0 8px;font-size:15px;border-top:1px solid var(--line);padding-
 .pz-on{position:relative}.pz-on::after{content:'Ctrl+V 붙여넣기';position:absolute;right:10px;bottom:-11px;background:var(--teal);color:#fff;font-size:11px;font-weight:700;border-radius:999px;padding:2px 9px;pointer-events:none;z-index:3}
 .pic .cov{position:absolute;left:5px;top:5px;background:var(--navy);color:#fff;font-size:11px;font-weight:800;border-radius:6px;padding:2px 7px}.pic .mv{position:absolute;left:5px;bottom:5px;border:0;background:rgba(255,255,255,.92);color:var(--navy);font:inherit;font-size:11px;font-weight:800;border-radius:6px;padding:3px 7px;cursor:pointer}
 .libbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:4px 0 10px}.libbar small{color:#8a8d99;font-size:12px}
-.bgt{font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;background:#f1efe9;color:#9a8f80}.bgt.on{background:#2ba59a;color:#fff}
+.bgt{font-family:inherit;font-size:12px;font-weight:800;line-height:1.2;padding:6px 12px;border-radius:999px;background:#f1efe9;color:#9a8f80;border:1.5px solid transparent;cursor:pointer;white-space:nowrap}.bgt.on{background:#2ba59a;color:#fff}.bgt:active{transform:scale(.96)}.bgt.wait{border-color:#d9a23a;border-style:dashed}
 </style>
 </head>
 <body>
@@ -313,7 +313,7 @@ const BODY={여:['역삼각형','직사각형','라운드형','삼각형','모�
 const CATS={여:['베이스','아이','브로우','립','블러셔','스킨케어','선케어','클렌징'],남:['클렌징','스킨케어','선케어','베이스','립케어','헤어']};
 const SECS=['퍼스널컬러 활용 예','자켓 허리선의 중요성','팬츠 고르는 방법','흑백 티셔츠','추천 헤어스타일','팬츠 스타일링','아우터 스타일링','셔츠 스타일링','원피스 스타일링','스커트 스타일링','데님 스타일링','자켓 WORST & BEST','컬러 코디 예시'];
 const LEVELS=['고명도','중고명도','중명도','중저명도','저명도'];const LV=g=>[...g.querySelectorAll('.chip')].map(b=>b.textContent);
-let PW='',S=null,dirty=false;
+let PW='',S=null,dirty=false;let pendBuy=[];   // 저장 전(새 아이템)에 누른 구입 체크 — 저장이 끝나면 서버에 반영
 try{PW=localStorage.getItem('mio-admin-pw')||''}catch(e){}
 
 function toast(t){$('toast').textContent=t;$('toast').classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').classList.remove('on'),2200)}
@@ -525,7 +525,7 @@ const wxFix=v=>lst(v).map(w=>WX.find(x=>x.startsWith(w.split(' ')[0]))||w);
 function shopInit(d){const sp=d.shopper||{};S.shopOn=!!d.shopper;S.pub=d.shopper?sp.pub!==false:false;$('shopPub').checked=S.pub;
   S.sp={prog:(sp.prog||[]).map(x=>x==null?'':String(x)),items:sp.items||[],outfits:sp.outfits||[],
     book:(sp.book||[]).map(b=>({name:b.name||'',photos:String(b.photos||'').split(/\n/).map(x=>x.trim()).filter(Boolean).map(u=>({img:u})),tip:b.tip||'',sit:lst(b.sit),wx:wxFix(b.wx),round:String(b.round||'기존'),season:lst(b.season)})),
-    shop:(sp.shop||[]).map(x=>({round:String(x.round||''),cat:x.cat||'',items:x.items||'',url:x.url||'',note:x.note||'',name:x.name||'',img:x.img||'',img2:x.img2||'',season:lst(x.season),added:x.added||''}))};S.bought=Array.isArray(sp.bought)?sp.bought:(Array.isArray(d.bought)?d.bought:null);S.exempt=sp.purge_exempt===true||d.purge_exempt===true;
+    shop:(sp.shop||[]).map(x=>({round:String(x.round||''),cat:x.cat||'',items:x.items||'',url:x.url||'',note:x.note||'',name:x.name||'',img:x.img||'',img2:x.img2||'',season:lst(x.season),added:x.added||''}))};S.bought=Array.isArray(sp.bought)?sp.bought.slice():(Array.isArray(d.bought)?d.bought.slice():[]);S.exempt=sp.purge_exempt===true||d.purge_exempt===true;pendBuy=[];   // 퍼스널쇼퍼 고객은 bought 가 비어 있어도 대표가 직접 누를 수 있게 항상 배열로 둔다
   while(S.sp.prog.length<11)S.sp.prog.push('');
   $('shopOn').checked=S.shopOn;document.querySelectorAll('[data-p]').forEach(el=>el.value=S.sp.prog[+el.dataset.p]||'');renderShop()}
 const maxRound=()=>S.sp.book.concat(S.sp.shop).reduce((m,x)=>Math.max(m,+x.round||0),0);
@@ -547,9 +547,9 @@ function renderShop(){
    <div class="mini">${SITU.map(x=>`<button type="button" class="chip ${b.sit.includes(x)?'on':''}" data-bs="${i}">${x}</button>`).join('')}</div>
    <div class="mini">${WX.map(x=>`<button type="button" class="chip ${b.wx.includes(x)?'on':''}" data-bw="${i}">${x}</button>`).join('')}</div>
    <p class="hint" style="margin-top:4px">상황·날씨를 안 고르면 모든 날에 나와요.</p></div>`).join('');
-  const ckn=S.sp.shop.filter(x=>x.ck).length;const HB=Array.isArray(S.bought),BG=new Set(S.bought||[]),nNo=HB?S.sp.shop.filter(x=>!BG.has(shopKey(x))).length:0;
-  $('shopMk').innerHTML=S.sp.shop.length?`${!HB?'':`<p class="hint" style="margin:0 0 8px">고객 구입 체크 · 구입 ${S.sp.shop.length-nNo}개 / 미구입 ${nNo}개 ${nNo?`<button class="btn sm del" id="rmNo" style="margin-left:6px">미구입 ${nNo}개 삭제</button>`:''}${S.exempt?'<br><small>이 고객은 자동 삭제 제외예요.</small>':`<br><small>미구입은 리스트에 올린 날부터 3개월이 지나면 그 옷이 들어간 코디 페이지와 함께 자동 삭제돼요.</small>`}</p>`}<button class="btn sm ${ckn?'':'ghost'}" id="mkPage" ${ckn?'':'disabled'}>✓ 고른 상품 ${ckn}개로 스타일링북 페이지 만들기</button>`:'';
-  $('sShop').innerHTML=S.sp.shop.map((x,i)=>{const sz=szParse(x.note);return `<div class="item"><div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><label class="tog" style="font-size:13px;margin:0;flex:1"><input type="checkbox" data-sck="${i}" ${x.ck?'checked':''}> 스타일링북에 넣기</label>${!HB?'':BG.has(shopKey(x))?'<span class="bgt on">고객 구입 ✓</span>':`<span class="bgt">미구입${dLeft(x.added)}</span>`}</div><div class="top"><label class="ph">${x.local||x.img?`<img src="${esc(x.local||thumb(x.img))}" alt="">`:'사진 추가<br><small style="font-size:10.5px">누르고 Ctrl+V</small>'}${x.busy?busyTag:''}<input type="file" accept="image/*" data-sph="${i}"></label><label class="ph" title="2번 사진 · 상품 단면 (오늘 코디·스타일링북에 쓰여요)">${x.local2||x.img2?`<img src="${esc(x.local2||thumb(x.img2))}" alt="">`:'2번 단면<br><small style="font-size:10.5px">코디용 · Ctrl+V</small>'}${x.busy2?busyTag:''}<input type="file" accept="image/*" data-sph2="${i}"></label>
+  const ckn=S.sp.shop.filter(x=>x.ck).length;if(!Array.isArray(S.bought))S.bought=[];const BG=new Set(S.bought),nNo=S.sp.shop.filter(x=>!BG.has(shopKey(x))).length;
+  $('shopMk').innerHTML=S.sp.shop.length?`<p class="hint" style="margin:0 0 8px">구입 체크 · 구입 <b>${S.sp.shop.length-nNo}개</b> / 미구입 <b>${nNo}개</b> ${nNo?`<button class="btn sm del" id="rmNo" style="margin-left:6px">미구입 ${nNo}개 삭제</button>`:''}${S.exempt?'<br><small>이 고객은 자동 삭제 제외예요.</small>':`<br><small>미구입은 리스트에 올린 날부터 3개월이 지나면 그 옷이 들어간 코디 페이지와 함께 자동 삭제돼요.</small>`}<br><small>아이템의 <b>구입 / 미구입</b> 배지를 눌러 직접 바꿀 수 있어요. 고객 앱 '내 옷장'에도 바로 똑같이 보여요.</small></p><button class="btn sm ${ckn?'':'ghost'}" id="mkPage" ${ckn?'':'disabled'}>✓ 고른 상품 ${ckn}개로 스타일링북 페이지 만들기</button>`:'';
+  $('sShop').innerHTML=S.sp.shop.map((x,i)=>{const sz=szParse(x.note),got=BG.has(shopKey(x)),wait=pendBuy.some(p=>p.x===x);return `<div class="item"><div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap"><label class="tog" style="font-size:13px;margin:0;flex:1;min-width:140px"><input type="checkbox" data-sck="${i}" ${x.ck?'checked':''}> 스타일링북에 넣기</label><button type="button" class="bgt${got?' on':''}${wait?' wait':''}" data-buy="${i}" aria-pressed="${got}" title="${got?'눌러서 미구입으로':'눌러서 구입으로'}${wait?' (저장하면 고객 앱에 반영돼요)':''}">${got?'구입 ✓':`미구입${dLeft(x.added)}`}</button></div><div class="top"><label class="ph">${x.local||x.img?`<img src="${esc(x.local||thumb(x.img))}" alt="">`:'사진 추가<br><small style="font-size:10.5px">누르고 Ctrl+V</small>'}${x.busy?busyTag:''}<input type="file" accept="image/*" data-sph="${i}"></label><label class="ph" title="2번 사진 · 상품 단면 (오늘 코디·스타일링북에 쓰여요)">${x.local2||x.img2?`<img src="${esc(x.local2||thumb(x.img2))}" alt="">`:'2번 단면<br><small style="font-size:10.5px">코디용 · Ctrl+V</small>'}${x.busy2?busyTag:''}<input type="file" accept="image/*" data-sph2="${i}"></label>
    <div class="fields"><div class="g3" style="gap:8px"><select data-sf="round" data-si2="${i}">${rs.map(r=>`<option value="${r}" ${x.round===r?'selected':''}>${r}회차</option>`).join('')}</select><input type="text" placeholder="구분 (이너, 팬츠…)" value="${esc(x.cat)}" data-sf="cat" data-si2="${i}"><button class="btn sm del" data-srm2="${i}">삭제</button></div>
    <input type="text" placeholder="상품 이름" value="${esc(x.name)}" data-sf="name" data-si2="${i}"><input type="url" placeholder="상품 링크" value="${esc(x.url)}" data-sf="url" data-si2="${i}"></div></div>
    <div class="mini"><b style="font-size:12.5px;color:var(--sub);align-self:center;margin-right:2px">입는 계절</b>${SEASONS.map(z=>`<button type="button" class="chip ${x.season.includes(z)?'on':''}" data-sse="${i}">${z}</button>`).join('')}</div>
@@ -584,6 +584,7 @@ $('shopCard').addEventListener('change',async e=>{const t=e.target;
   for(let n=0;n<files.length;n++){if(!files[n])continue;try{const r=await upload(files[n],label);its[n][F]=r.url;its[n][L]=r.local}catch(err){toast('사진 1장을 올리지 못했어요');if(F==='img')its[n].fail=1}delete its[n][BZ];renderShop()}
   S.sp.book.forEach(b=>b.photos=b.photos.filter(x=>!x.fail));S.sp.shop=S.sp.shop.filter(x=>!(x.fail&&!x.name&&!x.url));dirty=true;renderShop()});
 $('shopCard').addEventListener('click',e=>{const t=e.target.closest('button');if(!t||!S.sp)return;const B=S.sp.book;
+  if(t.dataset.buy!=null){e.preventDefault();toggleBuy(+t.dataset.buy);return}
   if(t.dataset.bcv){e.preventDefault();const [i,j]=t.dataset.bcv.split(':').map(Number);const ph=B[i].photos.splice(j,1)[0];B[i].photos.unshift(ph);dirty=true;renderShop()}
   else if(t.dataset.bpx){e.preventDefault();const [i,j]=t.dataset.bpx.split(':');B[+i].photos.splice(+j,1);dirty=true;renderShop()}
   else if(t.dataset.bs!=null){e.preventDefault();const b=B[+t.dataset.bs],x=t.textContent;b.sit=b.sit.includes(x)?b.sit.filter(y=>y!==x):b.sit.concat(x);dirty=true;renderShop()}
@@ -603,7 +604,42 @@ $('shopCard').addEventListener('click',e=>{const t=e.target.closest('button');if
     B.push({name:'',photos:ph,tip:'',sit:[],wx:[],season:(()=>{const Q=P.filter(x=>(x.season||[]).length);return Q.length?SEASONS.filter(z=>Q.every(x=>x.season.includes(z))):[]})(),round:String(Math.max(...P.map(x=>+x.round||0))||'기존')});S.sp.shop.forEach(x=>delete x.ck);dirty=true;renderShop();toast('스타일링북 페이지를 만들었어요');$('sBook').lastElementChild.scrollIntoView({behavior:'smooth',block:'center'})}
   else if(t.id==='addPage'){e.preventDefault();B.push({name:'',photos:[],tip:'',sit:[],wx:[],season:[],round:String(maxRound()||'기존')});dirty=true;renderShop();$('sBook').lastElementChild.scrollIntoView({behavior:'smooth',block:'center'})}
   else if(t.id==='addShopRow'){e.preventDefault();S.sp.shop.push({round:String(maxRound()||1),cat:'',items:'',url:'',note:'',name:'',img:'',season:[]});dirty=true;renderShop()}});
-function shopPayload(){if(!S.shopOn)return null;return {pub:S.pub,prog:S.sp.prog,items:S.sp.items,outfits:S.sp.outfits,
+/* ---------- 구입 체크 (대표가 직접 누르기) ---------- */
+/* ootd.html 과 같은 표·같은 키를 쓴다 — 고객이 앱에서 누른 체크와 서로 덮어쓰지 않는다 */
+const SB="https://faewczlsnpsrfitptmmr.supabase.co";
+const SBKEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZhZXdjemxzbnBzcmZpdHB0bW1yIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUwNjIzNTYsImV4cCI6MjExMDYzODM1Nn0.q1-A-oWbYziiRZbM9K-KkaOQ66o7zIkipk08oTAHFlQ";
+async function rpcBuy(k,on){
+  const r=await fetch(SB+'/rest/v1/rpc/set_purchase',{method:'POST',headers:{apikey:SBKEY,authorization:'Bearer '+SBKEY,'Content-Type':'application/json'},body:JSON.stringify({p_code:S.code,p_key:k,p_on:on})});
+  if(!r.ok)throw new Error('rest '+r.status);
+  const j=await r.json().catch(()=>null);
+  if(j&&j.ok===true)return true;
+  return (j&&j.error)||'fail';   // 'key' = 아직 저장 안 된 새 아이템
+}
+async function toggleBuy(i){
+  const x=S.sp.shop[i];if(!x)return;
+  if(!Array.isArray(S.bought))S.bought=[];
+  const k=shopKey(x),bg=new Set(S.bought),on=!bg.has(k);
+  on?bg.add(k):bg.delete(k);S.bought=[...bg];dirty=true;
+  pendBuy=pendBuy.filter(p=>p.x!==x);renderShop();status();
+  if(!S.code){pendBuy.push({x,on});toast('저장할 때 고객 앱에도 함께 반영돼요');return}
+  try{
+    const r=await rpcBuy(k,on);
+    if(r===true){toast(on?'구입으로 표시했어요':'미구입으로 되돌렸어요')}
+    else if(r==='key'){pendBuy.push({x,on});toast('새로 넣은 아이템이에요. 저장하면 함께 반영돼요')}
+    else throw new Error(r)
+  }catch(err){
+    on?bg.delete(k):bg.add(k);S.bought=[...bg];renderShop();status();
+    toast('체크가 저장되지 않았어요. 잠시 후 다시 눌러 주세요.')
+  }
+}
+/* 저장 직후: 저장 전에 누른 체크를 이제 DB 에 있는 아이템 키로 다시 보낸다 */
+async function flushBuy(){
+  if(!pendBuy.length)return;const q=pendBuy.slice();pendBuy=[];let bad=0;
+  for(const p of q){try{const r=await rpcBuy(shopKey(p.x),p.on);if(r!==true){bad++;pendBuy.push(p)}}catch(err){bad++;pendBuy.push(p)}}
+  renderShop();status();
+  if(bad)toast('구입 체크 '+bad+'개는 저장하지 못했어요. 다시 눌러 주세요.')
+}
+function shopPayload(){if(!S.shopOn)return null;return {pub:S.pub,prog:S.sp.prog,items:S.sp.items,outfits:S.sp.outfits,bought:(S.bought||[]).slice(),
   book:S.sp.book.map(b=>({name:b.name,photos:b.photos.map(p=>p.img).filter(Boolean).join('\n'),tip:b.tip,sit:b.sit.join(', '),wx:b.wx.join(', '),round:b.round,season:SEASONS.filter(z=>b.season.includes(z)).join(', ')})),
   shop:S.sp.shop.map(x=>({round:x.round,cat:x.cat,items:x.items,url:x.url,note:x.note,name:x.name,img:x.img,img2:x.img2||'',added:x.added||'',season:SEASONS.filter(z=>x.season.includes(z)).join(', ')}))}}
 
@@ -656,7 +692,7 @@ $('save').onclick=async()=>{
   try{
     const photos=[];S.secs.forEach(s=>{if(!s.items.length)photos.push({sec:s.sec,desc:s.desc,img:'',cap:''});s.items.forEach((it,j)=>photos.push({sec:s.sec,desc:j===0?s.desc:'',img:it.img,cap:it.cap}))});
     const j=await api({action:'save',code:S.code,name:S.name.trim(),values:S.values,products:S.products.concat(S.shop.map(b=>Object.assign({},b,{name:b.name||b.brand||'아이템'}))).map(({busy,local,...p})=>p),photos,reportOff:so,shopper:shopPayload()});
-    dropLocal('mio-draft-new');S.code=j.code;dropLocal();dirty=false;$('barMsg').textContent='저장됨 · 코드 '+S.code;$('preview').hidden=false;$('eTitle').textContent=S.name+' 리포트';
+    dropLocal('mio-draft-new');S.code=j.code;await flushBuy();dropLocal();dirty=false;$('barMsg').textContent='저장됨 · 코드 '+S.code;$('preview').hidden=false;$('eTitle').textContent=S.name+' 리포트';
     const olink=SITE+'ootd.html?c='+S.code,slink=SITE+'stylebook.html?c='+S.code;
     const onlyBook=so&&S.shopOn&&!S.pub;   // 1회 고객 — 앱 대신 스타일링북(인쇄·PDF)을 보낸다
     const both=!so&&S.shopOn&&S.pub;   // 분석+퍼스널쇼퍼 고객 — 앱 링크 하나로 (하단 메뉴에 분석 항목이 각각 있습니다)
