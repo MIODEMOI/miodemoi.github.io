@@ -147,7 +147,7 @@ html.sec .wrap{padding-top:14px}
  <div id="closet"></div>
 </section>
 
-<section id="t-shop" hidden><h2>쇼핑 리스트 <small id="scnt" style="color:var(--muted);font-weight:400"></small></h2><p class="note" style="margin-top:-4px">미오드모이가 골라 드린 아이템이에요. 링크를 누르면 상품 페이지로 이동해요.</p><div id="shop"></div></section>
+<section id="t-shop" hidden><h2>쇼핑 리스트 <small id="scnt" style="color:var(--muted);font-weight:400"></small></h2><p class="note" style="margin-top:-4px" id="shopNote">미오드모이가 골라 드린 아이템이에요.</p><div id="shop"></div></section>
 
 <section id="t-sec" hidden><div class="repwrap"><iframe id="repf" title="내 분석"></iframe></div><a class="repopen" id="repo" target="_blank" rel="noopener">새 창으로 크게 보기 →</a></section>
 
@@ -330,6 +330,7 @@ const shSz=n=>{const t=String(n||'').trim();const m=t.match(/^사이즈[\s:：]+
 function shopList(){
   const L=D.shop||[];if(!L.length)return;loadBought();
   const rounds=[...new Set(L.map(x=>+x.round||0))].sort((a,b)=>b-a);
+  const sn=$('shopNote');if(sn)sn.textContent='미오드모이가 골라 드린 아이템이에요.'+(L.some(x=>x.url)?' 링크를 누르면 상품 페이지로 이동해요.':'');
   $('scnt').textContent=L.length+'개';const nb=L.filter(x=>BOUGHT.has(shopKey(x))).length;
   const HB=Array.isArray(D.bought);
   $('shop').innerHTML=(HB?`<p class="buyhint">구입했거나 구입할 옷에 체크해 주세요. <b>${nb}/${L.length}</b><br>${EXEMPT()?'':`<small>체크하지 않은 옷은 미구입으로 표시되고, 리스트에 올린 날부터 3개월이 지나면 그 옷이 들어간 코디와 함께 정리돼요.</small>`}</p>`:'')+rounds.map(r=>`${rounds.length>1||r?`<p class="shop-r">${r?r+'회차 쇼핑':'추천'}${r===rounds[0]?' · 최근':''}</p>`:''}`+L.filter(x=>(+x.round||0)===r).map(x=>{const its=(x.items||[]).map(id=>[id,D.items[id]]).filter(y=>y[1]);
