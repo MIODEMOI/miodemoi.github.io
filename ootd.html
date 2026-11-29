@@ -42,6 +42,10 @@ h2{font-size:17px;font-weight:800;margin:26px 0 12px;letter-spacing:-.03em}
 h2 small{font-size:13px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips::-webkit-scrollbar{display:none}
+/* 계절 모아보기: 폭이 좁아도 5칸(전체·봄·여름·가을·겨울)이 한 줄에 고정됩니다 */
+.chips.szn{display:grid;grid-template-columns:repeat(5,1fr);flex-wrap:nowrap;gap:6px;margin:2px 0 12px}
+.chips.szn .chip{min-width:0;padding:9px 0;font-size:13.5px;font-weight:700;text-align:center;white-space:nowrap;letter-spacing:-.04em;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line)}
+.chips.szn .chip[aria-pressed="true"]{background:var(--navy);color:#fff;box-shadow:inset 0 0 0 1px var(--navy)}
 .chip{flex:none;border:0;background:var(--paper);border-radius:999px;padding:9px 16px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;color:var(--muted);box-shadow:inset 0 0 0 1px var(--line)}
 .chip[aria-pressed="true"]{background:var(--ink);color:#fff;box-shadow:none}
 .card{background:var(--paper);border-radius:24px;padding:20px;margin-top:16px;box-shadow:0 1px 2px rgba(20,24,40,.04),0 8px 24px rgba(20,24,40,.05)}
@@ -147,7 +151,7 @@ html.sec .wrap{padding-top:14px}
  <div id="closet"></div>
 </section>
 
-<section id="t-shop" hidden><h2>쇼핑 리스트 <small id="scnt" style="color:var(--muted);font-weight:400"></small></h2><p class="note" style="margin-top:-4px" id="shopNote">미오드모이가 골라 드린 아이템이에요.</p><div id="shop"></div></section>
+<section id="t-shop" hidden><h2>쇼핑 리스트 <small id="scnt" style="color:var(--muted);font-weight:400"></small></h2><p class="note" style="margin-top:-4px" id="shopNote">미오드모이가 골라 드린 아이템이에요.</p><div class="chips" id="sf"></div><div id="shop"></div></section>
 
 <section id="t-sec" hidden><div class="repwrap"><iframe id="repf" title="내 분석"></iframe></div><a class="repopen" id="repo" target="_blank" rel="noopener">새 창으로 크게 보기 →</a></section>
 
@@ -188,10 +192,12 @@ const KAKAO="http://pf.kakao.com/_ESuxln";
 const BUCKET=t=>t>=28?0:t>=23?1:t>=17?2:t>=12?3:t>=5?4:5;
 const KINDS=['아우터','상의','원피스','하의','신발','양말','가방','액세서리'];
 const code=new URLSearchParams(location.search).get('c')||'';
-let D=window.DEMO||null,wxi=null,sit='전체',list=[],idx=0,focus=null,cf='전체';
+let D=window.DEMO||null,wxi=null,sit='전체',list=[],idx=0,focus=null,cf='전체',csz='전체',ssz='전체';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const SZN=['봄','여름','가을','겨울'];const szTag=a=>(a&&a.length)?`<span class="sz">${a.length===4?'사계절':SZN.filter(z=>a.includes(z)).join(' · ')}</span>`:'';
+/* 계절 모아보기 필터 칩 — 전체 + 봄·여름·가을·겨울, 계절 정보가 있는 고객에게만 보입니다 */
+const sznBar=cur=>['전체',...SZN].map(s=>`<button class="chip" data-sz="${s}" aria-pressed="${s===cur}">${s}</button>`).join('');
 const SHORT=n=>String(n||'').replace(/\[[^\]]*\]|\([^)]*\)|_[A-Z0-9]+$|\b\d{4,}\b/g,' ').replace(/\s+/g,' ').trim();
 function mkKeys(P,S){const UC={},NM={};P.forEach(o=>new Set(o.photos).forEach(u=>UC[u]=(UC[u]||0)+1));(S||[]).forEach(x=>{if(x.name){if(x.img)NM[x.img]=SHORT(x.name);if(x.img2)NM[x.img2]=SHORT(x.name)}});
   const ord=ph=>ph.slice().sort((a,b)=>(UC[a]||0)-(UC[b]||0));const keys=o=>ord(o.photos).map(u=>NM[u]).filter(Boolean).slice(0,2);return {ord,keys}}
@@ -310,11 +316,20 @@ function bindUnf(){if($('unf'))$('unf').onclick=()=>{focus=null;render(true)}}
 
 function closet(){
   if(D.book){const P=D.outfits.filter(o=>o.photos);const KK=mkKeys(P,D.shop);const cover=o=>KK.ord(o.photos)[0];const n=P.filter(o=>LATEST&&+o.round===LATEST).length;
-    document.querySelector('#t-closet h2').firstChild.textContent='스타일링북 ';$('cnt').textContent=`${P.length}페이지${n?' · 이번 쇼핑 '+n:''}`;$('cf').innerHTML='';$('cnote').textContent='페이지를 누르면 크게 볼 수 있어요.';
-    $('closet').innerHTML=`<div class="grid">${P.map((o,i)=>`<button class="pg" data-pg="${i}">${LATEST&&+o.round===LATEST?'<span class="badge new">NEW</span>':''}${o.photos[0]?`<img src="${esc(cover(o))}" alt="" loading="lazy" referrerpolicy="no-referrer">`:''}<div><span class="pgt">${esc(KK.keys(o)[0]||o.name||'코디 '+(i+1))}</span>${szTag(o.season)}</div></button>`).join('')}</div><a class="btn ghost" style="margin-top:16px" href="stylebook.html?c=${encodeURIComponent(code)}" target="_blank" rel="noopener">스타일링북 한 번에 보기 · PDF 저장</a>`;
+    /* 계절 필터: data-pg 는 필터된 순번이 아니라 원본 P 의 인덱스를 그대로 씁니다 */
+    const haz=P.some(o=>(o.season||[]).length);if(!haz)csz='전체';
+    const shown=P.map((o,i)=>({o,i})).filter(x=>csz==='전체'||(x.o.season||[]).includes(csz));
+    const bookBtn=`<a class="btn ghost" style="margin-top:16px" href="stylebook.html?c=${encodeURIComponent(code)}" target="_blank" rel="noopener">스타일링북 한 번에 보기 · PDF 저장</a>`;
+    document.querySelector('#t-closet h2').firstChild.textContent='스타일링북 ';
+    $('cnt').textContent=haz&&csz!=='전체'?`${csz} ${shown.length}페이지 · 전체 ${P.length}페이지`:`${P.length}페이지${n?' · 이번 쇼핑 '+n:''}`;
+    $('cf').classList.toggle('szn',haz);$('cf').innerHTML=haz?sznBar(csz):'';
+    $('cf').querySelectorAll('button').forEach(b=>b.onclick=()=>{csz=b.dataset.sz;closet()});
+    $('cnote').textContent='페이지를 누르면 크게 볼 수 있어요.';
+    $('closet').innerHTML=(shown.length?`<div class="grid">${shown.map(({o,i})=>`<button class="pg" data-pg="${i}">${LATEST&&+o.round===LATEST?'<span class="badge new">NEW</span>':''}${o.photos[0]?`<img src="${esc(cover(o))}" alt="" loading="lazy" referrerpolicy="no-referrer">`:''}<div><span class="pgt">${esc(KK.keys(o)[0]||o.name||'코디 '+(i+1))}</span>${szTag(o.season)}</div></button>`).join('')}</div>`:`<p class="msg">선택한 계절의 코디가 아직 없어요.</p>`)+bookBtn;
     $('closet').querySelectorAll('.pg').forEach(b=>b.onclick=()=>{focus={page:P[+b.dataset.pg]};tab('today');render(true)});return}
   const ids=Object.keys(D.items);
   const n=ids.filter(id=>isNew(D.items[id])).length;
+  $('cf').classList.remove('szn');
   $('cnt').textContent=`${ids.length}벌 · 이번 쇼핑 ${n}벌`;
   const has=g=>ids.some(id=>grp(D.items[id])===g);
   $('cf').innerHTML=['전체','이번 쇼핑','지난 쇼핑','기존 옷'].filter(g=>g==='전체'||has(g)).map(s=>`<button class="chip" aria-pressed="${s===cf}">${s}</button>`).join('');
@@ -328,12 +343,21 @@ function closet(){
 /* 쇼핑 리스트 코멘트에 '사이즈 M' 첫 줄로 저장된 값을 사이즈 표시와 코멘트로 나눕니다 */
 const shSz=n=>{const t=String(n||'').trim();const m=t.match(/^사이즈[\s:：]+([A-Za-z0-9.+]{1,8})(?:\n([\s\S]*))?$/);return m?{sz:m[1],body:(m[2]||'').trim()}:{sz:'',body:t}};
 function shopList(){
-  const L=D.shop||[];if(!L.length)return;loadBought();
+  const ALL=D.shop||[];if(!ALL.length)return;loadBought();
+  /* 계절 모아보기: 계절이 적힌 아이템이 있을 때만 칩을 보여 주고, 고른 계절의 아이템만 모읍니다 */
+  const haz=ALL.some(x=>(x.season||[]).length);const sf=$('sf');
+  if(!haz)ssz='전체';
+  if(sf){sf.hidden=!haz;sf.classList.toggle('szn',haz);sf.innerHTML=haz?sznBar(ssz):'';
+    sf.querySelectorAll('button').forEach(b=>b.onclick=()=>{ssz=b.dataset.sz;shopList()})}
+  const L=ssz==='전체'?ALL:ALL.filter(x=>(x.season||[]).includes(ssz));
   const rounds=[...new Set(L.map(x=>+x.round||0))].sort((a,b)=>b-a);
-  const sn=$('shopNote');if(sn)sn.textContent='미오드모이가 골라 드린 아이템이에요.'+(L.some(x=>x.url)?' 링크를 누르면 상품 페이지로 이동해요.':'');
-  $('scnt').textContent=L.length+'개';const nb=L.filter(x=>BOUGHT.has(shopKey(x))).length;
+  const newest=Math.max(...ALL.map(x=>+x.round||0));   /* '최근'은 계절과 상관없이 가장 최근 회차에만 */
+  const sn=$('shopNote');if(sn)sn.textContent='미오드모이가 골라 드린 아이템이에요.'+(ALL.some(x=>x.url)?' 링크를 누르면 상품 페이지로 이동해요.':'');
+  $('scnt').textContent=ssz==='전체'?ALL.length+'개':`${L.length}개 · 전체 ${ALL.length}개`;const nb=ALL.filter(x=>BOUGHT.has(shopKey(x))).length;
   const HB=Array.isArray(D.bought);
-  $('shop').innerHTML=(HB?`<p class="buyhint">구입했거나 구입할 옷에 체크해 주세요. <b>${nb}/${L.length}</b><br>${EXEMPT()?'':`<small>체크하지 않은 옷은 미구입으로 표시되고, 리스트에 올린 날부터 3개월이 지나면 그 옷이 들어간 코디와 함께 정리돼요.</small>`}</p>`:'')+rounds.map(r=>`${rounds.length>1||r?`<p class="shop-r">${r?r+'회차 쇼핑':'추천'}${r===rounds[0]?' · 최근':''}</p>`:''}`+L.filter(x=>(+x.round||0)===r).map(x=>{const its=(x.items||[]).map(id=>[id,D.items[id]]).filter(y=>y[1]);
+  const hint=HB?`<p class="buyhint">구입했거나 구입할 옷에 체크해 주세요. <b>${nb}/${ALL.length}</b><br>${EXEMPT()?'':`<small>체크하지 않은 옷은 미구입으로 표시되고, 리스트에 올린 날부터 3개월이 지나면 그 옷이 들어간 코디와 함께 정리돼요.</small>`}</p>`:'';
+  if(!L.length){$('shop').innerHTML=hint+'<p class="msg">선택한 계절의 아이템이 없어요.</p>';return}
+  $('shop').innerHTML=hint+rounds.map(r=>`${rounds.length>1||r?`<p class="shop-r">${r?r+'회차 쇼핑':'추천'}${(+r)===newest?' · 최근':''}</p>`:''}`+L.filter(x=>(+x.round||0)===r).map(x=>{const its=(x.items||[]).map(id=>[id,D.items[id]]).filter(y=>y[1]);
     const bk=shopKey(x),on=BOUGHT.has(bk),zN=shSz(x.note);return `<div class="card sh${on?' got':''}"><div style="display:flex;align-items:center;gap:8px">${x.cat?`<div class="tags" style="flex:1;margin:0"><span>${esc(x.cat)}</span></div>`:'<span style="flex:1"></span>'}${HB?`${on?'':`<span class="nobuy">미구입${dLeft(x.added)}</span>`}<button class="buy${on?' on':''}" data-bk="${esc(bk)}">${on?'✓ 구입 · 구입 예정':'구입 체크'}</button>`:''}</div>
     ${its.length?`<div class="sh-row">${its.map(([id,i])=>`<button class="sh-it" data-id="${esc(id)}"><img src="${esc(i.img)}" alt="" loading="lazy" referrerpolicy="no-referrer"><span>${esc(i.name)}</span></button>`).join('')}</div>`:''}
     ${(x.img||x.img2)?`<img class="shimg" src="${esc(x.img||x.img2)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:''}${x.brand?`<b style="display:block;margin-top:4px">${esc(x.brand)}</b>${x.name?`<span style="display:block;font-size:13.5px;color:var(--muted)">${esc(x.name)}</span>`:''}`:(x.name?`<b style="display:block;margin-top:4px">${esc(x.name)}</b>`:'')}${szTag(x.season)}
