@@ -283,6 +283,7 @@ h4.sh{margin:22px 0 8px;font-size:15px;border-top:1px solid var(--line);padding-
    </div>
    <h4 class="sh">스타일링북 <small id="bookCnt"></small></h4>
    <p class="hint" style="margin-top:0">PPT 한 장 = 한 페이지예요. 첫 사진이 대표 사진(목록 썸네일)이 되니, 그 코디만의 옷이 보이는 사진을 ★ 대표로 골라 주세요. 사진은 끌어다 놓거나, 칸을 한 번 누르고 Ctrl+V로 붙여넣어도 돼요. 사진 여러 장 + 코멘트를 넣고 상황·날씨를 고르면, 고객 앱 '오늘 코디'와 스타일링북(PDF 저장 가능)에 그대로 나와요.</p>
+   <label class="tog" style="margin:0 0 10px;font-size:13px" title="켜 두면 2번 사진·스타일링북 사진을 올릴 때 배경을 지워 투명 PNG(최대 800px)로 저장해요"><input type="checkbox" id="autoCut" checked> 사진 올릴 때 자동 누끼 <small style="font-weight:400;color:var(--muted)">2번 단면 · 스타일링북 사진의 배경을 지워요</small></label>
    <div id="sBook"></div>
    <button class="btn sm ghost" id="addPage" style="margin-top:10px">＋ 스타일링북 페이지 추가</button>
    <h4 class="sh">쇼핑 리스트</h4>
@@ -386,8 +387,69 @@ $('parse').onclick=()=>{
 function resize(file,max=800){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{let w=im.width,h=im.height;const s=Math.min(1,max/Math.max(w,h));w=Math.round(w*s);h=Math.round(h*s);const png=/png|webp/i.test(file.type||'');/* 투명 PNG(누끼)는 배경 그대로 PNG로 */const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');if(!png){x.fillStyle='#fff';x.fillRect(0,0,w,h)}x.drawImage(im,0,0,w,h);URL.revokeObjectURL(u);let clear=false;if(png){const a=x.getImageData(0,0,w,h).data;for(let i=3;i<a.length;i+=16)if(a[i]<250){clear=true;break}}
   if(png&&!clear){x.globalCompositeOperation='destination-over';x.fillStyle='#fff';x.fillRect(0,0,w,h)}ok(clear?c.toDataURL('image/png'):c.toDataURL('image/jpeg',.85))/* 실제로 투명한 사진만 PNG, 나머지(캡처 등)는 가벼운 JPEG */};im.onerror=no;im.src=u})}
 let uploading=0;
-async function upload(file,label){uploading++;upd();try{const data=await resize(file);const j=await api({action:'upload',data,name:(S.name||'customer')+'_'+label,code:S.code});return {url:j.url,local:data}}finally{uploading--;upd()}}
-function upd(){$('save').disabled=uploading>0;$('save').textContent=uploading?'사진 올리는 중 '+uploading:'저장하기'}
+async function upload(file,label,cut){uploading++;upd();try{let data;if(cut){const r=await cutout(file);data=r.data;if(r.how==='none')toast('자동 누끼를 못 해서 원본 그대로 올렸어요')}else data=await resize(file);const j=await api({action:'upload',data,name:(S.name||'customer')+'_'+label,code:S.code});return {url:j.url,local:data}}finally{uploading--;upd()}}
+function upd(){$('save').disabled=uploading>0;$('save').textContent=uploading?'사진 처리 중 '+uploading:'저장하기'}
+/* ---------- 2번 사진 자동 누끼 (배경 제거 → 투명 PNG · 최대 800px) ---------- */
+const CUT_LIB='https://esm.sh/@imgly/background-removal@1.7.0?bundle';
+const CUT_QNT='https://esm.sh/upng-js@2.1.0';
+let cutMod=null,cutQnt=null,cutWarm=0,cutHow='';
+const autoCutPref=()=>{try{return localStorage.getItem('mio-autocut')!=='0'}catch(e){return true}};
+const autoCutSave=v=>{try{localStorage.setItem('mio-autocut',v?'1':'0')}catch(e){}};
+const imgLoad=src=>new Promise((ok,no)=>{const u=typeof src==='string'?src:URL.createObjectURL(src);const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src=u});
+const withT=(p,ms,msg)=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(new Error(msg||'timeout')),ms))]);
+const readURL=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f)});
+async function cutLib(){if(!cutMod){const m=await withT(import(CUT_LIB),25000,'lib-load');cutMod=m.removeBackground||m.default}return cutMod}
+/* 이미 투명 PNG인지 — 테두리(2px) 픽셀의 60% 이상이 투명하면 누끼된 사진으로 본다 */
+async function cutIsClear(file){const im=await imgLoad(file);const s=Math.min(1,220/Math.max(im.width,im.height));
+  const w=Math.max(3,Math.round(im.width*s)),h=Math.max(3,Math.round(im.height*s));const c=document.createElement('canvas');c.width=w;c.height=h;
+  const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,w,h);const d=x.getImageData(0,0,w,h).data;
+  let n=0,cl=0;for(let j=0;j<h;j++)for(let i=0;i<w;i++){if(i>1&&i<w-2&&j>1&&j<h-2)continue;n++;if(d[(j*w+i)*4+3]<24)cl++}
+  return n>0&&cl/n>=0.6}
+/* 투명 PNG 는 색을 256색으로 줄여 용량을 1/3~1/5로 (앱 로딩용). 실패하면 원본 그대로 */
+async function cutSmall(dataURL){try{
+  if(!cutQnt){const m=await withT(import(CUT_QNT),15000,'qnt');cutQnt=m.default||m}
+  const im=await imgLoad(dataURL);const c=document.createElement('canvas');c.width=im.width;c.height=im.height;
+  const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);
+  const d=x.getImageData(0,0,im.width,im.height);const enc=cutQnt.encode([d.data.buffer],im.width,im.height,256);
+  const raw=Math.round((String(dataURL).split(',')[1]||'').length*3/4);
+  if(!enc||enc.byteLength>=raw*0.92)return dataURL;
+  const b=new Blob([enc],{type:'image/png'});return await readURL(b)}catch(e){return dataURL}}
+/* AI 누끼 — 처음 한 번 모델(약 42MB)을 받고, 그 뒤로는 브라우저 캐시에서 바로 */
+async function cutAI(file){const fn=await cutLib();if(!cutWarm){cutWarm=1;toast('처음 한 번만 AI 모델을 받아요 · 사진 1장에 몇 초 걸려요')}
+  const b=await withT(fn(file,{model:'isnet_quint8',device:'cpu',output:{format:'image/png'}}),90000,'ai');
+  return await cutSmall(await resize(new File([b],'cut.png',{type:'image/png'})))}
+/* 폴백 — 테두리와 이어진 단색(흰/회색) 배경만 지우기 */
+async function cutFlood(file){const im=await imgLoad(file);const W=Math.min(1200,im.width),H=Math.round(im.height*(W/im.width));
+  const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,W,H);
+  const D=x.getImageData(0,0,W,H),a=D.data,brd=[];
+  for(let i=0;i<W;i++){brd.push(i,(H-1)*W+i)}for(let j=0;j<H;j++){brd.push(j*W,j*W+W-1)}
+  const med=k=>{const v=brd.map(p=>a[p*4+k]).sort((m,n)=>m-n);return v[Math.floor(v.length/2)]};
+  const mr=med(0),mg=med(1),mb=med(2);let near=0;brd.forEach(p=>{if(Math.hypot(a[p*4]-mr,a[p*4+1]-mg,a[p*4+2]-mb)<34)near++});
+  if(near/brd.length<0.8)return null;   /* 단색 배경이 아니면 포기 → 원본 유지 */
+  const M=new Uint8Array(W*H),q=new Int32Array(W*H);let qh=0,qt=0;
+  const put=k=>{if(!M[k]&&Math.hypot(a[k*4]-mr,a[k*4+1]-mg,a[k*4+2]-mb)<34){M[k]=1;q[qt++]=k}};
+  brd.forEach(put);
+  while(qh<qt){const k=q[qh++],i=k%W,j=(k-i)/W;if(i>0)put(k-1);if(i<W-1)put(k+1);if(j>0)put(k-W);if(j<H-1)put(k+W)}
+  let rm=0;for(let k=0;k<W*H;k++)if(M[k])rm++;const fr=rm/(W*H);
+  let cen=0,cn=0;for(let j=Math.round(H*.4);j<H*.6;j++)for(let i=Math.round(W*.4);i<W*.6;i++){cn++;if(M[j*W+i])cen++}
+  if(fr<0.02||fr>0.85||cen/cn>0.5)return null;   /* 배경이 너무 넓게 지워지거나 옷 가운데까지 지워졌으면 포기 → 원본 유지 */
+  for(let k=0;k<W*H;k++)if(M[k])a[k*4+3]=0;
+  for(let k=0;k<W*H;k++){if(M[k])continue;const i=k%W,j=(k-i)/W; /* 경계 1px 부드럽게 */
+    if((i>0&&M[k-1])||(i<W-1&&M[k+1])||(j>0&&M[k-W])||(j<H-1&&M[k+W]))a[k*4+3]=Math.round(a[k*4+3]*0.45)}
+  x.putImageData(D,0,0);
+  return await cutSmall(await resize(new File([await new Promise(ok=>c.toBlob(ok,'image/png'))],'cut.png',{type:'image/png'})))}
+/* 2번 사진용 변환 — 이미 투명한 PNG 는 손대지 않고, 배경 있으면 AI → 플러드필 → 그래도 안 되면 원본 */
+async function cutout(file){cutHow='keep';
+  try{
+    if(await cutIsClear(file)){
+      const im=await imgLoad(file);
+      if(/png/i.test(file.type||'')&&im.width<=800&&im.height<=800)return {data:await readURL(file),how:'keep'};
+      return {data:await cutSmall(await resize(file)),how:'keep'}}
+    cutHow='ai';return {data:await cutAI(file),how:'ai'}
+  }catch(e){
+    try{const d=await cutFlood(file);if(d){cutHow='flood';return {data:d,how:'flood'}}}catch(_){}
+    cutHow='none';return {data:await resize(file),how:'none'}}}
+$('autoCut').checked=autoCutPref();$('autoCut').addEventListener('change',e=>{autoCutSave(e.target.checked);toast(e.target.checked?'2번 사진·스타일링북 사진은 자동 누끼로 올라가요':'자동 누끼를 껐어요 · 사진을 그대로 올려요')});
 const thumb=u=>{const m=String(u||'').match(/(?:\/d\/|id=)([\w-]{20,})/);return m?'https://drive.google.com/thumbnail?id='+m[1]+'&sz=w600':u};
 
 /* ---------- products ---------- */
@@ -532,6 +594,7 @@ function shopInit(d){const sp=d.shopper||{};S.shopOn=!!d.shopper;S.pub=d.shopper
 const maxRound=()=>S.sp.book.concat(S.sp.shop).reduce((m,x)=>Math.max(m,+x.round||0),0);
 const rounds=()=>Array.from({length:Math.max(10,maxRound()+1)},(_,k)=>String(k+1));
 const busyTag='<span class="up" style="position:absolute;inset:0;display:grid;place-items:center;background:rgba(255,255,255,.7);font-weight:700;color:#2f3d86;font-size:12px">올리는 중</span>';
+const cutTag='<span class="up" style="position:absolute;inset:0;display:grid;place-items:center;background:rgba(255,255,255,.78);font-weight:700;color:#2f3d86;font-size:12px;text-align:center;line-height:1.3">배경 제거 중…</span>';
 const inShop=(u,x)=>!!u&&(u===x.img||(!!x.img2&&u===x.img2));const coPic=x=>x.img2?{img:x.img2,local:x.local2}:{img:x.img,local:x.local};/* 코디(스타일링북)에는 2번 단면 사진 우선 */
 function renderShop(){
   $('shopBody').hidden=!S.shopOn;$('pubRow').hidden=$('pubHint').hidden=!S.shopOn;const rs=rounds();
@@ -539,7 +602,7 @@ function renderShop(){
   $('sBook').innerHTML=S.sp.book.map((b,i)=>`<div class="item"><div style="display:flex;gap:8px;align-items:center"><b style="color:var(--navy);flex:none">${i+1}</b><input type="text" placeholder="제목 · 아래 '느낌'을 누르면 자동으로 들어가요 (직접 적어도 돼요)" value="${esc(b.name)}" data-bf2="name" data-bi2="${i}" style="font-weight:700">
      <select data-bf2="round" data-bi2="${i}" style="width:auto">${['기존'].concat(rs).map(r=>`<option value="${r}" ${b.round===r?'selected':''}>${r==='기존'?'기존 옷':r+'회차'}</option>`).join('')}</select>
      <button class="btn sm ghost" data-bup="${i}" title="위로">▲</button><button class="btn sm del" data-brm="${i}">삭제</button></div>
-   <div class="pics">${b.photos.map((ph,j)=>`<div class="pic"><div class="im">${ph.local||ph.img?`<img src="${esc(ph.local||thumb(ph.img))}" alt="">`:''}${ph.busy?busyTag:''}<button class="x" data-bpx="${i}:${j}">✕</button>${j===0?'<span class="cov">대표</span>':`<button class="mv" data-bcv="${i}:${j}" title="대표 사진으로">★ 대표로</button>`}</div></div>`).join('')}
+   <div class="pics">${b.photos.map((ph,j)=>`<div class="pic"><div class="im">${ph.local||ph.img?`<img src="${esc(ph.local||thumb(ph.img))}" alt="">`:''}${ph.busy?(ph.busy==='cut'?cutTag:busyTag):''}<button class="x" data-bpx="${i}:${j}">✕</button>${j===0?'<span class="cov">대표</span>':`<button class="mv" data-bcv="${i}:${j}" title="대표 사진으로">★ 대표로</button>`}</div></div>`).join('')}
     <label class="add">＋ 사진 여러 장<br><small style="font-weight:400;color:#8a8e9c">선택 또는 끌어다 놓기</small><input type="file" accept="image/*" multiple data-badd2="${i}"></label></div>
    ${S.sp.shop.some(x=>x.img||x.img2)?`<p class="hint" style="margin:10px 0 0">쇼핑 리스트에서 넣기 <small>(눌러서 넣고 빼기 · 2번 단면 사진이 있으면 그걸로 들어가요)</small></p><div class="pk">${S.sp.shop.map((x,k)=>{const on=b.photos.some(p=>inShop(p.img,x));return (x.img||x.img2)?`<button type="button" class="${on?'on':''}" data-bsp="${i}:${k}" title="${esc(x.name)}"><img src="${esc(x.img2?(x.local2||thumb(x.img2)):(x.local||thumb(x.img)))}" alt=""><span>${esc((x.name||x.cat||'상품').slice(0,6))}</span>${on?'<em>✓</em>':''}</button>`:''}).join('')}</div>`:''}
    <textarea placeholder="코멘트 (한 줄에 하나: 셔츠는 앞만 넣어 입기 / 양말은 네이비 / 재킷 단추는 하나만)" style="margin-top:8px;min-height:84px" data-bf2="tip" data-bi2="${i}">${esc(b.tip)}</textarea>
@@ -550,7 +613,7 @@ function renderShop(){
    <p class="hint" style="margin-top:4px">상황·날씨를 안 고르면 모든 날에 나와요.</p></div>`).join('');
   const ckn=S.sp.shop.filter(x=>x.ck).length;if(!Array.isArray(S.bought))S.bought=[];const BG=new Set(S.bought),nNo=S.sp.shop.filter(x=>!BG.has(shopKey(x))).length;
   $('shopMk').innerHTML=S.sp.shop.length?`<p class="hint" style="margin:0 0 8px">구입 체크 · 구입 <b>${S.sp.shop.length-nNo}개</b> / 미구입 <b>${nNo}개</b> ${nNo?`<button class="btn sm del" id="rmNo" style="margin-left:6px">미구입 ${nNo}개 삭제</button>`:''}${S.exempt?'<br><small>이 고객은 자동 삭제 제외예요.</small>':`<br><small>미구입은 리스트에 올린 날부터 3개월이 지나면 그 옷이 들어간 코디 페이지와 함께 자동 삭제돼요.</small>`}<br><small>아이템의 <b>구입 / 미구입</b> 배지를 눌러 직접 바꿀 수 있어요. 고객 앱 '내 옷장'에도 바로 똑같이 보여요.</small></p><button class="btn sm ${ckn?'':'ghost'}" id="mkPage" ${ckn?'':'disabled'}>✓ 고른 상품 ${ckn}개로 스타일링북 페이지 만들기</button>`:'';
-  $('sShop').innerHTML=S.sp.shop.map((x,i)=>{const sz=szParse(x.note),got=BG.has(shopKey(x)),wait=pendBuy.some(p=>p.x===x);return `<div class="item"><div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap"><label class="tog" style="font-size:13px;margin:0;flex:1;min-width:140px"><input type="checkbox" data-sck="${i}" ${x.ck?'checked':''}> 스타일링북에 넣기</label><button type="button" class="bgt${got?' on':''}${wait?' wait':''}" data-buy="${i}" aria-pressed="${got}" title="${got?'눌러서 미구입으로':'눌러서 구입으로'}${wait?' (저장하면 고객 앱에 반영돼요)':''}">${got?'구입 ✓':`미구입${dLeft(x.added)}`}</button></div><div class="top"><label class="ph">${x.local||x.img?`<img src="${esc(x.local||thumb(x.img))}" alt="">`:'사진 추가<br><small style="font-size:10.5px">누르고 Ctrl+V</small>'}${x.busy?busyTag:''}<input type="file" accept="image/*" data-sph="${i}"></label><label class="ph" title="2번 사진 · 상품 단면 (오늘 코디·스타일링북에 쓰여요)">${x.local2||x.img2?`<img src="${esc(x.local2||thumb(x.img2))}" alt="">`:'2번 단면<br><small style="font-size:10.5px">코디용 · Ctrl+V</small>'}${x.busy2?busyTag:''}<input type="file" accept="image/*" data-sph2="${i}"></label>
+  $('sShop').innerHTML=S.sp.shop.map((x,i)=>{const sz=szParse(x.note),got=BG.has(shopKey(x)),wait=pendBuy.some(p=>p.x===x);return `<div class="item"><div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap"><label class="tog" style="font-size:13px;margin:0;flex:1;min-width:140px"><input type="checkbox" data-sck="${i}" ${x.ck?'checked':''}> 스타일링북에 넣기</label><button type="button" class="bgt${got?' on':''}${wait?' wait':''}" data-buy="${i}" aria-pressed="${got}" title="${got?'눌러서 미구입으로':'눌러서 구입으로'}${wait?' (저장하면 고객 앱에 반영돼요)':''}">${got?'구입 ✓':`미구입${dLeft(x.added)}`}</button></div><div class="top"><label class="ph">${x.local||x.img?`<img src="${esc(x.local||thumb(x.img))}" alt="">`:'사진 추가<br><small style="font-size:10.5px">누르고 Ctrl+V</small>'}${x.busy?busyTag:''}<input type="file" accept="image/*" data-sph="${i}"></label><label class="ph" title="2번 사진 · 상품 단면 (오늘 코디·스타일링북에 쓰여요)">${x.local2||x.img2?`<img src="${esc(x.local2||thumb(x.img2))}" alt="">`:'2번 단면<br><small style="font-size:10.5px">코디용 · Ctrl+V</small>'}${x.busy2?(x.busy2==='cut'?cutTag:busyTag):''}<input type="file" accept="image/*" data-sph2="${i}"></label>
    <div class="fields"><div class="g3" style="gap:8px"><select data-sf="round" data-si2="${i}">${rs.map(r=>`<option value="${r}" ${x.round===r?'selected':''}>${r}회차</option>`).join('')}</select><input type="text" placeholder="구분 (이너, 팬츠…)" value="${esc(x.cat)}" data-sf="cat" data-si2="${i}"><button class="btn sm del" data-srm2="${i}">삭제</button></div>
    <input type="text" placeholder="옷 브랜드 (예: 자라, 코스)" value="${esc(x.brand)}" data-sf="brand" data-si2="${i}"><input type="text" placeholder="상품 이름 (브랜드만 넣어도 돼요)" value="${esc(x.name)}" data-sf="name" data-si2="${i}"><input type="url" placeholder="상품 링크 (선택)" value="${esc(x.url)}" data-sf="url" data-si2="${i}"></div></div>
    <div class="mini"><b style="font-size:12.5px;color:var(--sub);align-self:center;margin-right:2px">입는 계절</b>${SEASONS.map(z=>`<button type="button" class="chip ${x.season.includes(z)?'on':''}" data-sse="${i}">${z}</button>`).join('')}</div>
@@ -576,13 +639,13 @@ $('shopCard').addEventListener('change',async e=>{const t=e.target;
   if(t.dataset.bi2!=null&&t.tagName==='SELECT'){S.sp.book[+t.dataset.bi2][t.dataset.bf2]=t.value;dirty=true;return}
   if(t.dataset.sck!=null){S.sp.shop[+t.dataset.sck].ck=t.checked;renderShop();return}
   if(t.dataset.si2!=null&&t.tagName==='SELECT'){S.sp.shop[+t.dataset.si2][t.dataset.sf]=t.value;dirty=true;return}
-  let its,files,label,F='img',L='local',BZ='busy';
-  if(t.dataset.badd2!=null){const b=S.sp.book[+t.dataset.badd2];files=[...t.files];its=files.map(()=>({img:'',busy:1}));b.photos.push(...its);label='스타일링북'}
+  let its,files,label,F='img',L='local',BZ='busy',CUT=0;const cutOn=$('autoCut').checked;   /* 2번 단면·스타일링북 사진만 자동 누끼(1번 모델컷은 그대로) */
+  if(t.dataset.badd2!=null){const b=S.sp.book[+t.dataset.badd2];files=[...t.files];its=files.map(()=>({img:'',busy:1}));b.photos.push(...its);label='스타일링북';CUT=cutOn?1:0}
   else if(t.dataset.sph!=null){files=[t.files[0]];its=[S.sp.shop[+t.dataset.sph]];its[0].busy=1;label='쇼핑'}
-  else if(t.dataset.sph2!=null){files=[t.files[0]];its=[S.sp.shop[+t.dataset.sph2]];F='img2';L='local2';BZ='busy2';its[0].busy2=1;label='쇼핑'}
+  else if(t.dataset.sph2!=null){files=[t.files[0]];its=[S.sp.shop[+t.dataset.sph2]];F='img2';L='local2';BZ='busy2';its[0].busy2=1;label='쇼핑';CUT=cutOn?1:0}
   else if(t.dataset.shadd!=null){files=[...t.files];const r=String(maxRound()||1);its=files.map(()=>({round:r,cat:'',items:'',url:'',note:'',name:'',img:'',season:[],busy:1}));S.sp.shop.push(...its);label='쇼핑'}else return;
   renderShop();
-  for(let n=0;n<files.length;n++){if(!files[n])continue;try{const r=await upload(files[n],label);its[n][F]=r.url;its[n][L]=r.local}catch(err){toast('사진 1장을 올리지 못했어요');if(F==='img')its[n].fail=1}delete its[n][BZ];renderShop()}
+  for(let n=0;n<files.length;n++){if(!files[n])continue;try{if(CUT){its[n][BZ]='cut';renderShop()}const r=await upload(files[n],label,CUT);its[n][F]=r.url;its[n][L]=r.local}catch(err){toast('사진 1장을 올리지 못했어요');if(F==='img')its[n].fail=1}delete its[n][BZ];renderShop()}
   S.sp.book.forEach(b=>b.photos=b.photos.filter(x=>!x.fail));S.sp.shop=S.sp.shop.filter(x=>!(x.fail&&!x.name&&!x.url));dirty=true;renderShop()});
 $('shopCard').addEventListener('click',e=>{const t=e.target.closest('button');if(!t||!S.sp)return;const B=S.sp.book;
   if(t.dataset.buy!=null){e.preventDefault();toggleBuy(+t.dataset.buy);return}
