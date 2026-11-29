@@ -109,6 +109,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--navy)}
 .bt .x{position:absolute;top:12px;right:12px;z-index:2;border:0;background:rgba(0,0,0,.55);color:#fff;border-radius:50%;width:22px;height:22px;font-size:11px;cursor:pointer}
 .badd{border:1.5px dashed #c9cde0;border-radius:12px;display:grid;place-items:center;text-align:center;font-size:13px;font-weight:700;color:#2f3d86;min-height:150px;position:relative;cursor:pointer}.badd input{position:absolute;inset:0;opacity:0;cursor:pointer}
 .tog{display:flex;gap:8px;align-items:center;font-weight:700;font-size:14px;cursor:pointer}.tog input{width:18px;height:18px}
+.tog.cutrow{font-size:13px;gap:7px;white-space:nowrap;overflow:hidden}.tog.cutrow small{font-weight:400;color:var(--muted);font-size:12px;overflow:hidden;text-overflow:ellipsis}@media(max-width:560px){.tog.cutrow small{display:none}}
 h4.sh{margin:22px 0 8px;font-size:15px;border-top:1px solid var(--line);padding-top:16px}h4.sh small{font-weight:500;color:var(--muted)}
 .bt .idb{position:absolute;top:12px;left:12px;z-index:2;background:var(--navy);color:#fff;border-radius:8px;padding:2px 7px;font-size:12px;font-weight:800}
 .bt select{margin-top:6px;font-size:13px;padding:7px 8px}
@@ -283,7 +284,7 @@ h4.sh{margin:22px 0 8px;font-size:15px;border-top:1px solid var(--line);padding-
    </div>
    <h4 class="sh">스타일링북 <small id="bookCnt"></small></h4>
    <p class="hint" style="margin-top:0">PPT 한 장 = 한 페이지예요. 첫 사진이 대표 사진(목록 썸네일)이 되니, 그 코디만의 옷이 보이는 사진을 ★ 대표로 골라 주세요. 사진은 끌어다 놓거나, 칸을 한 번 누르고 Ctrl+V로 붙여넣어도 돼요. 사진 여러 장 + 코멘트를 넣고 상황·날씨를 고르면, 고객 앱 '오늘 코디'와 스타일링북(PDF 저장 가능)에 그대로 나와요.</p>
-   <label class="tog" style="margin:0 0 10px;font-size:13px" title="켜 두면 2번 사진·스타일링북 사진을 올릴 때 배경을 지워 투명 PNG(최대 800px)로 저장해요"><input type="checkbox" id="autoCut" checked> 사진 올릴 때 자동 누끼 <small style="font-weight:400;color:var(--muted)">2번 단면 · 스타일링북 사진의 배경을 지워요</small></label>
+   <label class="tog cutrow" style="margin:0 0 10px" title="켜 두면 2번 단면·스타일링북 사진을 올릴 때 배경을 지워 투명 PNG(최대 800px)로 저장해요"><input type="checkbox" id="autoCut" checked> 사진 올릴 때 자동 누끼 <small>2번 단면 · 스타일링북 사진</small></label>
    <div id="sBook"></div>
    <button class="btn sm ghost" id="addPage" style="margin-top:10px">＋ 스타일링북 페이지 추가</button>
    <h4 class="sh">쇼핑 리스트</h4>
