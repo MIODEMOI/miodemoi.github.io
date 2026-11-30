@@ -468,7 +468,7 @@ async function loadList(){view('vList');$('list').innerHTML='<p class="hint">불
     $('refMasterList').innerHTML=refm.length?(grp('체형',['모래시계형','역삼각형','직사각형','라운드형','삼각형','8자형'])+grp('헤어',FACE_SHAPES)):'<p class="hint">아직 마스터가 없어요. 아래에서 종류를 골라 만들어 주세요.</p>';
     $('refMasterList').querySelectorAll('.row').forEach(r=>r.onclick=()=>openRow(r.dataset.c));
     refm.forEach(async m=>{try{const d=await api({action:'get',code:m.code});const n=(d.photos||[]).filter(p=>p.img).length;const el=$('refMasterList').querySelector('.mkc[data-c="'+m.code+'"]');if(el)el.textContent=((m.sex==='남'?'남 · ':'')+(n?'사진 '+n+'장 · ':'')+m.code)}catch(e){}});
-    const wards=j.list.filter(c=>isWardM(c.name));
+    const wards=j.list.filter(c=>isWardM(c.name)).sort((a,b)=>(wardSexM(a.name)==='남'?1:0)-(wardSexM(b.name)==='남'?1:0));
     $('wardList').innerHTML=wards.length?wards.map(m=>`<div class="row" data-c="${esc(m.code)}"><div><b>${esc(wardSexM(m.name)==='남'?'남성 옷장':'여성 옷장')}</b><small class="wkc" data-c="${esc(m.code)}">${esc(m.code)}</small></div><span class="go">열기 ›</span></div>`).join(''):'<p class="hint">아직 옷장이 없어요. 아래에서 여성·남성 옷장을 만들어 주세요.</p>';
     $('wardList').querySelectorAll('.row').forEach(r=>r.onclick=()=>openRow(r.dataset.c));
     wards.forEach(async m=>{try{const d=await api({action:'get',code:m.code});const n=((d.shopper||{}).shop||[]).length;const el=$('wardList').querySelector('.wkc[data-c="'+m.code+'"]');if(el)el.textContent=(n?'옷 '+n+'개 · ':'')+m.code}catch(e){}});
