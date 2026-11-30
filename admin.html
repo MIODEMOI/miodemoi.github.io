@@ -716,7 +716,7 @@ function renderMkBox(){
   const box=$('mkBox');box.innerHTML='';
   if(!S||!isMaster(S.name))return;
   const tone=masterTone(S.name);
-  $('eTitle').textContent='메이크업 마스터 · '+tone;
+  $('eTitle').textContent='메이크업 마스터 · '+tone;$('preview').hidden=true;
   box.innerHTML='<div class="done mkbox"><b>메이크업 마스터 · '+esc(tone)+'</b>'
    +'<p class="hint" style="margin:5px 0 10px">톤별 신상품 목록이에요. 고객 목록에는 나오지 않고, 저장하면 이 마스터가 업데이트돼요.</p>'
    +'<div class="mkrow"><select id="seedSel"><option value="">다른 고객 제품에서 복사…</option>'+mkClients().map(c=>'<option value="'+esc(c.code)+'">'+esc((c.name||'').replace(/님$/,''))+' · '+esc(c.kind||'')+'</option>').join('')+'</select><button class="btn sm ghost" id="seedGo">복사</button></div>'
