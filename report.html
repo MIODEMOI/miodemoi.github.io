@@ -138,6 +138,18 @@ nav button[aria-current="true"]:after{content:"";position:absolute;top:0;left:30
 .msg{text-align:center;color:var(--muted);padding:60px 10px;font-size:15px}
 [hidden]{display:none!important}
 .blur2{display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}.bl{position:relative;border-radius:12px;overflow:hidden;background:#fff;border:1px solid var(--line)}.bl img{display:block;width:100%}.bl.app{max-width:230px;margin:14px auto 0;border-radius:22px;box-shadow:0 6px 20px rgba(0,0,0,.12)}.lock{position:absolute;right:8px;top:8px;background:rgba(29,26,23,.8);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px}
+/* 컬러 가이드 — 위(모노크롬 규칙)는 그대로 보이고, 아래 상세 조합만 흐리게 + 잠금 안내 */
+.lk{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--paper);max-height:330px;margin-bottom:14px}
+.lk .lkin{filter:blur(5.5px);-webkit-filter:blur(5.5px);transform:scale(1.012);transform-origin:top center;pointer-events:none;user-select:none}
+.lk .lkin .card{margin:0;border:0;border-radius:0}
+.lk:after{content:"";position:absolute;left:0;right:0;bottom:0;height:60px;background:linear-gradient(rgba(255,255,255,0),#fff);pointer-events:none}
+.lk .lkov{position:absolute;inset:0;display:grid;place-items:center;padding:14px;background:rgba(255,255,255,.3)}
+.lk .lkbox{max-width:298px;text-align:center;background:rgba(255,253,250,.96);border:1px solid #eadbc7;border-radius:16px;padding:16px 16px 15px;box-shadow:0 8px 24px rgba(96,74,52,.1)}
+.lk .lkbox .k{margin:0 0 6px}
+.lk .lkt{margin:0;font-size:15.5px;font-weight:800;letter-spacing:-.02em;line-height:1.4}
+.lk .lkd{margin:7px 0 0;font-size:13.5px;line-height:1.6;color:var(--sub)}
+.lk .lkbox .btn{margin-top:12px;padding:11px;font-size:14px;border-radius:12px}
+.card > .combo:first-child h4:first-child{margin-top:0}
 .pchips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -18px 12px;padding:0 18px}.pchips::-webkit-scrollbar{display:none}.pchips button{flex:none;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;font-weight:600;color:var(--sub);cursor:pointer}.pchips button.on{background:var(--ink);color:#fff;border-color:var(--ink)}.pchips small{opacity:.6;margin-left:2px}
 .ptbl{width:100%;border-collapse:collapse;margin-top:12px}.ptbl th{text-align:left;font-size:16px;font-weight:800;padding:14px 0;border-top:1px solid var(--line);width:80px;vertical-align:top}.ptbl td{text-align:right;padding:14px 0;border-top:1px solid var(--line);line-height:1.5}.ptbl s{color:var(--muted);font-size:13px}.ptbl .off{display:inline-block;margin-left:6px;font-size:12px;font-weight:800;color:#fff;background:var(--bad);border-radius:6px;padding:1px 6px}.ptbl b{font-size:18px;font-weight:800}.ptbl small{display:block;font-size:13px;color:var(--good);font-weight:700}
 .appnote{margin-top:14px;background:var(--soft);border-radius:14px;padding:14px 16px;font-size:14.5px;line-height:1.65;color:var(--sub)}.appnote b{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}
@@ -252,21 +264,32 @@ function colorRes(){
    <div class="tog"><button class="on" data-m="c">컬러</button><button data-m="bw">흑백 모드</button></div>
    <div class="tees">${tees.map(t=>`<figure><img src="${esc(t.img)}" alt="${esc(t.n)}" loading="lazy" referrerpolicy="no-referrer"><figcaption>${esc(t.n)}</figcaption></figure>`).join('')}</div>${C.teeNote?`<p class="desc" style="margin-top:10px">${esc(C.teeNote)}</p>`:''}</div>`:'');
 }
-function colorGuide(){
+const MONO_RULE=['— 화이트와 블랙은 채도 없이 명도만 있는 무채색이에요. 어울리지 않는 컬러가 없어요.','— 무채색과 컬러의 코디는 톤인톤 · 톤온톤으로 분류하지 않아요.','— 블랙 + 블랙도 소재가 다르면 질감 때문에 다른 컬러로 보여요. 다른 컬러라고 생각하고 입으세요!'];
+/* 컬러 가이드 — 잠금(lock)일 때는 모노크롬 규칙까지 보이고, 아래 상세 조합만 흐리게 + 안내 */
+function lockBox(inner){
+  return `<div class="lk"><div class="lkin">${inner}</div><div class="lkov"><div class="lkbox">
+   <p class="k">COLOR GUIDE</p><p class="lkt">컬러 조합 · 톤인톤 · 톤온톤</p>
+   <p class="lkd">패션 컨설팅을 포함해 받으시면<br>내 컬러에 맞춘 조합 전체를 열람할 수 있어요.</p>
+   <a class="btn" href="http://pf.kakao.com/_ESuxln" target="_blank" rel="noopener">카카오톡으로 문의하기</a>
+  </div></div></div>`;
+}
+function colorGuide(opt){
+  opt=opt===true?{lock:true}:(opt||{});
   const C0=D.color||{},C=Object.assign({},C0,{combos:L(C0.combos).length?C0.combos:DEF_COMBOS,tit:L(C0.tit).length?C0.tit:['라이트블루','라이트핑크','라벤더','민트'],tot:L(C0.tot).length?C0.tot:['라이트블루','스카이','블루','네이비']});
   const groups={};L(C.combos).forEach(p=>{const [a,b]=p.split('+').map(s=>s.trim());if(!a||!b)return;(groups[cname(a)]=groups[cname(a)]||[]).push([a,b])});
-  return head('','COLOR GUIDE','꼭 알아야 할 컬러 코디')+
-  `<div class="card"><p class="k">MONOCHROME</p><p class="desc">상·하의를 같은 컬러로 입는 걸 모노크롬 룩이라고 해요.</p>
-   <ul class="rule"><li>— 화이트와 블랙은 채도 없이 명도만 있는 무채색이에요. 어울리지 않는 컬러가 없어요.</li><li>— 무채색과 컬러의 코디는 톤인톤 · 톤온톤으로 분류하지 않아요.</li><li>— 블랙 + 블랙도 소재가 다르면 질감 때문에 다른 컬러로 보여요. 다른 컬러라고 생각하고 입으세요!</li></ul>
-   ${Object.keys(groups).length?`<div class="combo">${Object.entries(groups).map(([g,ps])=>`<h4>${esc(g)} 조합</h4><div class="pairs">${ps.map(([a,b])=>`<div class="pair"><div><i style="background:${hex(a)}"></i><i style="background:${hex(b)}"></i></div>${esc(cname(a))} + ${esc(cname(b))}</div>`).join('')}</div>`).join('')}</div>`:''}</div>`+
-  ((L(C.tit).length||L(C.tot).length)?`<div class="card"><p class="k">TONE IN TONE · TONE ON TONE</p>
+  const mono=`<div class="card"><p class="k">MONOCHROME</p><p class="desc">상·하의를 같은 컬러로 입는 걸 모노크롬 룩이라고 해요.</p>
+   <ul class="rule">${MONO_RULE.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
+  const pairs=Object.keys(groups).length?`<div class="card"><div class="combo">${Object.entries(groups).map(([g,ps])=>`<h4>${esc(g)} 조합</h4><div class="pairs">${ps.map(([a,b])=>`<div class="pair"><div><i style="background:${hex(a)}"></i><i style="background:${hex(b)}"></i></div>${esc(cname(a))} + ${esc(cname(b))}</div>`).join('')}</div>`).join('')}</div></div>`:'';
+  const tones=(L(C.tit).length||L(C.tot).length)?`<div class="card"><p class="k">TONE IN TONE · TONE ON TONE</p>
    ${L(C.tit).length?`<h4 style="margin:8px 0 0;font-size:14px">톤인톤</h4><p class="desc" style="color:var(--muted);font-size:13px">색은 달라도 톤(밝기·선명함)을 맞추는 조합. 흑백 모드로 톤이 비슷한지 체크하세요.</p><div class="chips">${L(C.tit).map(c=>`<span><i style="background:${hex(c)}"></i>${esc(cname(c))}</span>`).join('')}</div>`:''}
    ${L(C.tot).length?`<h4 style="margin:16px 0 0;font-size:14px">톤온톤</h4><p class="desc" style="color:var(--muted);font-size:13px">같은 색 안에서 밝기만 달리하는 조합. 그라데이션을 떠올리면 쉬워요.</p><div class="chips">${L(C.tot).map(c=>`<span><i style="background:${hex(c)}"></i>${esc(cname(c))}</span>`).join('')}</div>`:''}
-   <p style="font-size:11px;color:var(--muted);margin:10px 0 0">* 색상 칩은 예시예요.</p></div>`:'');
+   <p style="font-size:11px;color:var(--muted);margin:10px 0 0">* 색상 칩은 예시예요.</p></div>`:'';
+  const detail=pairs+tones;
+  return (opt.nohead?'':(opt.head||head('','COLOR GUIDE','꼭 알아야 할 컬러 코디')))+mono+(opt.lock?lockBox(detail):detail);
 }
 function colorTab(){
   if(PCM)return colorRes();
-  return colorRes()+colorGuide()+gallery(D.styles,s=>/퍼스널컬러/.test(s.sec))+prodSec();
+  return colorRes()+colorGuide({lock:LKC})+gallery(D.styles,s=>/퍼스널컬러/.test(s.sec))+prodSec();
 }
 
 function prodSec(){
@@ -372,7 +395,9 @@ function styleOutro(){
   ${perkCard()}
   ${EMB?'':`<button class="btn" style="width:100%;border:0;font:inherit;font-weight:700" onclick="show(FC?'brand':'shopper')">${FC?'추천 브랜드 보기':MY?'나의 퍼스널쇼퍼 코디 보기':'퍼스널쇼퍼 가격 · 견본 보기'} →</button>`}<a class="btn" style="background:transparent;color:var(--ink);border:1.5px solid var(--ink)" href="http://pf.kakao.com/_ESuxln" target="_blank" rel="noopener">카카오톡으로 문의하기</a></div>`;
 }
-function styleTab(){return head('04','RECOMMEND STYLING','추천 스타일')+stylePhotos()+styleOutro()}
+function styleTab(){return head('04','RECOMMEND STYLING','추천 스타일')+stylePhotos()+(BS?colorTipSec():'')+styleOutro()}
+/* 체형+퍼스널쇼퍼 리포트 — 컬러 데이터가 있을 때만 스타일 탭 아래에 컬러 팁 */
+function colorTipSec(){if(!hasC())return '';return colorGuide({lock:true,head:'<div class="sec-h"><small>COLOR TIP</small><h2>컬러 팁</h2></div>'})}
 const SAMPLE=window.SAMPLE||{look:['shopper_sample_1.jpg','shopper_sample_2.jpg'],shop:['shopper_sample_3.jpg','shopper_sample_4.jpg'],app:'shopper_sample_app.jpg'};
 const EMB=document.documentElement.classList.contains('embed');let MY=null,ONEPAGE=false,ESEC='';/* 앱 안: 탭 없이 전 섹션 한 페이지, 섹션을 지정하면 그 섹션만 *//* 이 고객의 '오늘 뭐 입지' 데이터 (퍼스널쇼퍼 이용 고객만) */
 function myShopperTab(){const n=FC?'06':'05',u='ootd.html?c='+encodeURIComponent(code);
@@ -398,7 +423,7 @@ function shopperTab(skipPerk){
   ${skipPerk?'':perkCard()}
   <a class="btn" href="http://pf.kakao.com/_ESuxln" target="_blank" rel="noopener">퍼스널쇼퍼 문의하기 (카카오톡)</a>`;
 }
-let FC=false,BS=false;/* BS: 체형분석+퍼스널쇼퍼 (퍼스널컬러 없음, 온라인 체형분석 고객용) */
+let FC=false,BS=false,LKC=false;/* BS: 체형분석+퍼스널쇼퍼 (퍼스널컬러 없음, 온라인 체형분석 고객용) · LKC: 컬러 가이드 상세를 잠그는 리포트 */
 const BRAND_KO={OUTER:'아우터',INNER:'이너',PANTS:'팬츠',ACCESSORIES:'액세서리',DRESS:'원피스',SKIRT:'스커트'};
 const SHOP_CATS=['OUTER','INNER','PANTS','ACCESSORIES','DRESS','SKIRT'];
 function brandTab(){
@@ -413,11 +438,11 @@ function brandTab(){
 }
 const TABS={color:colorTab,face:faceTab,body:bodyTab,style:styleTab,brand:brandTab,shopper:shopperTab};
 const SAMPLE2=window.SAMPLE2||{face:'sample_face.jpg',body:'sample_body.jpg'};
-function pcGuideTab(){return head('02','COLOR GUIDE','컬러 코디 가이드').replace(/^/,'')+colorGuide().replace(/<div class="sec-h">[\s\S]*?<\/div>/,'')+gallery(D.styles,s=>!/헤어|흑백/.test(s.sec))}
+function pcGuideTab(){return head('03','COLOR GUIDE','컬러 코디 가이드')+colorGuide({lock:true,nohead:1})+gallery(D.styles,s=>!/헤어|흑백/.test(s.sec))}
 function pcProdTab(){const fem=/^여/.test(D.sex||'');return prodSec().replace(/<div class="sec-h"><small>[^<]*<\/small><h2>/,`<div class="sec-h"><small>02 ${fem?'MAKEUP':'SKIN & BASE'}</small><h2>`)||head('02',fem?'MAKEUP':'SKIN CARE','추천 제품')+'<div class="card"><p class="desc">추천 제품을 준비하고 있어요.</p></div>'}
 function pcNextTab(){
   const lock='<span class="lock">🔒 견본</span>';
-  return head('03','NEXT STEP','다음 단계 추천')+
+  return head('04','NEXT STEP','다음 단계 추천')+
   `<p class="desc" style="margin:-4px 2px 14px;color:var(--muted)">퍼스널컬러에 얼굴형·체형 분석과 퍼스널쇼퍼를 더하면 이렇게 받아 보실 수 있어요. 실제 고객님 결과물이라 흐리게 처리했어요.</p>
   <div class="card"><p class="k">BODY & FACE</p><p class="big ko" style="font-size:20px">얼굴형 · 체형 분석</p>
    <p class="desc">얼굴 비율로 어울리는 헤어·안경을, 체형으로 잘 맞는 옷의 핏과 피해야 할 핏을 알려 드려요. 퍼스널컬러 결과와 함께 한 리포트로 받아 보실 수 있어요.</p>
@@ -447,7 +472,7 @@ function onePage(){
   const P=[];
   if(PCM){
     if(hasC())P.push(colorRes());
-    P.push(colorGuide());
+    P.push(colorGuide({lock:true}));
     const g=gallery(D.styles,s=>/퍼스널컬러/.test(s.sec));if(g)P.push(g);
     if((D.products||[]).length)P.push(pcProdTab());
   }else{
@@ -485,14 +510,14 @@ const FIXED_F=[
 function addFixed(){if(!D||!/^여/.test(D.sex||''))return;D.styles=D.styles||[];
  FIXED_F.filter(f=>!PCM||/퍼스널컬러|컬러 코디/.test(f.sec)).forEach(f=>{const m=D.styles.find(x=>x.sec===f.sec);if(m&&(m.items||[]).length)return;const g={sec:f.sec,desc:(m&&m.desc)||f.desc,items:f.items.map(([img,cap,row])=>({img,cap,row:row||0}))};if(m)Object.assign(m,g);else D.styles.push(g)})}
 function start(){
-  PCM=/퍼스널컬러/.test(D.kind||'');FC=!PCM&&/패션컨설팅/.test(D.kind||'');BS=!PCM&&!FC&&/체형\+퍼스널쇼퍼/.test(D.kind||'');D.shop=(D.products||[]).filter(p=>SHOP_CATS.includes(p.cat));D.products=(D.products||[]).filter(p=>!SHOP_CATS.includes(p.cat));addFixed();
+  PCM=/퍼스널컬러/.test(D.kind||'');FC=!PCM&&/패션컨설팅/.test(D.kind||'');BS=!PCM&&!FC&&/체형\+퍼스널쇼퍼/.test(D.kind||'');LKC=PCM||BS;D.shop=(D.products||[]).filter(p=>SHOP_CATS.includes(p.cat));D.products=(D.products||[]).filter(p=>!SHOP_CATS.includes(p.cat));addFixed();
   $('who').textContent=PCM?`${D.name||'고객'} 님의 퍼스널컬러 분석`:`${D.name||'고객'} 님을 위한 퍼스널컬러 · 얼굴형 · 체형 분석`;$('date').textContent=D.date||'';
   if(FC){document.querySelector('.cover h1').textContent='Fashion Consulting Report';$('who').textContent=`${D.name||'고객'} 님을 위한 퍼스널컬러 · 얼굴형 · 체형 · 브랜드 컨설팅`;
     document.querySelector('#nav div').innerHTML=['color:퍼스널컬러','face:얼굴형','body:체형','style:스타일','brand:브랜드','shopper:퍼스널쇼퍼'].map((x,i)=>{const [t,n]=x.split(':');return `<button data-t="${t}"${i?'':' aria-current="true"'}><b>0${i+1}</b>${n}</button>`}).join('');}
   if(BS){$('who').textContent=`${D.name||'고객'} 님을 위한 얼굴형 · 체형 분석`;
     document.querySelector('#nav div').innerHTML=['face:얼굴형','body:체형','style:스타일','shopper:퍼스널쇼퍼'].map((x,i)=>{const [t,n]=x.split(':');return `<button data-t="${t}"${i?'':' aria-current="true"'}><b>0${i+1}</b>${n}</button>`}).join('');}
   if(PCM){document.querySelector('.cover h1').textContent='Personal Color Report';const fem=/^여/.test(D.sex||'');
-    document.querySelector('#nav div').innerHTML=`<button data-t="color" aria-current="true"><b>01</b>진단 결과</button><button data-t="pcprod"><b>02</b>${fem?'메이크업':'스킨케어'}</button><button data-t="pcnext"><b>03</b>다음 단계</button>`;}
+    document.querySelector('#nav div').innerHTML=`<button data-t="color" aria-current="true"><b>01</b>진단 결과</button><button data-t="pcprod"><b>02</b>${fem?'메이크업':'스킨케어'}</button><button data-t="pcguide"><b>03</b>컬러 가이드</button><button data-t="pcnext"><b>04</b>다음 단계</button>`;}
   if(EMB){document.querySelectorAll('nav button[data-t="shopper"]').forEach(b=>b.remove());$('nav').remove();
     ESEC=(SEC0&&TABS[SEC0])?SEC0:'';renderNow();listenShow();autoHeight();return}
   $('nav').hidden=false;document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.t));show(SEC0&&TABS[SEC0]?SEC0:(BS?'face':'color'));
@@ -501,6 +526,8 @@ function start(){
   /* 예시 리포트: report.html?demo=female|shopper — 항상 지금 리포트 화면에 예시 데이터만 넣어서 보여 줘요 */
   const DM=new URLSearchParams(location.search).get('demo');
   if(!D&&/^(female|shopper)$/.test(DM||'')){try{window.DEMO=D=await (await fetch('demo/'+DM+'.json')).json();document.title='리포트 예시 ('+(DM==='female'?'여성':'퍼스널쇼퍼 추가')+') | 미오드모이'}catch(e){$('app').innerHTML='<p class="msg">예시를 불러오지 못했어요.</p>';return}}
+  const DK=new URLSearchParams(location.search).get('kind');   /* 예시 화면을 다른 리포트 종류로 볼 때 (?demo=shopper&kind=체형+퍼스널쇼퍼) */
+  if(D&&DK)D.kind=DK;
   if(D){start();return}
   if(!code){$('app').innerHTML='<p class="msg">미오드모이에서 받은 전용 링크로 들어와 주세요.</p>';return}
   try{const [rt,ot]=await Promise.all([sbGet(code,'report'),EMB?'':sbGet(code,'ootd').catch(()=>'')]);const j=JSON.parse(rt);

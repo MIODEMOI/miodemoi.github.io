@@ -133,6 +133,19 @@ h4.sh{margin:22px 0 8px;font-size:15px;border-top:1px solid var(--line);padding-
 .pic .cov{position:absolute;left:5px;top:5px;background:var(--navy);color:#fff;font-size:11px;font-weight:800;border-radius:6px;padding:2px 7px}.pic .mv{position:absolute;left:5px;bottom:5px;border:0;background:rgba(255,255,255,.92);color:var(--navy);font:inherit;font-size:11px;font-weight:800;border-radius:6px;padding:3px 7px;cursor:pointer}
 .libbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:4px 0 10px}.libbar small{color:#8a8d99;font-size:12px}
 .bgt{font-family:inherit;font-size:12px;font-weight:800;line-height:1.2;padding:6px 12px;border-radius:999px;background:#f1efe9;color:#9a8f80;border:1.5px solid transparent;cursor:pointer;white-space:nowrap}.bgt.on{background:#2ba59a;color:#fff}.bgt:active{transform:scale(.96)}.bgt.wait{border-color:#d9a23a;border-style:dashed}
+/* 메이크업 마스터 */
+.mkbox{background:#f3f8f7;border-color:#cfe9e3}
+.mkbox b{font-size:14.5px}
+.mkrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.mkrow select{flex:1 1 160px;min-width:0;width:auto;font-size:14px;padding:9px 10px;border-radius:11px}
+.mkrow input[type=text]{flex:1 1 160px;min-width:0}
+.mkprev{margin-top:4px}
+.mkline{display:flex;gap:9px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line);font-size:14px;cursor:pointer}
+.mkline:first-of-type{border-top:0}
+.mkline input{width:18px;height:18px;flex:none;margin:2px 0 0}
+.mkline b{font-size:14.5px}
+.mkline small{display:block;color:var(--muted);font-size:12.5px;font-weight:400;margin-top:1px}
+#mkTone{flex:1 1 170px}
 </style>
 </head>
 <body>
@@ -150,12 +163,24 @@ h4.sh{margin:22px 0 8px;font-size:15px;border-top:1px solid var(--line);padding-
  <h2>체형분석 리포트</h2>
  <button class="btn full" id="new">＋ 새 고객 리포트 만들기</button>
  <div class="card list" id="list" style="margin-top:12px"><p class="hint">불러오는 중...</p></div>
+
+ <h2>메이크업 마스터</h2>
+ <div class="card">
+  <p class="hint" style="margin-top:0">톤별 신상품 목록이에요. 고객 목록에는 나오지 않고, 여기서 한 번 고쳐 두면 퍼스널컬러 고객의 메이크업 제품을 이 목록으로 채울 수 있어요.</p>
+  <div class="list" id="masterList" style="margin-top:4px"><p class="hint">불러오는 중...</p></div>
+  <div class="mkrow" style="margin-top:12px">
+   <input type="text" id="mkTone" list="dlTone" placeholder="톤 이름 (예: 여름 쿨 화이티시)">
+   <select id="mkSex"><option value="여">여</option><option value="남">남</option></select>
+   <button class="btn sm" id="mkAdd">＋ 마스터 만들기</button>
+  </div>
+ </div>
 </section>
 
 <section id="vEdit" hidden><div class="ed">
  <nav class="side" id="side"></nav>
  <div class="form">
  <h2 id="eTitle">새 고객</h2>
+ <div id="mkBox"></div>
  <div id="draftBox"></div>
 
  <details class="card" open><summary><span class="n">1</span>기본 정보<span class="st" id="st1"></span></summary>
@@ -214,7 +239,7 @@ h4.sh{margin:22px 0 8px;font-size:15px;border-top:1px solid var(--line);padding-
  </details>
 
  <details class="card"><summary><span class="n">4</span><span id="prodTitle">제품 추천</span><span class="st" id="st4"></span></summary>
-  <div class="libbar" id="libBar"><button class="btn sm ghost" id="libLoad">↻ 같은 톤 고객 자료 불러오기</button><small id="libMsg">퍼스널컬러 메인을 입력하면 제품 · 톤인톤 · 톤온톤 · 컬러 코디 예시 중 빈 칸이 자동으로 채워져요</small></div>
+  <div class="libbar" id="libBar"><button class="btn sm" id="mkLoad">마스터에서 채우기</button><button class="btn sm ghost" id="libLoad">↻ 지난 고객 자료</button><small id="libMsg">퍼스널컬러 메인을 입력하면 마스터(톤별 목록)에서 제품이 채워져요 · 마스터가 없으면 지난 고객 자료에서 가져와요</small></div>
   <div id="prods"></div>
   <button class="btn ghost full" id="addProd" style="margin-top:10px">＋ 제품 추가</button>
  </details>
@@ -316,7 +341,7 @@ const BODY={여:['역삼각형','직사각형','라운드형','삼각형','모�
 const CATS={여:['베이스','아이','브로우','립','블러셔','스킨케어','선케어','클렌징'],남:['클렌징','스킨케어','선케어','베이스','립케어','헤어']};
 const SECS=['퍼스널컬러 활용 예','자켓 허리선의 중요성','팬츠 고르는 방법','흑백 티셔츠','추천 헤어스타일','팬츠 스타일링','아우터 스타일링','셔츠 스타일링','원피스 스타일링','스커트 스타일링','데님 스타일링','자켓 WORST & BEST','컬러 코디 예시'];
 const LEVELS=['고명도','중고명도','중명도','중저명도','저명도'];const LV=g=>[...g.querySelectorAll('.chip')].map(b=>b.textContent);
-let PW='',S=null,dirty=false;let pendBuy=[];   // 저장 전(새 아이템)에 누른 구입 체크 — 저장이 끝나면 서버에 반영
+let PW='',S=null,dirty=false;let pendBuy=[];let CLIENTS=[];   // 고객 목록 캐시(마스터 시드 고르기에 씀)   // 저장 전(새 아이템)에 누른 구입 체크 — 저장이 끝나면 서버에 반영
 try{PW=localStorage.getItem('mio-admin-pw')||''}catch(e){}
 
 function toast(t){$('toast').textContent=t;$('toast').classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').classList.remove('on'),2200)}
@@ -328,13 +353,26 @@ $('login').onclick=async()=>{PW=$('pw').value.trim();$('loginMsg').textContent='
 $('logout').onclick=logout;
 $('toList').onclick=()=>{if(dirty&&!confirm('저장하지 않은 내용이 있어요. 목록으로 갈까요?'))return;loadList()};
 $('new').onclick=()=>openEdit({code:'',name:'',values:{'측정 방식':'대면','리포트 종류':'종합'},products:[],photos:[]});
+$('mkAdd').onclick=()=>{
+  const tone=$('mkTone').value.trim();if(!tone)return toast('톤 이름을 적어 주세요');
+  const sx=$('mkSex').value;
+  if((CLIENTS||[]).some(c=>isMaster(c.name)&&masterTone(c.name)===tone&&((sx==='남')===/^남/.test(c.sex||''))))return toast('같은 톤의 마스터가 이미 있어요');
+  openEdit({code:'',name:'기본자료 메이크업 · '+tone,values:{'리포트 종류':'퍼스널컬러','성별':sx,'측정 방식':'대면'},products:[],photos:[]});
+  toast('제품을 넣고 저장하면 마스터가 만들어져요');
+};
 
-async function loadList(){view('vList');$('list').innerHTML='<p class="hint">불러오는 중...</p>';
-  try{const j=await api({action:'list'});
-    $('list').innerHTML=j.list.length?j.list.map(c=>`<div class="row" data-c="${esc(c.code)}"><div><b>${esc(c.name||'(이름 없음)')}</b><small>${esc([c.kind,c.shop&&c.kind!=='퍼스널쇼퍼만'?'퍼스널쇼퍼':'',c.sex,c.type,c.date,c.code].filter(Boolean).join(' · '))}</small></div><span class="go">열기 ›</span></div>`).join(''):'<p class="hint">아직 고객이 없어요. 위 버튼으로 만들어 주세요.</p>';
-    $('list').querySelectorAll('.row').forEach(r=>r.onclick=async()=>{toast('불러오는 중...');try{openEdit(await api({action:'get',code:r.dataset.c}))}catch(e){toast(e.message)}});
-    const tones=new Set();j.list.forEach(()=>{});
+async function loadList(){view('vList');$('list').innerHTML='<p class="hint">불러오는 중...</p>';$('masterList').innerHTML='<p class="hint">불러오는 중...</p>';
+  try{const j=await api({action:'list'});CLIENTS=j.list.slice();
+    const normal=j.list.filter(c=>!isTpl(c.name)),masters=j.list.filter(c=>isMaster(c.name));
+    $('list').innerHTML=normal.length?normal.map(c=>`<div class="row" data-c="${esc(c.code)}"><div><b>${esc(c.name||'(이름 없음)')}</b><small>${esc([c.kind,c.shop&&c.kind!=='퍼스널쇼퍼만'?'퍼스널쇼퍼':'',c.sex,c.type,c.date,c.code].filter(Boolean).join(' · '))}</small></div><span class="go">열기 ›</span></div>`).join(''):'<p class="hint">아직 고객이 없어요. 위 버튼으로 만들어 주세요.</p>';
+    $('list').querySelectorAll('.row').forEach(r=>r.onclick=()=>openRow(r.dataset.c));
+    $('masterList').innerHTML=masters.length?masters.map(m=>`<div class="row" data-c="${esc(m.code)}"><div><b>${esc(masterTone(m.name)||'(톤 이름 없음)')}</b><small class="mkc" data-c="${esc(m.code)}">${esc((m.sex||'여')+' · '+m.code)}</small></div><span class="go">열기 ›</span></div>`).join(''):'<p class="hint">아직 마스터가 없어요. 아래에서 톤 이름을 적고 만들어 주세요.</p>';
+    $('masterList').querySelectorAll('.row').forEach(r=>r.onclick=()=>openRow(r.dataset.c));
+    masters.forEach(async m=>{try{const d=await api({action:'get',code:m.code});const n=(d.products||[]).filter(x=>!isB(x)).length;const el=$('masterList').querySelector('.mkc[data-c="'+m.code+'"]');if(el)el.textContent=(m.sex||'여')+' · 제품 '+n+'개 · '+m.code}catch(e){}});
+    const tones=[...new Set(masters.map(m=>masterTone(m.name)).filter(Boolean))];
+    $('dlTone').innerHTML=tones.map(t=>`<option value="${esc(t)}">`).join('');
   }catch(e){$('list').innerHTML='<p class="hint">'+esc(e.message)+'</p>'}}
+async function openRow(code){toast('불러오는 중...');try{openEdit(await api({action:'get',code}))}catch(e){toast(e.message)}}
 
 /* ---------- editor ---------- */
 function openEdit(d){
@@ -576,8 +614,9 @@ async function libFind(){
   return {name:best.d.name,tone:best.d.values['퍼스널컬러 메인'],exact:bs===3,d:best.d,pr:best.pr.map(p=>({cat:p.cat||'',name:p.name||'',brand:p.brand||'',shade:p.shade||'',how:p.how||'',url:p.url||'',img:p.img||''}))};
 }
 async function libFill(auto){
-  const keep=S.products.length&&(auto||!confirm('지금 있는 제품을 같은 톤 고객 제품으로 바꿀까요? (취소하면 제품은 그대로, 빈 칸만 채워요)'));
   $('libMsg').textContent='찾는 중...';
+  try{if(await mkFill(auto))return}catch(e){}
+  const keep=S.products.length&&(auto||!confirm('지금 있는 제품을 같은 톤 고객 제품으로 바꿀까요? (취소하면 제품은 그대로, 빈 칸만 채워요)'));
   try{const r=await libFind();if(keep)r.pr=S.products;else{S.products=r.pr;dirty=true;renderProds()}r.got=libExtra(r.d);
     $('libMsg').textContent=`${r.name||'이전 고객'} 님(${r.tone})에게서 제품 ${r.pr.length}개${r.got&&r.got.length?', '+r.got.join(' · '):''}를 가져왔어요. 비어 있던 칸만 채웠으니 고객에 맞게 고쳐 주세요.`;if(!r.exact)toast('완전히 같은 톤이 없어 가장 가까운 톤에서 가져왔어요');}
   catch(e){$('libMsg').textContent=e.message}
@@ -585,10 +624,110 @@ async function libFill(auto){
 $('libLoad').onclick=()=>libFill(false);
 document.addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.k==='퍼스널컬러 메인'&&e.target.value.trim())libFill(true)});
 
+/* ---------- 메이크업 마스터 (톤별 신상품 목록 · 숨은 '기본자료 메이크업 · {톤}' 행) ----------
+   DB·Edge Function 수정 없이 '기본자료' 숨은 고객 행을 마스터로 쓴다.
+   · 여기서 한 번 고쳐 두면 퍼스널컬러 고객 제품을 마스터로 채울 수 있다(톤 3단계 폴백 매칭).
+   · 김정원님 같은 실고객 데이터는 읽기만 한다(복사 시드해도 원본은 그대로). */
+function isMaster(n){return /^기본자료\s*메이크업/.test(String(n||''))}
+function masterTone(n){return String(n||'').replace(/^기본자료\s*메이크업\s*[·:]\s*/,'').trim()}
+const mkStrip=p=>({cat:p.cat||'',name:p.name||'',brand:p.brand||'',shade:p.shade||'',how:p.how||'',url:p.url||'',img:p.img||''});
+const MASTERS={};
+async function masterFind(tone,sx){
+  if(!String(tone||'').trim())return null;
+  const j=await api({action:'list'});
+  const ms=j.list.filter(c=>isMaster(c.name)&&(sx==='남'?/^남/.test(c.sex||''):!/^남/.test(c.sex||'')));
+  let best=null,bs=0;ms.forEach(m=>{const sc=toneScore(tone,masterTone(m.name));if(sc>bs){bs=sc;best=m}});
+  if(!best)return null;
+  const d=MASTERS[best.code]||await api({action:'get',code:best.code});MASTERS[best.code]=d;
+  return {code:best.code,tone:masterTone(best.name),score:bs,pr:(d.products||[]).filter(p=>!isB(p)).map(mkStrip),d};
+}
+async function mkFill(auto){
+  const m=await masterFind(S.values['퍼스널컬러 메인'],sex());
+  if(!m)return false;
+  let replace=!S.products.length;
+  if(S.products.length&&!auto)replace=!confirm('지금 있는 제품 '+S.products.length+'개를 마스터('+m.tone+') 제품 '+m.pr.length+'개로 바꿀까요?\n취소하면 제품은 그대로 두고 빈 톤인톤·톤온톤만 채워요');
+  if(replace&&m.pr.length){S.products=m.pr.map(p=>Object.assign({},p));dirty=true;renderProds()}
+  const got=[];
+  [['톤인톤 컬러','톤인톤'],['톤온톤 컬러','톤온톤']].forEach(([k,l])=>{const v=(m.d.values||{})[k];if(v&&!String(S.values[k]||'').trim()){S.values[k]=v;const el=document.querySelector('[data-k="'+k+'"]');if(el)el.value=v;got.push(l)}});
+  if(got.length){dirty=true;calc();status()}
+  $('libMsg').textContent='마스터 · '+m.tone+(m.score<3?' (가장 가까운 톤)':'')+'에서 제품 '+S.products.length+'개'+(got.length?' · '+got.join(' · '):'')+'를 채웠어요. 고객에 맞게 고쳐 주세요.';
+  return true;
+}
+$('mkLoad').onclick=async()=>{
+  if(!(S.values['퍼스널컬러 메인']||'').trim())return toast('퍼스널컬러 메인을 먼저 입력해 주세요');
+  $('libMsg').textContent='마스터 찾는 중...';
+  try{if(!(await mkFill(false)))$('libMsg').textContent='이 톤의 메이크업 마스터가 아직 없어요. 고객 목록의 [메이크업 마스터]에서 만들어 주세요.'}
+  catch(e){$('libMsg').textContent=e.message}
+};
+/* 마스터 편집 화면 — 시드(다른 고객 제품 복사) · 퍼스널컬러 고객 전체에 적용 */
+function mkClients(){return (CLIENTS||[]).filter(c=>!isTpl(c.name))}
+async function seedFrom(){
+  const code=$('seedSel').value;if(!code)return toast('복사할 고객을 골라 주세요');
+  if(S.products.length&&!confirm('지금 마스터에 있는 제품 '+S.products.length+'개를 지우고 그 고객 제품으로 바꿀까요?'))return;
+  try{const d=await api({action:'get',code});
+    const pr=(d.products||[]).filter(p=>!isB(p)).map(mkStrip);
+    if(!pr.length)return toast('그 고객에는 메이크업 제품이 없어요');
+    S.products=pr;
+    ['톤인톤 컬러','톤온톤 컬러','추천 컬러 조합'].forEach(k=>{const v=(d.values||{})[k];if(v&&!String(S.values[k]||'').trim()){S.values[k]=v;const el=document.querySelector('[data-k="'+k+'"]');if(el)el.value=v}});
+    dirty=true;renderProds();calc();status();
+    toast('제품 '+pr.length+'개를 가져왔어요. 저장을 눌러 마스터에 반영해 주세요.');
+  }catch(e){toast(e.message)}
+}
+async function applyAllPreview(){
+  const p=$('mkPrev');p.innerHTML='<p class="hint" style="margin-top:12px">대상 고객을 확인하는 중…</p>';
+  const tone=masterTone(S.name),sx=/^남/.test(S.values['성별']||'')?'남':'여';
+  try{
+    const j=await api({action:'list'});
+    const cand=j.list.filter(c=>!isTpl(c.name)&&/퍼스널컬러|종합|패션컨설팅/.test(c.kind||'')&&(sx==='남'?/^남/.test(c.sex||''):!/^남/.test(c.sex||'')));
+    const rows=await Promise.all(cand.map(async c=>{const d=await api({action:'get',code:c.code});
+      return {c,d,tone:(d.values||{})['퍼스널컬러 메인']||'',n:(d.products||[]).filter(x=>!isB(x)).length}}));
+    if(!rows.length){p.innerHTML='<p class="hint" style="margin-top:12px">지금은 적용할 퍼스널컬러 고객이 없어요.</p>';return}
+    p.innerHTML='<p class="hint" style="margin-top:12px">적용할 고객만 체크하세요. 제품이 없는 고객은 기본으로 체크돼 있어요.</p>'
+      +rows.map((r,i)=>'<label class="mkline"><input type="checkbox" data-ck="'+i+'"'+(r.n?'':' checked')+'><span><b>'+esc((r.c.name||'').replace(/님$/,''))+'</b><small>'+esc((r.tone||'톤 없음')+' · 제품 '+r.n+'개'+(r.n?'':' · 비어 있음'))+'</small></span></label>').join('')
+      +'<div class="mkrow" style="margin-top:10px"><button class="btn sm" id="mkDo">체크한 고객에게 적용</button><button class="btn sm ghost" id="mkNone">제품 없는 고객만</button></div>';
+    $('mkNone').onclick=()=>rows.forEach((r,i)=>{const el=p.querySelector('[data-ck="'+i+'"]');if(el)el.checked=!r.n});
+    $('mkDo').onclick=()=>applyToRows(rows,p);
+  }catch(e){p.innerHTML='<p class="hint" style="margin-top:12px">'+esc(e.message)+'</p>'}
+}
+async function applyToRows(rows,p){
+  if(dirty)return toast('먼저 마스터를 저장한 뒤 적용해 주세요');
+  const pick=rows.filter((r,i)=>{const el=p.querySelector('[data-ck="'+i+'"]');return el&&el.checked});
+  if(!pick.length)return toast('적용할 고객을 체크해 주세요');
+  const mpr=S.products.map(mkStrip);
+  if(!mpr.length)return toast('마스터에 제품이 없어요');
+  const names=pick.map(r=>(r.c.name||r.c.code).replace(/님$/,''));
+  if(!confirm(names.join(', ')+'\n\n위 '+pick.length+'명의 메이크업 제품을 마스터 제품 '+mpr.length+'개로 바꿀까요?\n사진 · 레퍼런스 · 퍼스널쇼퍼 내용은 그대로 둡니다.'))return;
+  let ok=0;const fail=[];
+  for(const r of pick){
+    try{
+      const d=r.d,shop=(d.products||[]).filter(isB);
+      await api({action:'save',code:d.code,name:d.name,values:d.values||{},
+        products:mpr.concat(shop),photos:d.photos||[],
+        reportOff:/퍼스널쇼퍼만/.test((d.values||{})['리포트 종류']||''),
+        shopper:d.shopper||null});
+      ok++;
+    }catch(e){fail.push((r.c.name||r.c.code)+': '+e.message)}
+  }
+  p.innerHTML='<p class="hint" style="margin-top:12px">'+ok+'명에게 적용했어요.'+(fail.length?'<br>실패: '+esc(fail.join(' / ')):'')+'</p>';
+  toast(ok+'명에게 적용했어요'+(fail.length?' · 실패 '+fail.length+'명':''));
+}
+function renderMkBox(){
+  const box=$('mkBox');box.innerHTML='';
+  if(!S||!isMaster(S.name))return;
+  const tone=masterTone(S.name);
+  $('eTitle').textContent='메이크업 마스터 · '+tone;
+  box.innerHTML='<div class="done mkbox"><b>메이크업 마스터 · '+esc(tone)+'</b>'
+   +'<p class="hint" style="margin:5px 0 10px">톤별 신상품 목록이에요. 고객 목록에는 나오지 않고, 저장하면 이 마스터가 업데이트돼요.</p>'
+   +'<div class="mkrow"><select id="seedSel"><option value="">다른 고객 제품에서 복사…</option>'+mkClients().map(c=>'<option value="'+esc(c.code)+'">'+esc((c.name||'').replace(/님$/,''))+' · '+esc(c.kind||'')+'</option>').join('')+'</select><button class="btn sm ghost" id="seedGo">복사</button></div>'
+   +'<div class="mkrow" style="margin-top:8px"><button class="btn sm" id="applyAll">퍼스널컬러 고객 전체에 적용</button></div>'
+   +'<div id="mkPrev"></div></div>';
+  $('seedGo').onclick=seedFrom;$('applyAll').onclick=applyAllPreview;
+}
+
 /* ---------- 여성 고정 페이지: '기본자료 여성' 고객에서 자동으로 넣기 ---------- */
 const isTpl=n=>/^기본자료/.test(String(n||'').replace(/\s/g,''));
 let TPL=null;
-async function tplGet(){if(TPL)return TPL;const j=await api({action:'list'});const t=j.list.find(c=>isTpl(c.name)&&!/남/.test(c.name));if(!t)return TPL={none:1};return TPL=await api({action:'get',code:t.code})}
+async function tplGet(){if(TPL)return TPL;const j=await api({action:'list'});const t=j.list.find(c=>isTpl(c.name)&&!isMaster(c.name)&&!/남/.test(c.name));if(!t)return TPL={none:1};return TPL=await api({action:'get',code:t.code})}
 async function tplFill(){
   if(!S||sex()!=='여'||isTpl(S.name))return;
   try{const t=await tplGet();if(t.none)return;
@@ -836,9 +975,21 @@ $('save').onclick=async()=>{
   const so=/퍼스널쇼퍼만/.test(S.values['리포트 종류']||'');
   $('save').disabled=true;$('save').textContent='저장 중...';
   try{
+    /* 퍼스널컬러 고객인데 메이크업 제품이 하나도 없으면 마스터에서 자동으로 채워 저장한다 */
+    if(!isTpl(S.name)&&/퍼스널컬러/.test(S.values['리포트 종류']||'')&&!S.products.length){
+      try{const m=await masterFind(S.values['퍼스널컬러 메인'],sex());
+        if(m&&m.pr.length){S.products=m.pr.map(p=>Object.assign({},p));renderProds();toast('마스터에서 제품 '+m.pr.length+'개를 채웠어요')}
+      }catch(e){}
+    }
     const photos=[];S.secs.forEach(s=>{if(!s.items.length)photos.push({sec:s.sec,desc:s.desc,img:'',cap:''});s.items.forEach((it,j)=>photos.push({sec:s.sec,desc:j===0?s.desc:'',img:it.img,cap:it.cap}))});
-    const j=await api({action:'save',code:S.code,name:S.name.trim(),values:S.values,products:S.products.concat(S.shop.map(b=>Object.assign({},b,{name:b.name||b.brand||'아이템'}))).map(({busy,local,...p})=>p),photos,reportOff:so,shopper:shopPayload()});
+    const j=await api({action:'save',code:S.code,name:S.name.trim(),values:S.values,products:S.products.concat(S.shop.map(b=>Object.assign({},b,{name:b.name||b.brand||'아이템'}))).map(({busy,local,...p})=>p),photos,reportOff:so||isMaster(S.name),shopper:shopPayload()});
     dropLocal('mio-draft-new');S.code=j.code;await flushBuy();dropLocal();dirty=false;$('barMsg').textContent='저장됨 · 코드 '+S.code;$('preview').hidden=false;$('eTitle').textContent=S.name+' 리포트';
+    if(isMaster(S.name)){
+      $('barMsg').textContent='저장됨 · 마스터 '+masterTone(S.name);$('eTitle').textContent='메이크업 마스터 · '+masterTone(S.name);
+      $('doneBox').innerHTML='<div class="done mkbox"><b>마스터를 저장했어요 ✓</b><p class="hint" style="margin:6px 0 10px">'+esc(masterTone(S.name))+' · 제품 '+S.products.length+'개</p><div class="mkrow"><button class="btn sm" id="mkGo">고객 목록으로</button></div></div>';
+      $('mkGo').onclick=loadList;$('doneBox').scrollIntoView({behavior:'smooth',block:'center'});toast('저장했어요');
+      $('save').disabled=false;upd();return;
+    }
     const olink=SITE+'ootd.html?c='+S.code,slink=SITE+'stylebook.html?c='+S.code;
     const onlyBook=so&&S.shopOn&&!S.pub;   // 1회 고객 — 앱 대신 스타일링북(인쇄·PDF)을 보낸다
     const both=!so&&S.shopOn&&S.pub;   // 분석+퍼스널쇼퍼 고객 — 앱 링크 하나로 (하단 메뉴에 분석 항목이 각각 있습니다)
@@ -862,10 +1013,26 @@ const SECN=['기본 정보','치수','퍼스널컬러','제품','얼굴형','체
 function side(){const cards=[...document.querySelectorAll('#vEdit details.card')];cards.forEach((c,i)=>{if(!c.id||/^sec\d/.test(c.id))c.id='sec'+(i+1)});
   $('side').innerHTML=cards.map((c,i)=>{const st=c.querySelector('.st');return `<a href="#${c.id}"><span class="n">${c.id==='brandCard'?'★':c.id==='shopCard'?'S':(i<7?i+1:i-1)}</span><span>${SECN[i]}<small class="${st&&st.classList.contains('ok')?'ok':''}">${esc(st?st.textContent:'')||'&nbsp;'}</small></span></a>`}).join('');
   $('side').querySelectorAll('a').forEach(a=>a.onclick=e=>{e.preventDefault();const t=document.querySelector(a.getAttribute('href'));t.open=true;window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-80,behavior:'smooth'})})}
-function cardHidden(i){if(i===2||i===5)return true;const k=(S&&S.values['리포트 종류'])||'',pc=/퍼스널컬러/.test(k),fc=/패션컨설팅/.test(k),so=/퍼스널쇼퍼만/.test(k),bs=/체형\+퍼스널쇼퍼/.test(k);return (bs&&i===3)||(pc&&[1,4,5].includes(i))||(i===7&&!fc)||(so&&((i>=1&&i<=7)||i===9))}
+/* 카드 번호(1 기본정보 · 2 치수 · 3 퍼스널컬러 · 4 제품 · 5 얼굴형 · 6 체형 · 7 사진 · ★ 브랜드 · S 쇼퍼 · 8 마무리)로 숨김을 정한다.
+   (예전에는 목록 위치(i===2·5)로 숨겨서 퍼스널컬러·체형 카드가 늘 숨겨져 있었다 → 톤을 입력할 수 없어 마스터 매칭도 막혔음) */
+function cardHidden(i){
+  const cards=[...document.querySelectorAll('#vEdit details.card')],c=cards[i];if(!c)return false;
+  const el=c.querySelector('summary .n'),lb=el?el.textContent.trim():'';
+  const k=(S&&S.values['리포트 종류'])||'',pc=/퍼스널컬러/.test(k),fc=/패션컨설팅/.test(k),so=/퍼스널쇼퍼만/.test(k),bs=/체형\+퍼스널쇼퍼/.test(k);
+  if(S&&isMaster(S.name))return !/^(1|3|4)$/.test(lb);
+  if(lb==='2')return pc||so;
+  if(lb==='3')return so;
+  if(lb==='4')return bs||so;
+  if(lb==='5')return pc||so;
+  if(lb==='6')return pc||so;
+  if(lb==='7')return so;
+  if(lb==='★')return !fc;
+  if(lb==='8')return so;
+  return false;
+}
 const _status=status;status=function(){_status();if($('side')){side();document.querySelectorAll('#side a').forEach((x,i)=>x.hidden=cardHidden(i))}};
 const wide=()=>matchMedia('(min-width:1000px)').matches;
-function preview(){if(!S||!S.code){$('pvF').removeAttribute('src');$('pvMsg').hidden=false;return}$('pvMsg').hidden=true;$('pvF').src=SITE+(/퍼스널쇼퍼만/.test(S.values['리포트 종류']||'')?'ootd.html?c=':'report.html?c=')+encodeURIComponent(S.code)+'&t='+Date.now()}
+function preview(){if(!S||!S.code||isMaster(S.name)){$('pvF').removeAttribute('src');$('pvMsg').hidden=false;return}$('pvMsg').hidden=true;$('pvF').src=SITE+(/퍼스널쇼퍼만/.test(S.values['리포트 종류']||'')?'ootd.html?c=':'report.html?c=')+encodeURIComponent(S.code)+'&t='+Date.now()}
 $('pvR').onclick=preview;
 /* 정리 시점 = SQL과 같은 규칙: 매일 04:00 KST에 (오늘 - 3개월, 월말 보정) >= added 이면 삭제 */
 const purgeAt=a=>{const m=String(a||'').match(/^(\d{4})-(\d{2})-(\d{2})/);if(!m)return null;const A=Date.UTC(+m[1],+m[2]-1,+m[3]);
@@ -889,7 +1056,7 @@ function snapshot(){const photos=[];S.secs.forEach(s=>{if(!s.items.length)photos
 function keepLocal(){if(!S||!dirty)return;try{localStorage.setItem(dkey(),JSON.stringify(snapshot()))}catch(e){}}
 function dropLocal(k){try{localStorage.removeItem(k||dkey())}catch(e){}}
 setInterval(keepLocal,3000);window.addEventListener('beforeunload',keepLocal);
-const _open=openEdit;openEdit=function(d,restoring){_open(d);$('draftBox').innerHTML='';
+const _open=openEdit;openEdit=function(d,restoring){_open(d);renderMkBox();$('draftBox').innerHTML='';
   if(!restoring){let L=null;try{L=JSON.parse(localStorage.getItem('mio-draft-'+(d.code||'new'))||'null')}catch(e){}
     if(L&&(!d.code||L.code===d.code)){const t=new Date(L._t);$('draftBox').innerHTML=`<div class="done" style="background:#fff7e8;border-color:#f1dfb8"><b>저장하지 않은 작업이 있어요</b><p class="hint" style="margin:4px 0 10px">${t.getMonth()+1}월 ${t.getDate()}일 ${t.getHours()}:${String(t.getMinutes()).padStart(2,'0')}에 이 컴퓨터에 보관된 작업이에요.</p><div style="display:flex;gap:8px"><button class="btn sm" id="dlUse">이어서 하기</button><button class="btn sm ghost" id="dlDrop">버리기</button></div></div>`;
       $('dlUse').onclick=()=>{$('draftBox').innerHTML='';openEdit(L,true);dirty=true;$('barMsg').textContent='이어서 작업 중 · 저장하기를 눌러야 시트에 저장돼요';toast('불러왔어요')};$('dlDrop').onclick=()=>{dropLocal('mio-draft-'+(d.code||'new'));$('draftBox').innerHTML=''}}}if(wide())document.querySelectorAll('#vEdit details.card').forEach(c=>c.open=true);status();preview()};
