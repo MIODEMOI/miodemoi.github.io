@@ -146,6 +146,21 @@ h4.sh{margin:22px 0 8px;font-size:15px;border-top:1px solid var(--line);padding-
 .mkline b{font-size:14.5px}
 .mkline small{display:block;color:var(--muted);font-size:12.5px;font-weight:400;margin-top:1px}
 #mkTone{flex:1 1 170px}
+/* 엑셀 붙여넣기 · 체형·헤어 레퍼런스 */
+.xlcard{background:#fbfaf6}
+.xlcard .libbar{margin:8px 0 0}
+.xlprev .mkline b{font-size:14px}
+.xlprev .mkline small{word-break:break-word;overflow-wrap:anywhere}
+.xlprev .xlrow{padding:6px 0;font-size:13.5px;align-items:center}
+.xlprev .xlrow input{width:16px;height:16px;margin:0}
+.xlprev .xlrow small{display:inline;margin:0 0 0 6px;font-size:12.5px}
+.rmh{display:flex;align-items:baseline;gap:6px;margin:12px 0 2px;font-size:13px;font-weight:800;color:var(--sub)}
+.rmh:first-child{margin-top:2px}
+.rmh small{font-weight:600;color:var(--muted);font-size:12px}
+.xlprev .hint{word-break:break-word;overflow-wrap:anywhere}
+.rb{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 12px;padding:10px 12px;background:#f3f8f7;border:1px solid #cfe9e3;border-radius:14px}
+.rb .b{flex:none}
+.rb small{flex:1 1 150px;min-width:0;color:var(--muted);font-size:12.5px;line-height:1.45;word-break:break-word;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -174,6 +189,18 @@ h4.sh{margin:22px 0 8px;font-size:15px;border-top:1px solid var(--line);padding-
    <button class="btn sm" id="mkAdd">＋ 마스터 만들기</button>
   </div>
  </div>
+
+ <h2>체형 · 헤어 마스터</h2>
+ <div class="card">
+  <p class="hint" style="margin-top:0">체형·얼굴형별 기본 문구와 레퍼런스 사진이에요. 고객 목록에는 나오지 않고, 고객 카드의 [체형 레퍼런스 채우기] · [헤어 레퍼런스 채우기]가 여기 내용을 가져다 써요.</p>
+  <div class="list" id="refMasterList" style="margin-top:4px"><p class="hint">불러오는 중...</p></div>
+  <div class="mkrow" style="margin-top:12px">
+   <select id="rmKind"><option value="body">체형</option><option value="hair">헤어</option></select>
+   <select id="rmSex"><option value="여">여</option><option value="남">남</option></select>
+   <select id="rmType"></select>
+   <button class="btn sm" id="rmAdd">＋ 마스터 만들기</button>
+  </div>
+ </div>
 </section>
 
 <section id="vEdit" hidden><div class="ed">
@@ -181,6 +208,7 @@ h4.sh{margin:22px 0 8px;font-size:15px;border-top:1px solid var(--line);padding-
  <div class="form">
  <h2 id="eTitle">새 고객</h2>
  <div id="mkBox"></div>
+ <div id="xlBox"></div>
  <div id="draftBox"></div>
 
  <details class="card" open><summary><span class="n">1</span>기본 정보<span class="st" id="st1"></span></summary>
@@ -245,6 +273,7 @@ h4.sh{margin:22px 0 8px;font-size:15px;border-top:1px solid var(--line);padding-
  </details>
 
  <details class="card"><summary><span class="n">5</span>얼굴형<span class="st" id="st5"></span></summary>
+  <div class="rb"><button class="btn sm b" id="hairLoad" type="button">헤어 레퍼런스 채우기</button><small id="hairMsg">얼굴형을 고르면 균형 포인트 · 추천/피할 헤어 · 레퍼런스 사진을 채워요</small></div>
   <label class="f"><span>얼굴형</span><input type="text" list="dlFace" data-k="얼굴형" placeholder="예) 계란형"></label>
   <datalist id="dlFace"><option>계란형</option><option>각진형</option><option>둥근형</option><option>긴형</option><option>하트형</option><option>다이아몬드형</option></datalist>
   <label class="f"><span>균형 포인트 <small>(한 줄에 하나)</small></span><textarea data-k="균형 포인트"></textarea></label>
@@ -263,6 +292,7 @@ h4.sh{margin:22px 0 8px;font-size:15px;border-top:1px solid var(--line);padding-
  </details>
 
  <details class="card"><summary><span class="n">6</span>체형<span class="st" id="st6"></span></summary>
+  <div class="rb"><button class="btn sm b" id="bodyLoad" type="button">체형 레퍼런스 채우기</button><small id="bodyMsg">체형을 고르면 요약 · 스타일 · 핏 · 레퍼런스 사진을 채워요</small></div>
   <div class="f"><span>체형</span><div class="chips" data-one="체형" id="bodyChips"></div></div>
   <label class="f"><span>체형 요약 <small>(결과 아래 2~3문장)</small></span><textarea data-k="체형 요약"></textarea></label>
   <label class="f"><span>체형 분석 노트 <small>(한 줄에 하나)</small></span><textarea data-k="체형 분석 노트"></textarea></label>
@@ -361,7 +391,7 @@ $('mkAdd').onclick=()=>{
   toast('제품을 넣고 저장하면 마스터가 만들어져요');
 };
 
-async function loadList(){view('vList');$('list').innerHTML='<p class="hint">불러오는 중...</p>';$('masterList').innerHTML='<p class="hint">불러오는 중...</p>';
+async function loadList(){view('vList');$('list').innerHTML='<p class="hint">불러오는 중...</p>';$('masterList').innerHTML='<p class="hint">불러오는 중...</p>';$('refMasterList').innerHTML='<p class="hint">불러오는 중...</p>';
   try{const j=await api({action:'list'});CLIENTS=j.list.slice();
     const normal=j.list.filter(c=>!isTpl(c.name)),masters=j.list.filter(c=>isMaster(c.name));
     $('list').innerHTML=normal.length?normal.map(c=>`<div class="row" data-c="${esc(c.code)}"><div><b>${esc(c.name||'(이름 없음)')}</b><small>${esc([c.kind,c.shop&&c.kind!=='퍼스널쇼퍼만'?'퍼스널쇼퍼':'',c.sex,c.type,c.date,c.code].filter(Boolean).join(' · '))}</small></div><span class="go">열기 ›</span></div>`).join(''):'<p class="hint">아직 고객이 없어요. 위 버튼으로 만들어 주세요.</p>';
@@ -369,6 +399,13 @@ async function loadList(){view('vList');$('list').innerHTML='<p class="hint">불
     $('masterList').innerHTML=masters.length?masters.map(m=>`<div class="row" data-c="${esc(m.code)}"><div><b>${esc(masterTone(m.name)||'(톤 이름 없음)')}</b><small class="mkc" data-c="${esc(m.code)}">${esc((m.sex||'여')+' · '+m.code)}</small></div><span class="go">열기 ›</span></div>`).join(''):'<p class="hint">아직 마스터가 없어요. 아래에서 톤 이름을 적고 만들어 주세요.</p>';
     $('masterList').querySelectorAll('.row').forEach(r=>r.onclick=()=>openRow(r.dataset.c));
     masters.forEach(async m=>{try{const d=await api({action:'get',code:m.code});const n=(d.products||[]).filter(x=>!isB(x)).length;const el=$('masterList').querySelector('.mkc[data-c="'+m.code+'"]');if(el)el.textContent=(m.sex||'여')+' · 제품 '+n+'개 · '+m.code}catch(e){}});
+    const refm=j.list.filter(c=>isRefM(c.name));
+    const grp=(kind,order)=>{const L=refm.filter(c=>(kind==='체형'?isBodyM(c.name):isHairM(c.name)));
+      L.sort((a,b)=>{const ia=order.indexOf(refType(a.name)),ib=order.indexOf(refType(b.name));return (ia<0?99:ia)-(ib<0?99:ib)});
+      return L.length?`<div class="rmh">${kind}<small>${L.length}개</small></div>`+L.map(m=>`<div class="row" data-c="${esc(m.code)}"><div><b>${esc(refType(m.name)||'(이름 없음)')}</b><small class="mkc" data-c="${esc(m.code)}">${esc(m.sex==='남'?'남 · ':'')+esc(m.code)}</small></div><span class="go">열기 ›</span></div>`).join(''):''};
+    $('refMasterList').innerHTML=refm.length?(grp('체형',['모래시계형','역삼각형','직사각형','라운드형','삼각형','8자형'])+grp('헤어',FACE_SHAPES)):'<p class="hint">아직 마스터가 없어요. 아래에서 종류를 골라 만들어 주세요.</p>';
+    $('refMasterList').querySelectorAll('.row').forEach(r=>r.onclick=()=>openRow(r.dataset.c));
+    refm.forEach(async m=>{try{const d=await api({action:'get',code:m.code});const n=(d.photos||[]).filter(p=>p.img).length;const el=$('refMasterList').querySelector('.mkc[data-c="'+m.code+'"]');if(el)el.textContent=((m.sex==='남'?'남 · ':'')+(n?'사진 '+n+'장 · ':'')+m.code)}catch(e){}});
     const tones=[...new Set(masters.map(m=>masterTone(m.name)).filter(Boolean))];
     $('dlTone').innerHTML=tones.map(t=>`<option value="${esc(t)}">`).join('');
   }catch(e){$('list').innerHTML='<p class="hint">'+esc(e.message)+'</p>'}}
@@ -399,7 +436,7 @@ function syncChips(){
 }
 document.addEventListener('click',e=>{
   const b=e.target.closest('.chip');if(!b||!b.parentElement)return;const g=b.parentElement;
-  if(g.dataset.one){e.preventDefault();set(g.dataset.one,b.classList.contains('on')?'':b.textContent);syncChips();if(g.dataset.one==='성별'){renderBody();renderProds();renderBrands();tplFill()}status()}
+  if(g.dataset.one){e.preventDefault();set(g.dataset.one,b.classList.contains('on')?'':b.textContent);syncChips();if(g.dataset.one==='성별'){renderBody();renderProds();renderBrands();tplFill()}if(g.dataset.one==='체형'&&String(S.values['체형']||'').trim())bodyFill(true);status()}
   else if(g.dataset.range){e.preventDefault();b.classList.toggle('on');const on=[...g.querySelectorAll('.chip')].map((x,i)=>x.classList.contains('on')?i:-1).filter(i=>i>=0);
     set(g.dataset.range,on.length?(on.length===1?LV(g)[on[0]]:LV(g)[on[0]]+' ~ '+LV(g)[on[on.length-1]]):'');syncChips();status()}
 });
@@ -714,7 +751,22 @@ async function applyToRows(rows,p){
 }
 function renderMkBox(){
   const box=$('mkBox');box.innerHTML='';
-  if(!S||!isMaster(S.name))return;
+  if(!S)return;
+  if(isRefM(S.name)){
+    const kind=isBodyM(S.name)?'체형':'헤어',type=refType(S.name);
+    $('eTitle').textContent=kind+' 마스터 · '+type;$('preview').hidden=true;
+    box.innerHTML='<div class="done mkbox"><b>'+esc(kind+' 마스터 · '+type)+'</b>'
+     +'<p class="hint" style="margin:5px 0 10px">'+(kind==='체형'
+        ?'이 체형 고객의 [체형 레퍼런스 채우기]가 쓰는 요약 · 분석 노트 · 스타일 · 핏 문구예요. 7번 레퍼런스 사진의 <b>잘 어울리는 스타일</b> 섹션 사진도 함께 쓰여요.'
+        :'이 얼굴형 고객의 [헤어 레퍼런스 채우기]가 쓰는 문구예요. 7번 레퍼런스 사진의 <b>추천 헤어스타일</b> 섹션 사진도 함께 쓰여요. 균형 포인트는 치수로 계산해 채워요.')+'</p>'
+     +'<div class="mkrow"><select id="refSeedSel"><option value="">다른 고객에게서 복사…</option>'+mkClients().map(c=>'<option value="'+esc(c.code)+'">'+esc((c.name||'').replace(/님$/,''))+' · '+esc(c.kind||'')+'</option>').join('')+'</select><button class="btn sm ghost" id="refSeedGo">복사</button></div>'
+     +'<div class="mkrow" style="margin-top:8px"><button class="btn sm" id="refDefaults">기본 문구 채우기</button></div>'
+     +'</div>';
+    $('refDefaults').onclick=()=>{const n=refSeedDefaults();toast(n?'기본 문구 '+n+'칸을 넣었어요':'이미 다 채워져 있어요')};
+    $('refSeedGo').onclick=refSeedFrom;
+    return;
+  }
+  if(!isMaster(S.name))return;
   const tone=masterTone(S.name);
   $('eTitle').textContent='메이크업 마스터 · '+tone;$('preview').hidden=true;
   box.innerHTML='<div class="done mkbox"><b>메이크업 마스터 · '+esc(tone)+'</b>'
@@ -725,10 +777,250 @@ function renderMkBox(){
   $('seedGo').onclick=seedFrom;$('applyAll').onclick=applyAllPreview;
 }
 
+/* ---------- 엑셀 붙여넣기 (체형분석_고객입력표 '고객 입력' 시트) ----------
+   엑셀에서 한 줄(이름~대비감)을 복사해 붙여넣거나, '항목<탭>값' 두 칸 표를 붙여넣으면 칸을 채운다.
+   채우기 전에 어떤 칸이 채워지는지 보여 주고, 이미 값이 있는 칸은 기본으로 그대로 둔다. */
+const XLIDX={0:'이름',1:'성별',3:'어깨둘레',4:'가슴둘레',5:'허리둘레',6:'엉덩이둘레',7:'허벅지둘레',8:'상안부(cm)',9:'중안부(cm)',10:'하안부(cm)',11:'체형',13:'얼굴형',14:'퍼스널컬러 메인',15:'퍼스널컬러 서브',16:'명도',19:'채도',20:'대비감',21:'피할 컬러',22:'액세서리·안경테',24:'체형 분석 코멘트'};
+const XLLAB={'이름':'이름','성별':'성별','어깨둘레':'어깨둘레','가슴둘레':'가슴둘레','허리둘레':'허리둘레','엉덩이둘레':'엉덩이둘레','허벅지둘레':'허벅지둘레','상안부':'상안부(cm)','중안부':'중안부(cm)','하안부':'하안부(cm)','체형직접진단':'체형','얼굴형':'얼굴형','메인톤':'퍼스널컬러 메인','서브톤':'퍼스널컬러 서브','명도':'명도','채도':'채도','대비감':'대비감','피할컬러':'피할 컬러','액세서리':'액세서리·안경테','체형특징':'체형 분석 코멘트'};
+const XLKEYS=Object.keys(XLLAB).sort((a,b)=>b.length-a.length);
+const XLSHORT={'이름':'고객 이름','성별':'성별','어깨둘레':'어깨','가슴둘레':'가슴','허리둘레':'허리','엉덩이둘레':'엉덩이','허벅지둘레':'허벅지','상안부(cm)':'상안부','중안부(cm)':'중안부','하안부(cm)':'하안부','체형':'체형','얼굴형':'얼굴형','퍼스널컬러 메인':'메인 톤','퍼스널컬러 서브':'서브 톤','명도':'명도','채도':'채도','대비감':'대비감','피할 컬러':'피할 컬러','액세서리·안경테':'액세서리 · 안경테','체형 분석 코멘트':'체형 특징'};
+const xlNorm=s=>String(s||'').replace(/\s/g,'').replace(/[()（）]/g,'');
+function xlField(label){const n=xlNorm(label);if(!n)return '';for(const k of XLKEYS){if(n===k||n.startsWith(k))return XLLAB[k]}return ''}
+const xlClean=v=>String(v==null?'':v).trim().replace(/\s*cm$/i,'').replace(/,/g,'').trim();
+function xlParse(t){
+  const rows=String(t||'').replace(/\r/g,'').split('\n').map(l=>l.trim()).filter(Boolean).map(l=>l.split('\t').map(c=>c.trim()));
+  if(!rows.length)return {err:'붙여넣은 내용이 없어요'};
+  const out=[];
+  if(rows.length>=3&&rows.every(r=>r.length<=2)){
+    const skip=[];
+    rows.forEach(r=>{if(r.length<2)return;const f=xlField(r[0]);if(!f){if(r[0])skip.push(r[0]);return}const v=xlClean(r[1]);if(v)out.push({k:f,v})});
+    return out.length?{items:out,skip}:{err:'아는 항목이 없어요. 엑셀의 항목 이름 그대로 붙여넣어 주세요'};
+  }
+  let bi=-1,bn=0;
+  rows.forEach((r,i)=>{const nums=r.filter(c=>/^-?[\d.]+$/.test(xlClean(c))).length;if(r.length>=6&&nums>=3){bi=i;bn=r.length}});
+  if(bi<0)return {err:'값이 들어 있는 줄까지 함께 복사해 주세요 (이름 · 치수 · 체형이 있는 고객 줄)'};
+  const vals=rows[bi],hdr=bi>0&&rows[bi-1].length===bn?rows[bi-1]:null;
+  const out2=[];
+  vals.forEach((v,j)=>{const f=hdr?xlField(hdr[j]):(XLIDX[j]||'');if(!f)return;const c=xlClean(v);if(c)out2.push({k:f,v:c})});
+  return {items:out2,skip:['연령대 · 체형 표시명 · 그레이스케일 · 계산된 비율 · 미리보기 칸']};
+}
+function xlSync(){if(!S)return;document.querySelectorAll('[data-k]').forEach(el=>el.value=S.values[el.dataset.k]||'');syncChips();renderBody();calc();status()}
+function renderXlBox(){
+  const box=$('xlBox');if(!box)return;
+  if(!S||isTpl(S.name)){box.innerHTML='';return}
+  box.innerHTML='<div class="card xlcard"><b style="font-size:15px">엑셀 붙여넣기</b>'
+   +'<p class="hint" style="margin:4px 0 8px">\'체형분석_고객입력표\'의 <b>고객 입력</b> 시트에서 이름부터 대비감까지 한 줄을 복사해 붙여넣으세요. 항목·값 두 칸으로 된 표도 돼요.</p>'
+   +'<textarea id="xlText" placeholder="여기에 붙여넣기 (Ctrl+V)" style="min-height:62px"></textarea>'
+   +'<div class="libbar"><button class="btn sm" id="xlGo">미리보기</button><small id="xlMsg">치수 · 얼굴형 · 체형 · 컬러 · 체형 특징이 자동으로 들어가요</small></div>'
+   +'<div id="xlPrev" class="xlprev"></div></div>';
+  $('xlGo').onclick=()=>{
+    const r=xlParse($('xlText').value);
+    if(r.err){$('xlPrev').innerHTML='<p class="hint" style="color:var(--red)">'+esc(r.err)+'</p>';return}
+    $('xlPrev').innerHTML='<p class="hint" style="margin-top:10px">채울 항목 <b>'+r.items.length+'</b>개'+(r.skip.length?' · 건너뜀: '+esc(r.skip.join(' · ')):'')+'</p>'
+     +r.items.map((x,i)=>{const cur=x.k==='이름'?String(S.name||''):String(S.values[x.k]||'');return '<label class="mkline xlrow"><input type="checkbox" data-xli="'+i+'" checked><span><b>'+esc(XLSHORT[x.k]||x.k)+'</b><small>'+esc(x.v)+(cur&&cur!==x.v?' · 지금 '+esc(cur):'')+(cur&&cur===x.v?' · 같음':'')+'</small></span></label>'}).join('')
+     +'<label class="tog" style="margin-top:10px;font-size:13px"><input type="checkbox" id="xlOver"> 이미 값이 있는 칸도 덮어쓰기</label>'
+     +'<div class="mkrow" style="margin-top:8px"><button class="btn sm" id="xlApply">채우기</button><button class="btn sm ghost" id="xlClose">닫기</button></div>';
+    $('xlApply').onclick=()=>{
+      const over=$('xlOver').checked;let n=0,keep=0;
+      r.items.forEach((x,i)=>{const ck=$('xlPrev').querySelector('[data-xli="'+i+'"]');if(!ck||!ck.checked)return;
+        if(x.k==='이름'){if(!over&&String(S.name||'').trim()){keep++;return}S.name=x.v;$('name').value=x.v;if(!String(S.values['앱 표시 이름']||'').trim())S.values['앱 표시 이름']=x.v;dirty=true;n++;return}
+        if(!over&&String(S.values[x.k]||'').trim()){keep++;return}S.values[x.k]=x.v;dirty=true;n++});
+      xlSync();$('xlPrev').innerHTML='';
+      $('xlMsg').textContent='엑셀에서 '+n+'개 칸을 채웠어요'+(keep?' · 이미 값이 있던 '+keep+'개는 그대로 뒀어요':'')+' · 저장 전에 확인해 주세요';
+      toast(n+'개 칸을 채웠어요');
+    };
+    $('xlClose').onclick=()=>{$('xlPrev').innerHTML=''};
+  };
+}
+
+/* ---------- 체형 · 헤어 레퍼런스 마스터 (숨은 '기본자료 체형 · {체형}' / '기본자료 헤어 · {얼굴형}' 행) ----------
+   메이크업 마스터와 같은 방식: 고객 목록에 나오지 않는 숨은 행에 체형·얼굴형별 문구와 레퍼런스 사진을 두고,
+   고객 카드의 [체형/헤어 레퍼런스 채우기]가 이걸 가져다 쓴다. 실고객 행은 읽기만 한다(복사해도 원본은 그대로). */
+const isBodyM=n=>/^기본자료\s*체형/.test(String(n||''));
+const isHairM=n=>/^기본자료\s*헤어/.test(String(n||''));
+const isRefM=n=>isBodyM(n)||isHairM(n);
+const refType=n=>String(n||'').replace(/^기본자료\s*(체형|헤어)\s*[·:]\s*/,'').trim();
+const FACE_SHAPES=['계란형','둥근형','긴형','각진형','하트형','마름모형','계란턱형','역삼각형','육각형'];
+const faceKey=v=>{const t=String(v||'').trim();return t==='다이아몬드형'?'마름모형':t};
+const HAIRREF={
+ 여:{'둥근형':{note:'얼굴에 세로 확장감을 주고, 사이드에도 볼륨을 주세요.',good:'정수리 볼륨으로 세로 라인 만들기\n턱선을 살짝 덮는 옆머리\n가벼운 레이어드 중단발',avoid:'얼굴 폭을 넓히는 풀뱅\n옆으로 퍼지는 단발\n볼륨 없는 스트레이트'},
+  '긴형':{note:'풀뱅은 코가 예쁘고 중안부가 짧고 하관이 갸름할 때만 추천해요.',good:'아래쪽에 무게를 두는 레이어드\n가벼운 시스루 앞머리\n턱 길이 단발',avoid:'볼륨을 위로만 올린 스타일\n긴 생머리'},
+  '각진형':{note:'중안부가 강조되는 얼굴형이라 사이드에 볼륨을 꼭 주세요.',good:'사이드 볼륨을 주는 웨이브\n광대를 덮는 컬 있는 사이드뱅\n부드러운 레이어드',avoid:'각진 턱선을 드러내는 스트레이트\n귀 뒤로 넘겨 턱선을 강조하는 스타일\n칼단발'},
+  '하트형':{note:'중안부가 강조되는 얼굴형이라 사이드에 볼륨을 꼭 주세요.',good:'사이드 볼륨\n광대를 가리는 사이드뱅\n중단발 레이어드',avoid:'정수리만 볼륨 있는 스타일\n얼굴 옆이 납작한 스타일\n숱 많은 무거운 앞머리'},
+  '마름모형':{note:'중안부가 강조되는 얼굴형이라 사이드에 볼륨을 꼭 주세요.',good:'광대를 덮는 사이드 볼륨\n정수리 볼륨\n턱선을 감싸는 레이어드 중단발',avoid:'광대를 드러내는 짧은 옆머리\n정수리 볼륨 없는 스타일\n무거운 풀뱅'},
+  '계란형':{note:'대부분의 길이와 앞머리가 잘 어울려요. 원하는 분위기에 맞춰 자유롭게 골라 보세요.',good:'가벼운 중단발\n시스루 앞머리\n자연스러운 웨이브',avoid:''},
+  '계란턱형':{note:'광대가 없고 턱이 있는 얼굴형이에요. 얼굴이 전체적으로 드러나야 예뻐요.',good:'얼굴 전체가 드러나는 올림머리 · 귀 뒤로 넘기기\n정수리 볼륨\n가벼운 레이어드',avoid:'얼굴을 가리는 무거운 앞머리\n광대를 덮는 과한 사이드뱅'},
+  '역삼각형':{note:'광대가 있고 턱이 없는 얼굴형이에요. 사이드 볼륨과 정수리 볼륨이 중요해요.',good:'정수리 볼륨\n광대를 가리는 사이드뱅\n사이드 볼륨 · 머리 아래는 숱쳐 가볍게',avoid:'볼륨 없는 긴 스트레이트\n숱 많은 무거운 앞머리\n얼굴 옆이 납작한 스타일'},
+  '육각형':{note:'광대와 턱이 모두 있는 얼굴형이에요. 정수리 볼륨과 사이드 볼륨이 중요하고, 얼굴이 드러나야 예뻐요. 스트레이트 헤어는 최악, 앞머리 풀뱅은 금지예요.',good:'정수리 볼륨과 사이드 볼륨\n얼굴이 드러나는 스타일\n부드러운 레이어드',avoid:'스트레이트 헤어\n앞머리 풀뱅'}},
+ 남:{'둥근형':{note:'윗머리 볼륨을 세우고 옆머리는 짧게 정리해 세로 라인을 만들어 주세요.',good:'윗머리를 세운 스타일\n옆머리는 짧게\n사이드 파트',avoid:'옆으로 퍼지는 스타일\n둥글게 깎은 스타일'},
+  '긴형':{note:'앞머리를 내리되 스트레이트는 금지! 컬을 주세요.',good:'컬을 준 앞머리\n옆 볼륨을 살린 스타일',avoid:'스트레이트 앞머리\n정수리만 높은 스타일'},
+  '각진형':{note:'중안부가 강조되는 얼굴형이라 사이드에 볼륨을 꼭 주세요.',good:'사이드 볼륨을 주는 스타일\n부드러운 컬',avoid:'각진 턱선을 강조하는 짧은 옆머리'},
+  '하트형':{note:'중안부가 강조되는 얼굴형이라 사이드에 볼륨을 꼭 주세요.',good:'사이드 볼륨\n정수리 볼륨',avoid:'얼굴 옆이 납작한 스타일'},
+  '마름모형':{note:'중안부가 강조되는 얼굴형이라 사이드에 볼륨을 꼭 주세요.',good:'사이드 볼륨\n부드러운 컬',avoid:'광대를 드러내는 짧은 옆머리'},
+  '계란형':{note:'대부분의 스타일이 어울려요. 이마를 살짝 드러내면 더 깔끔해 보여요.',good:'이마를 살짝 드러내는 스타일\n짧은 스포츠 헤어',avoid:''},
+  '계란턱형':{note:'광대가 없고 턱이 있는 얼굴형이에요. 얼굴이 전체적으로 드러나야 예뻐요.',good:'얼굴이 드러나는 짧은 스타일\n정수리 볼륨',avoid:'얼굴을 가리는 앞머리'},
+  '역삼각형':{note:'광대가 있고 턱이 없는 얼굴형이에요. 사이드 볼륨과 정수리 볼륨이 중요해요.',good:'사이드 볼륨\n정수리 볼륨',avoid:'옆이 납작한 스타일'},
+  '육각형':{note:'광대와 턱이 모두 있는 얼굴형이에요. 정수리 볼륨과 사이드 볼륨이 중요하고, 얼굴이 드러나야 예뻐요. 스트레이트 헤어는 최악, 앞머리 풀뱅은 금지예요.',good:'정수리 볼륨과 사이드 볼륨\n얼굴이 드러나는 스타일',avoid:'스트레이트 헤어\n앞머리 풀뱅'}}
+};
+/* 얼굴 비율(상·중·하안부)별 코멘트 — 엑셀 '비율문구' 시트 문구 그대로 */
+const RATIO={여:{'상안부':'앞머리로 이마 길이를 줄여 세 부위의 균형을 맞춰요\n헤어라인 섀딩으로 이마를 정리해요\n눈썹을 조금 도톰하게 그려 시선을 내려요',
+  '중안부':'정수리 볼륨으로 상안부를 채워 중·하안부와 균형을 맞춰요\n코 섀딩과 블러셔로 중안부 시선을 위로 올려요\n속눈썹을 살려 눈에 시선을 모아요',
+  '하안부':'정수리와 사이드 볼륨으로 시선을 위로 올려요\n블러셔는 광대 위쪽에 발라요\n립 윤곽은 작고 또렷하게 그려요',
+  '균형형':'상·중·하안부가 고르게 균형 잡혀 있어요\n대부분의 헤어 길이와 앞머리를 소화할 수 있어요\n분위기와 퍼스널컬러에 맞춰 고르면 돼요'},
+ 남:{'상안부':'앞머리로 이마 길이를 줄이면 좋지만, 전체적으로 얼굴이 길어 보일 수 있으니 스트레이트 앞머리는 금지예요',
+  '중안부':'안경이나 눈썹 문신으로 시선을 위로 끌어올려 시선을 분산시켜 주세요\n얼굴 길이가 길면 스트레이트 앞머리는 무조건 금지예요',
+  '하안부':'중안부처럼 안경이나 눈썹 문신으로 시선을 위로 끌어올려 분산시켜 주세요\n얼굴 길이가 길면 스트레이트 앞머리는 무조건 금지예요',
+  '균형형':'상·중·하안부가 고르게 균형 잡혀 있어요\n대부분의 헤어 길이와 앞머리를 소화할 수 있어요\n분위기와 퍼스널컬러에 맞춰 고르면 돼요'}};
+/* 체형별 기본 문구 — 모래시계형은 김정원님 리포트 문구를 기준으로 맞췄다 */
+const BODYREF={여:{
+  '모래시계형':{summary:'어깨와 엉덩이의 균형이 좋고 허리가 잘록한 체형이에요. 허리선을 드러내는 것이 가장 큰 장점이에요.',good:'허리선이 잡힌 원피스, 랩 원피스\n세미 슬림핏 상의, 크롭 기장 상의\n하이웨이스트 하의\n머메이드 스커트\n허리선이 들어간 자켓, 벨트 활용',avoid:'허리선이 지워지는 박시핏\n허리선 없이 일자로 떨어지는 롱 상의\n상하의 모두 루즈한 오버핏\nH라인 스커트 (엉덩이에 붙으면 처져 보여요)',notes:'팬츠는 허리 사이즈만 보지 말고 엉덩이 · 허벅지 치수를 함께 확인하세요.\n허리 사이즈에만 맞추면 골반이 부각되어 다리가 짧아 보이거나 하체가 두꺼워 보일 수 있어요.',comment:''},
+  '역삼각형':{summary:'어깨가 가장 넓고 엉덩이로 갈수록 좁아지는 체형이에요. 하체에 볼륨을 더해 균형을 맞추면 좋아요.',good:'A라인 · 플레어 스커트\n와이드 · 부츠컷 팬츠\n어깨선이 드러나지 않는 레글런 · 드롭숄더\n밝은 색 하의, 어두운 색 상의\n허리선이 잡힌 상의',avoid:'어깨 패드 · 퍼프 소매\n보트넥 · 오프숄더\n상체에 밝은 색과 큰 패턴\n스키니 팬츠',notes:'',comment:''},
+  '직사각형':{summary:'어깨 · 허리 · 엉덩이의 차이가 적은 일자형 체형이에요. 허리선을 만들어 주는 것이 포인트예요.',good:'벨트로 허리를 강조하기\n크롭 상의 + 하이웨이스트\n랩 원피스 · 셔츠 원피스\n플리츠 스커트\n얇은 니트를 허리에 넣어 입기',avoid:'허리선이 없는 박시핏\n일자로 떨어지는 롱 원피스\n상하의를 같은 톤의 루즈핏으로',notes:'',comment:''},
+  '라운드형':{summary:'허리와 배 쪽에 볼륨이 있고 어깨 · 엉덩이가 둥근 체형이에요. 세로 라인을 살리면 좋아요.',good:'V넥 · 오픈 칼라\n세로로 떨어지는 롱 재킷 · 가디건\n하이웨이스트 A라인\n톤온톤 단색 코디\n적당한 두께의 니트',avoid:'목을 조이는 터틀넥\n허리 · 배를 감싸는 크롭\n두꺼운 소재의 박시핏\n큰 패턴',notes:'',comment:''},
+  '삼각형':{summary:'엉덩이 · 허벅지에 볼륨이 있고 어깨가 좁은 체형이에요. 상체에 시선을 모으면 좋아요.',good:'어깨선이 잡히는 재킷 · 셔츠\n밝거나 패턴이 있는 상의\n와이드 · 배기 팬츠\nA라인 스커트\n스트레이트 롱 코트',avoid:'상체에 붙는 어두운 옷\n스키니 팬츠\n엉덩이에 붙는 H라인\n짧은 상의로 골반을 강조하기',notes:'',comment:''},
+  '8자형':{summary:'어깨와 엉덩이에 모두 볼륨이 있고 허리가 잘록하지만, 실루엣이 8자처럼 굴곡지는 체형이에요.',good:'허리선을 강조한 코디\n슬림핏 니트 + 와이드 팬츠\n랩 원피스\n하이웨이스트 하의\n부드럽게 떨어지는 소재',avoid:'루즈한 박시핏\n허리선이 없는 일자 원피스\n두꺼운 소재의 오버핏',notes:'',comment:''}},
+ 남:{
+  '모래시계형':{summary:'어깨와 엉덩이의 균형이 좋고 허리가 잘록한 체형이에요. 허리선을 살리면 좋아요.',good:'허리선이 잡히는 재킷\n슬림핏 셔츠\n스트레이트 · 테이퍼드 팬츠\n벨트 활용',avoid:'박시한 상의\n허리선이 없는 일자 코트\n상하의 모두 루즈한 오버핏',notes:'',comment:''},
+  '직사각형':{summary:'어깨 · 허리 · 엉덩이의 차이가 적은 일자형 체형이에요.',good:'어깨선이 잡히는 재킷\n슬림핏 셔츠 + 벨트\n스트레이트 팬츠\n얇은 니트 레이어드',avoid:'박시한 상의\n허리선이 흐트러지는 루즈핏',notes:'',comment:''},
+  '삼각형':{summary:'엉덩이 · 허벅지에 볼륨이 있고 어깨가 좁은 체형이에요. 상체에 볼륨을 더하면 좋아요.',good:'어깨선이 살아 있는 재킷\n밝은 색 상의\n스트레이트 · 부츠컷 팬츠\n루즈한 코트',avoid:'스키니 팬츠\n몸에 붙는 상의\n엉덩이를 감싸는 짧은 재킷',notes:'',comment:''},
+  '사다리꼴형':{summary:'어깨가 넓고 허리로 갈수록 좁아지는 체형이에요.',good:'슬림핏 상의\n스트레이트 팬츠\n원턱 슬랙스\n허리선이 들어간 재킷',avoid:'퍼프 · 큰 어깨\n넓은 보트넥\n상체에 큰 패턴',notes:'',comment:''},
+  '타원형':{summary:'허리 · 배 쪽에 볼륨이 있는 체형이에요. 세로 라인을 살리면 좋아요.',good:'세로 라인의 셔츠 · 재킷\n어두운 단색\n하이웨이스트 슬랙스\n오픈 칼라로 V존 만들기',avoid:'목을 조이는 옷\n허리를 조이는 옷\n두꺼운 소재',notes:'',comment:''},
+  '역삼각형':{summary:'어깨가 넓고 엉덩이가 좁은 체형이에요. 하체에 볼륨을 더하면 좋아요.',good:'와이드 · 부츠컷 팬츠\n어깨선이 부드러운 상의\n어두운 상의 + 밝은 하의',avoid:'어깨 패드\n상체에 큰 패턴',notes:'',comment:''}}
+};
+/* 체형 기본 문구를 admin 칸 이름으로 — 마스터가 없어도 기본 문구로 채운다 */
+const bodyDef=(sx,type)=>{const o=((BODYREF[sx]||{})[type])||{};return {'체형 요약':o.summary||'','체형 분석 노트':o.notes||'','잘 어울리는 스타일':o.good||'','피하면 좋은 핏':o.avoid||'','체형 분석 코멘트':o.comment||''}};
+/* 자동으로 넣은 적 있는 문구인지 — 체형·얼굴형을 바꿀 때 이전 칸 내용이면 새 문구로 바꿔도 되는 값으로 본다(직접 쓴 글은 안 건드림) */
+const SEED={body:{},hair:{}};
+(()=>{const put=(kind,k,v)=>{if(!v)return;(SEED[kind][k]=SEED[kind][k]||new Set()).add(String(v).trim())};
+  Object.keys(BODYREF).forEach(sx=>Object.keys(BODYREF[sx]).forEach(t=>{const m=bodyDef(sx,t);Object.keys(m).forEach(k=>put('body',k,m[k]))}));
+  Object.keys(HAIRREF).forEach(sx=>Object.keys(HAIRREF[sx]).forEach(t=>{const o=HAIRREF[sx][t];put('hair','얼굴형 컨설턴트 노트',o.note);put('hair','추천 헤어',o.good);put('hair','피할 헤어',o.avoid)}));
+  Object.keys(RATIO).forEach(sx=>Object.keys(RATIO[sx]).forEach(k=>put('hair','균형 포인트',RATIO[sx][k])));
+})();
+const seedish=(kind,k,v)=>{if(!v)return true;const s=SEED[kind][k];return s?s.has(String(v).trim()):false};
+function guessBody(){const n=k=>parseFloat(S.values[k])||0,a=n('어깨둘레'),c=n('허리둘레'),h=n('엉덩이둘레');
+  if(!(a&&c&&h))return '';
+  const sh=a-c,hh=h-c,T=5;
+  if(sh>=T&&hh>=T)return Math.abs(a-h)<=5?'모래시계형':'8자형';
+  if(sh>=T)return '역삼각형';
+  if(hh>=T)return '삼각형';
+  return '직사각형';
+}
+function faceRatio(){const n=k=>parseFloat(S.values[k])||0,f=[['상안부',n('상안부(cm)')],['중안부',n('중안부(cm)')],['하안부',n('하안부(cm)')]];
+  if(!f.every(x=>x[1]>0))return '';
+  const mn=Math.min(...f.map(x=>x[1]));if(f.every(x=>x[1]-mn<1))return '균형형';
+  return f.reduce((a,b)=>b[1]>a[1]?b:a)[0];
+}
+async function refGet(kind,type,sx){
+  if(!type)return null;
+  const nm='기본자료 '+kind+' · '+type;
+  const j=await api({action:'list'});
+  const hit=j.list.find(c=>String(c.name||'').trim()===nm&&(sx==='남'?/^남/.test(c.sex||''):!/^남/.test(c.sex||'')));
+  return hit?await api({action:'get',code:hit.code}):null;
+}
+/* 마스터 레퍼런스 사진 넣기 — auto(자동)일 때는 그 섹션에 사진이 하나도 없을 때만 넣는다 */
+function refPhotos(sec,d,auto){
+  const ph=((d&&d.photos)||[]).filter(p=>p.sec===sec&&p.img);if(!ph.length)return 0;
+  let mine=S.secs.find(x=>x.sec===sec);
+  if(mine&&auto&&mine.items.length)return 0;
+  if(!mine){mine={sec,desc:'',items:[]};S.secs.push(mine)}
+  const has=new Set(mine.items.map(i=>i.img));let n=0;
+  ph.forEach(p=>{if(has.has(p.img))return;if(p.desc&&!mine.desc)mine.desc=p.desc;mine.items.push({img:p.img,cap:p.cap||''});has.add(p.img);n++});
+  if(n)renderSecs();
+  return n;
+}
+async function bodyFill(auto){
+  const msg=$('bodyMsg'),sx=sex();
+  let type=String(S.values['체형']||'').trim();
+  if(!type){const g=guessBody();if(g){set('체형',g);type=g;syncChips();if(!auto)toast('치수로 '+g+'을 골랐어요')}}
+  if(!type){if(!auto){msg.textContent='체형을 먼저 골라 주세요';toast('체형을 먼저 골라 주세요')}return false}
+  if(!(BODY[sx]||[]).includes(type)){if(!auto){msg.textContent='이 성별에는 \''+type+'\' 체형이 없어요. 체형을 다시 골라 주세요';toast('체형을 다시 골라 주세요')}return false}
+  if(!auto)msg.textContent='레퍼런스 찾는 중...';
+  let d=null;try{d=await refGet('체형',type,sx)}catch(e){}
+  const def=bodyDef(sx,type);
+  const F=['체형 요약','체형 분석 노트','잘 어울리는 스타일','피하면 좋은 핏','체형 분석 코멘트'];
+  const items=F.map(k=>({k,v:(d&&String((d.values||{})[k]||'').trim())||def[k]||''})).filter(x=>x.v);
+  if(!items.length){if(!auto){msg.textContent='이 체형은 아직 문구가 없어요 · [체형 · 헤어 마스터]에서 만들 수 있어요';toast('이 체형은 아직 문구가 없어요')}return false}
+  const cur=k=>String(S.values[k]||'').trim();
+  const con=items.filter(x=>cur(x.k)&&!seedish('body',x.k,cur(x.k)));
+  let over=false;
+  if(con.length&&!auto)over=confirm('이미 값이 있는 칸 '+con.length+'개가 있어요. 그것도 바꿀까요?\n(취소하면 빈 칸과 이전에 자동으로 넣은 칸만 채워요)');
+  let n=0;items.forEach(x=>{const c=cur(x.k);if(!over&&c&&!seedish('body',x.k,c))return;S.values[x.k]=x.v;n++});
+  const pn=refPhotos('잘 어울리는 스타일',d,auto);
+  if(n||pn){dirty=true;xlSync()}
+  if(!auto){
+    msg.textContent=(n||pn?type+' 기준으로 '+(n?'문구 '+n+'칸':'')+(n&&pn?' · ':'')+(pn?'사진 '+pn+'장':'')+'을 채웠어요':type+' 문구는 이미 채워져 있어요 · 바꿀 때는 한 번 더 눌러 주세요')
+      +(d?'':' · [체형 · 헤어 마스터]에 이 체형을 만들면 내 문구 · 사진으로 바꿀 수 있어요');
+  }else if(n||pn)toast(type+' 레퍼런스를 채웠어요'+(pn?' · 사진 '+pn+'장':''));
+  return true;
+}
+async function hairFill(auto){
+  const msg=$('hairMsg'),sx=sex();
+  const type=faceKey(S.values['얼굴형']);
+  if(!type){if(!auto){msg.textContent='얼굴형을 먼저 골라 주세요';toast('얼굴형을 먼저 골라 주세요')}return false}
+  if(!auto)msg.textContent='레퍼런스 찾는 중...';
+  let d=null;try{d=await refGet('헤어',type,sx)}catch(e){}
+  const def=(HAIRREF[sx]||{})[type]||{},ratio=faceRatio(),dk=k=>d?String((d.values||{})[k]||'').trim():'';
+  const items=[];
+  if(ratio&&RATIO[sx]&&RATIO[sx][ratio])items.push({k:'균형 포인트',v:RATIO[sx][ratio]});
+  [['얼굴형 컨설턴트 노트',def.note],['추천 헤어',def.good],['피할 헤어',def.avoid],['안경 추천','']].forEach(([k,v])=>{const mv=dk(k);if(mv||v)items.push({k,v:mv||v})});
+  if(!items.length){if(!auto){msg.textContent='이 얼굴형은 아직 문구가 없어요 · [체형 · 헤어 마스터]에서 만들 수 있어요';toast('이 얼굴형은 아직 문구가 없어요')}return false}
+  const con=items.filter(x=>String(S.values[x.k]||'').trim()&&!seedish('hair',x.k,String(S.values[x.k]).trim()));
+  let over=false;
+  if(con.length&&!auto)over=confirm('이미 값이 있는 칸 '+con.length+'개가 있어요. 그것도 바꿀까요?\n(취소하면 빈 칸과 이전에 자동으로 넣은 칸만 채워요)');
+  let n=0;items.forEach(x=>{const c=String(S.values[x.k]||'').trim();if(!over&&c&&!seedish('hair',x.k,c))return;S.values[x.k]=x.v;n++});
+  const pn=refPhotos('추천 헤어스타일',d,auto);
+  if(n||pn){dirty=true;xlSync()}
+  if(!auto){
+    msg.textContent=(n||pn?type+(ratio?' · '+ratio+' 비율':'')+' 기준으로 '+(n?'문구 '+n+'칸':'')+(n&&pn?' · ':'')+(pn?'사진 '+pn+'장':'')+'을 채웠어요':type+' 문구는 이미 채워져 있어요 · 바꿀 때는 한 번 더 눌러 주세요')
+      +(ratio?'':' · 상 · 중 · 하안부를 넣으면 균형 포인트도 채워요')
+      +(d?'':' · [체형 · 헤어 마스터]에 이 얼굴형을 만들면 내 문구 · 사진으로 바꿀 수 있어요');
+  }else if(n||pn)toast(type+' 레퍼런스를 채웠어요'+(pn?' · 사진 '+pn+'장':''));
+  return true;
+}
+$('bodyLoad').onclick=()=>bodyFill(false);
+$('hairLoad').onclick=()=>hairFill(false);
+function refSeedDefaults(){
+  if(!S||!isRefM(S.name))return 0;
+  const kind=isBodyM(S.name)?'체형':'헤어',sx=sex(),type=refType(S.name);let n=0;
+  if(kind==='체형'){const d=bodyDef(sx,type);['체형 요약','체형 분석 노트','잘 어울리는 스타일','피하면 좋은 핏','체형 분석 코멘트'].forEach(k=>{if(d[k]&&!String(S.values[k]||'').trim()){S.values[k]=d[k];n++}})}
+  else{const d=(HAIRREF[sx]||{})[type]||{};[['얼굴형 컨설턴트 노트',d.note],['추천 헤어',d.good],['피할 헤어',d.avoid]].forEach(([k,v])=>{if(v&&!String(S.values[k]||'').trim()){S.values[k]=v;n++}})}
+  if(n){dirty=true;xlSync()}
+  return n;
+}
+async function refSeedFrom(){
+  const sel=$('refSeedSel');if(!sel)return;const code=sel.value;if(!code)return toast('복사할 고객을 골라 주세요');
+  const kind=isBodyM(S.name)?'체형':'헤어',sec=kind==='체형'?'잘 어울리는 스타일':'추천 헤어스타일';
+  const keys=kind==='체형'?['체형 요약','체형 분석 노트','잘 어울리는 스타일','피하면 좋은 핏','체형 분석 코멘트']:['얼굴형 컨설턴트 노트','추천 헤어','피할 헤어','안경 추천'];
+  try{const d=await api({action:'get',code});
+    let n=0;keys.forEach(k=>{const v=String((d.values||{})[k]||'').trim();if(v&&!String(S.values[k]||'').trim()){S.values[k]=v;n++}});
+    const ph=(d.photos||[]).filter(p=>p.sec===sec&&p.img);
+    let mine=S.secs.find(x=>x.sec===sec);if(ph.length&&!mine){mine={sec,desc:'',items:[]};S.secs.push(mine)}
+    const has=new Set(mine?mine.items.map(i=>i.img):[]);let pn=0;
+    ph.forEach(p=>{if(has.has(p.img))return;if(/님/.test(p.cap||''))return;mine.items.push({img:p.img,cap:p.cap||''});has.add(p.img);pn++});
+    if(n||pn){dirty=true;xlSync()}
+    toast('문구 '+n+'칸 · 사진 '+pn+'장을 가져왔어요. 저장을 눌러 마스터에 반영해 주세요.');
+  }catch(e){toast(e.message)}
+}
+function rmTypes(){const sx=$('rmSex').value;return $('rmKind').value==='hair'?FACE_SHAPES:(BODY[sx]||BODY['여'])}
+function rmSync(){const t=rmTypes();$('rmType').innerHTML=t.map(x=>'<option>'+esc(x)+'</option>').join('')}
+$('rmKind').onchange=rmSync;$('rmSex').onchange=rmSync;rmSync();
+$('rmAdd').onclick=()=>{
+  const kind=$('rmKind').value==='hair'?'헤어':'체형',sx=$('rmSex').value,type=$('rmType').value;
+  if(!type)return toast('종류를 골라 주세요');
+  const nm='기본자료 '+kind+' · '+type;
+  if((CLIENTS||[]).some(c=>String(c.name||'').trim()===nm&&((sx==='남')===/^남/.test(c.sex||''))))return toast('같은 '+kind+' 마스터가 이미 있어요');
+  const vv={'리포트 종류':'종합','성별':sx,'측정 방식':'대면'};vv[kind==='체형'?'체형':'얼굴형']=type;
+  openEdit({code:'',name:nm,values:vv,products:[],photos:[]});
+  const n=refSeedDefaults();
+  toast('기본 문구 '+n+'칸을 넣었어요 · 사진을 올리고 저장하면 마스터가 돼요');
+};
+document.addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.k==='얼굴형'&&String(e.target.value||'').trim())hairFill(true)});
+
+
 /* ---------- 여성 고정 페이지: '기본자료 여성' 고객에서 자동으로 넣기 ---------- */
 const isTpl=n=>/^기본자료/.test(String(n||'').replace(/\s/g,''));
 let TPL=null;
-async function tplGet(){if(TPL)return TPL;const j=await api({action:'list'});const t=j.list.find(c=>isTpl(c.name)&&!isMaster(c.name)&&!/남/.test(c.name));if(!t)return TPL={none:1};return TPL=await api({action:'get',code:t.code})}
+async function tplGet(){if(TPL)return TPL;const j=await api({action:'list'});const t=j.list.find(c=>isTpl(c.name)&&!isMaster(c.name)&&!isRefM(c.name)&&!/남/.test(c.name));if(!t)return TPL={none:1};return TPL=await api({action:'get',code:t.code})}
 async function tplFill(){
   if(!S||sex()!=='여'||isTpl(S.name))return;
   try{const t=await tplGet();if(t.none)return;
@@ -983,11 +1275,12 @@ $('save').onclick=async()=>{
       }catch(e){}
     }
     const photos=[];S.secs.forEach(s=>{if(!s.items.length)photos.push({sec:s.sec,desc:s.desc,img:'',cap:''});s.items.forEach((it,j)=>photos.push({sec:s.sec,desc:j===0?s.desc:'',img:it.img,cap:it.cap}))});
-    const j=await api({action:'save',code:S.code,name:S.name.trim(),values:S.values,products:S.products.concat(S.shop.map(b=>Object.assign({},b,{name:b.name||b.brand||'아이템'}))).map(({busy,local,...p})=>p),photos,reportOff:so||isMaster(S.name),shopper:shopPayload()});
+    const j=await api({action:'save',code:S.code,name:S.name.trim(),values:S.values,products:S.products.concat(S.shop.map(b=>Object.assign({},b,{name:b.name||b.brand||'아이템'}))).map(({busy,local,...p})=>p),photos,reportOff:so||isTpl(S.name),shopper:shopPayload()});
     dropLocal('mio-draft-new');S.code=j.code;await flushBuy();dropLocal();dirty=false;$('barMsg').textContent='저장됨 · 코드 '+S.code;$('preview').hidden=false;$('eTitle').textContent=S.name+' 리포트';
-    if(isMaster(S.name)){
-      $('barMsg').textContent='저장됨 · 마스터 '+masterTone(S.name);$('eTitle').textContent='메이크업 마스터 · '+masterTone(S.name);
-      $('doneBox').innerHTML='<div class="done mkbox"><b>마스터를 저장했어요 ✓</b><p class="hint" style="margin:6px 0 10px">'+esc(masterTone(S.name))+' · 제품 '+S.products.length+'개</p><div class="mkrow"><button class="btn sm" id="mkGo">고객 목록으로</button></div></div>';
+    if(isMaster(S.name)||isRefM(S.name)){
+      const mt=isMaster(S.name)?'메이크업 마스터 · '+masterTone(S.name):(isBodyM(S.name)?'체형 마스터 · ':'헤어 마스터 · ')+refType(S.name);
+      $('barMsg').textContent='저장됨 · '+mt;$('eTitle').textContent=mt;
+      $('doneBox').innerHTML='<div class="done mkbox"><b>마스터를 저장했어요 ✓</b><p class="hint" style="margin:6px 0 10px">'+esc(mt)+(isMaster(S.name)?' · 제품 '+S.products.length+'개':' · 레퍼런스 사진 '+S.secs.reduce((a,s)=>a+s.items.length,0)+'장')+'</p><div class="mkrow"><button class="btn sm" id="mkGo">고객 목록으로</button></div></div>';
       $('mkGo').onclick=loadList;$('preview').hidden=true;$('doneBox').scrollIntoView({behavior:'smooth',block:'center'});toast('저장했어요');
       $('save').disabled=false;upd();return;
     }
@@ -1021,6 +1314,7 @@ function cardHidden(i){
   const el=c.querySelector('summary .n'),lb=el?el.textContent.trim():'';
   const k=(S&&S.values['리포트 종류'])||'',pc=/퍼스널컬러/.test(k),fc=/패션컨설팅/.test(k),so=/퍼스널쇼퍼만/.test(k),bs=/체형\+퍼스널쇼퍼/.test(k);
   if(S&&isMaster(S.name))return !/^(1|3|4)$/.test(lb);
+  if(S&&isRefM(S.name))return isBodyM(S.name)?!/^(1|6|7)$/.test(lb):!/^(1|5|7)$/.test(lb);
   if(lb==='2')return pc||so;
   if(lb==='3')return so;
   if(lb==='4')return bs||so;
@@ -1033,7 +1327,7 @@ function cardHidden(i){
 }
 const _status=status;status=function(){_status();if($('side')){side();document.querySelectorAll('#side a').forEach((x,i)=>x.hidden=cardHidden(i))}};
 const wide=()=>matchMedia('(min-width:1000px)').matches;
-function preview(){if(!S||!S.code||isMaster(S.name)){$('pvF').removeAttribute('src');$('pvMsg').hidden=false;return}$('pvMsg').hidden=true;$('pvF').src=SITE+(/퍼스널쇼퍼만/.test(S.values['리포트 종류']||'')?'ootd.html?c=':'report.html?c=')+encodeURIComponent(S.code)+'&t='+Date.now()}
+function preview(){if(!S||!S.code||isMaster(S.name)||isRefM(S.name)){$('pvF').removeAttribute('src');$('pvMsg').hidden=false;return}$('pvMsg').hidden=true;$('pvF').src=SITE+(/퍼스널쇼퍼만/.test(S.values['리포트 종류']||'')?'ootd.html?c=':'report.html?c=')+encodeURIComponent(S.code)+'&t='+Date.now()}
 $('pvR').onclick=preview;
 /* 정리 시점 = SQL과 같은 규칙: 매일 04:00 KST에 (오늘 - 3개월, 월말 보정) >= added 이면 삭제 */
 const purgeAt=a=>{const m=String(a||'').match(/^(\d{4})-(\d{2})-(\d{2})/);if(!m)return null;const A=Date.UTC(+m[1],+m[2]-1,+m[3]);
@@ -1057,7 +1351,7 @@ function snapshot(){const photos=[];S.secs.forEach(s=>{if(!s.items.length)photos
 function keepLocal(){if(!S||!dirty)return;try{localStorage.setItem(dkey(),JSON.stringify(snapshot()))}catch(e){}}
 function dropLocal(k){try{localStorage.removeItem(k||dkey())}catch(e){}}
 setInterval(keepLocal,3000);window.addEventListener('beforeunload',keepLocal);
-const _open=openEdit;openEdit=function(d,restoring){_open(d);renderMkBox();$('draftBox').innerHTML='';
+const _open=openEdit;openEdit=function(d,restoring){_open(d);renderMkBox();renderXlBox();$('draftBox').innerHTML='';
   if(!restoring){let L=null;try{L=JSON.parse(localStorage.getItem('mio-draft-'+(d.code||'new'))||'null')}catch(e){}
     if(L&&(!d.code||L.code===d.code)){const t=new Date(L._t);$('draftBox').innerHTML=`<div class="done" style="background:#fff7e8;border-color:#f1dfb8"><b>저장하지 않은 작업이 있어요</b><p class="hint" style="margin:4px 0 10px">${t.getMonth()+1}월 ${t.getDate()}일 ${t.getHours()}:${String(t.getMinutes()).padStart(2,'0')}에 이 컴퓨터에 보관된 작업이에요.</p><div style="display:flex;gap:8px"><button class="btn sm" id="dlUse">이어서 하기</button><button class="btn sm ghost" id="dlDrop">버리기</button></div></div>`;
       $('dlUse').onclick=()=>{$('draftBox').innerHTML='';openEdit(L,true);dirty=true;$('barMsg').textContent='이어서 작업 중 · 저장하기를 눌러야 시트에 저장돼요';toast('불러왔어요')};$('dlDrop').onclick=()=>{dropLocal('mio-draft-'+(d.code||'new'));$('draftBox').innerHTML=''}}}if(wide())document.querySelectorAll('#vEdit details.card').forEach(c=>c.open=true);status();preview()};
