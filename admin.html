@@ -1317,7 +1317,7 @@ function catItem(x,sx,src,master){
   const first=note.split('\n').map(s=>s.trim()).filter(Boolean)[0]||'';
   return {sex:sx,cat:cat9(x.cat),rawCat:String(x.cat||'').trim(),brand,name,url,img,img2,note,
     season:catSeason(x.season),price:catPriceOf(note),src,master:!!master,
-    disp:name||brand||first.slice(0,24)||String(x.cat||'옷')};
+    disp:name||brand||first||String(x.cat||'옷')};
 }
 async function catLoad(force){
   if(CAT&&!force)return CAT;
