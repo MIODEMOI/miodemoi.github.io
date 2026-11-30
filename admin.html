@@ -172,16 +172,16 @@ h4.sh{margin:22px 0 8px;font-size:15px;border-top:1px solid var(--line);padding-
 .catcnt{font-size:12.5px;color:var(--muted);margin:8px 0}
 .catgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 @media (min-width:560px){.catgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.cc{display:flex;flex-direction:column;position:relative;border:1.5px solid var(--line);border-radius:12px;background:#fff;padding:7px;min-width:0;text-align:left;font:inherit;color:var(--ink);cursor:pointer}
+.cc{display:flex;flex-direction:column;position:relative;border:1.5px solid var(--line);border-radius:12px;background:#fff;padding:7px;min-width:0;text-align:left;font:inherit;color:var(--ink);cursor:pointer;overflow:hidden}
 .cc.on{border-color:var(--navy);background:#f7f8fd}
 .cc .im{display:block;aspect-ratio:1;border-radius:8px;background:var(--soft);overflow:hidden;position:relative}
 .cc .im img{width:100%;height:100%;object-fit:contain;display:block}
 .cc .im i{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-size:11px;color:var(--muted)}
 .cc .im.noimg:after{content:'사진 없음';position:absolute;inset:0;display:grid;place-items:center;font-size:11px;color:var(--muted)}
 #sShop.wm .item>div:first-child{display:none}
-.cc .tx{display:block;padding:5px 1px 0;min-width:0}
+.cc .tx{display:block;padding:5px 1px 0;min-width:0;max-width:100%}
 .cc .br{display:block;font-size:11.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cc .nm{font-size:12.5px;font-weight:800;line-height:1.35;margin-top:1px;word-break:keep-all;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;min-height:34px}
+.cc .nm{font-size:12.5px;font-weight:800;line-height:1.35;margin-top:1px;word-break:keep-all;overflow-wrap:anywhere;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;min-height:34px;max-width:100%}
 .cc .mt{display:block;font-size:11.5px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cc .ck{position:absolute;top:5px;right:5px;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:transparent;font-size:12px;font-weight:800;display:grid;place-items:center;line-height:1}
 .cc.on .ck{background:var(--navy);border-color:var(--navy);color:#fff}
@@ -1381,7 +1381,7 @@ function catGrid(){
     const nm=x.disp,br=(x.brand&&x.brand!==nm)?x.brand:'';
     const meta=[x.price,x.season.join('·')].filter(Boolean).join(' · ')||x.rawCat;
     return `<button type="button" class="cc${on?' on':''}" data-ck="${esc(k)}"${dup?' disabled':''} title="${esc([x.src,x.sex==='여'?'여성':x.sex==='남'?'남성':'성별 미지정',x.rawCat,x.season.join(' '),x.price,x.name].filter(Boolean).join(' · '))}">
-     <span class="im">${x.img2||x.img?`<img src="${esc(x.img2||x.img)}" alt="" loading="lazy">`:'<i>사진 없음</i>'}</span>
+     <span class="im">${x.img2||x.img?`<img src="${esc(thumb(x.img2||x.img))}" alt="" loading="lazy">`:'<i>사진 없음</i>'}</span>
      <span class="tx">${br?`<span class="br">${esc(br)}</span>`:''}<span class="nm">${esc(nm)}</span><span class="mt">${esc(meta||' ')}</span></span>
      ${dup?'<span class="du">이미 있음</span>':'<span class="ck">✓</span>'}
     </button>`;
@@ -1480,7 +1480,7 @@ function jbSync(){const n=JBP.filter(p=>p.on).length;const b=$('jbAdd');if(b){b.
 function jbRender(items){
   JBP=items.map(x=>({x,on:true}));
   $('jbList').innerHTML='<p class="hint" style="margin:8px 0 2px">옷 <b>'+items.length+'</b>개를 읽었어요. 넣지 않을 옷은 체크를 풀어 주세요.</p>'
-   +items.map((x,i)=>`<label class="jbrow"><input type="checkbox" checked data-jp="${i}">${x.img2||x.img?'<img src="'+esc(x.img2||x.img)+'" alt="">':''}<span class="jtx"><b>${esc(x.disp)}</b><small>${esc([x.rawCat||x.cat,x.season.join('·'),x.price,x.brand&&x.brand!==x.disp?x.brand:''].filter(Boolean).join(' · ')||'정보 없음')}</small></span>${x.img2||x.img?'':'<span class="jbw">사진 없음</span>'}</label>`).join('');
+   +items.map((x,i)=>`<label class="jbrow"><input type="checkbox" checked data-jp="${i}">${x.img2||x.img?'<img src="'+esc(thumb(x.img2||x.img))+'" alt="">':''}<span class="jtx"><b>${esc(x.disp)}</b><small>${esc([x.rawCat||x.cat,x.season.join('·'),x.price,x.brand&&x.brand!==x.disp?x.brand:''].filter(Boolean).join(' · ')||'정보 없음')}</small></span>${x.img2||x.img?'':'<span class="jbw">사진 없음</span>'}</label>`).join('');
   jbSync();
 }
 $('jbOpen').onclick=()=>{const p=$('jbPanel');p.hidden=!p.hidden;if(!p.hidden)p.scrollIntoView({block:'nearest'})};
