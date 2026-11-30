@@ -650,7 +650,8 @@ async function mkFill(auto){
   const got=[];
   [['톤인톤 컬러','톤인톤'],['톤온톤 컬러','톤온톤']].forEach(([k,l])=>{const v=(m.d.values||{})[k];if(v&&!String(S.values[k]||'').trim()){S.values[k]=v;const el=document.querySelector('[data-k="'+k+'"]');if(el)el.value=v;got.push(l)}});
   if(got.length){dirty=true;calc();status()}
-  $('libMsg').textContent='마스터 · '+m.tone+(m.score<3?' (가장 가까운 톤)':'')+'에서 제품 '+S.products.length+'개'+(got.length?' · '+got.join(' · '):'')+'를 채웠어요. 고객에 맞게 고쳐 주세요.';
+  $('libMsg').textContent=(replace?'마스터 · '+m.tone+(m.score<3?' (가장 가까운 톤)':'')+'에서 제품 '+S.products.length+'개를 채웠어요':'마스터 · '+m.tone+' 제품은 그대로 두었어요')
+    +(got.length?' · '+got.join(' · ')+' 칸도 채웠어요':'')+(replace||got.length?'':' — 바꾼 내용은 없어요')+' · 고객에 맞게 고쳐 주세요.';
   return true;
 }
 $('mkLoad').onclick=async()=>{
@@ -987,7 +988,7 @@ $('save').onclick=async()=>{
     if(isMaster(S.name)){
       $('barMsg').textContent='저장됨 · 마스터 '+masterTone(S.name);$('eTitle').textContent='메이크업 마스터 · '+masterTone(S.name);
       $('doneBox').innerHTML='<div class="done mkbox"><b>마스터를 저장했어요 ✓</b><p class="hint" style="margin:6px 0 10px">'+esc(masterTone(S.name))+' · 제품 '+S.products.length+'개</p><div class="mkrow"><button class="btn sm" id="mkGo">고객 목록으로</button></div></div>';
-      $('mkGo').onclick=loadList;$('doneBox').scrollIntoView({behavior:'smooth',block:'center'});toast('저장했어요');
+      $('mkGo').onclick=loadList;$('preview').hidden=true;$('doneBox').scrollIntoView({behavior:'smooth',block:'center'});toast('저장했어요');
       $('save').disabled=false;upd();return;
     }
     const olink=SITE+'ootd.html?c='+S.code,slink=SITE+'stylebook.html?c='+S.code;
