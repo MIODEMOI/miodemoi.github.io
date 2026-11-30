@@ -161,6 +161,41 @@ h4.sh{margin:22px 0 8px;font-size:15px;border-top:1px solid var(--line);padding-
 .rb{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 12px;padding:10px 12px;background:#f3f8f7;border:1px solid #cfe9e3;border-radius:14px}
 .rb .b{flex:none}
 .rb small{flex:1 1 150px;min-width:0;color:var(--muted);font-size:12.5px;line-height:1.45;word-break:break-word;overflow-wrap:anywhere}
+/* 추천 옷 DB · 후보 붙여넣기 */
+.catp{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
+.catf{display:flex;flex-wrap:wrap;gap:5px;margin:2px 0 6px}
+.catf b{font-size:12px;color:var(--sub);align-self:center;margin-right:2px;flex:none;font-weight:700}
+.catf .chip{padding:5px 10px;font-size:12.5px}
+.catq{display:flex;gap:6px;align-items:center;margin:6px 0 2px}
+.catq input{font-size:14px;padding:9px 11px}
+.catq .btn{flex:none}
+.catcnt{font-size:12.5px;color:var(--muted);margin:8px 0}
+.catgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media (min-width:560px){.catgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.cc{display:flex;flex-direction:column;position:relative;border:1.5px solid var(--line);border-radius:12px;background:#fff;padding:7px;min-width:0;text-align:left;font:inherit;color:var(--ink);cursor:pointer}
+.cc.on{border-color:var(--navy);background:#f7f8fd}
+.cc .im{display:block;aspect-ratio:1;border-radius:8px;background:var(--soft);overflow:hidden;position:relative}
+.cc .im img{width:100%;height:100%;object-fit:contain;display:block}
+.cc .im i{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-size:11px;color:var(--muted)}
+.cc .im.noimg:after{content:'사진 없음';position:absolute;inset:0;display:grid;place-items:center;font-size:11px;color:var(--muted)}
+#sShop.wm .item>div:first-child{display:none}
+.cc .tx{display:block;padding:5px 1px 0;min-width:0}
+.cc .br{display:block;font-size:11.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cc .nm{font-size:12.5px;font-weight:800;line-height:1.35;margin-top:1px;word-break:keep-all;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;min-height:34px}
+.cc .mt{display:block;font-size:11.5px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cc .ck{position:absolute;top:5px;right:5px;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:transparent;font-size:12px;font-weight:800;display:grid;place-items:center;line-height:1}
+.cc.on .ck{background:var(--navy);border-color:var(--navy);color:#fff}
+.cc .du{position:absolute;top:5px;left:5px;background:#f1efe9;color:#8a7d6b;font-size:10.5px;font-weight:800;border-radius:6px;padding:1px 6px}
+.cc[disabled]{opacity:.55;cursor:default}
+.jbcard{background:#fbfaf6;border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
+.jbrow{display:flex;gap:9px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:13px}
+.jbrow:first-child{border-top:0}
+.jbrow input{width:17px;height:17px;flex:none;margin:0}
+.jbrow img{width:42px;height:42px;border-radius:8px;object-fit:contain;background:var(--soft);flex:none}
+.jbrow .jtx{min-width:0;flex:1}
+.jbrow .jtx b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jbrow .jtx small{display:block;color:var(--muted);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jbrow .jbw{flex:none;font-size:11px;font-weight:700;color:#a0602a}
 </style>
 </head>
 <body>
@@ -199,6 +234,17 @@ h4.sh{margin:22px 0 8px;font-size:15px;border-top:1px solid var(--line);padding-
    <select id="rmSex"><option value="여">여</option><option value="남">남</option></select>
    <select id="rmType"></select>
    <button class="btn sm" id="rmAdd">＋ 마스터 만들기</button>
+  </div>
+ </div>
+
+ <h2>기본 옷장</h2>
+ <div class="card">
+  <p class="hint" style="margin-top:0">자주 추천하는 기본 옷을 여성·남성 옷장에 모아 두면, 고객 쇼핑 리스트의 [추천 옷 DB에서 불러오기]가 이 옷장과 지난 고객 옷을 함께 보여 줘요. 옷장은 고객 목록에 나오지 않아요.</p>
+  <div class="list" id="wardList" style="margin-top:4px"><p class="hint">불러오는 중...</p></div>
+  <div class="mkrow" style="margin-top:12px">
+   <button class="btn sm" id="wardF">여성 옷장</button>
+   <button class="btn sm" id="wardM">남성 옷장</button>
+   <small class="hint" style="margin:0;flex:1 1 100%">없으면 새로 만들고, 있으면 열어요.</small>
   </div>
  </div>
 </section>
@@ -315,10 +361,11 @@ h4.sh{margin:22px 0 8px;font-size:15px;border-top:1px solid var(--line);padding-
 
  <details class="card" id="shopCard"><summary><span class="n">S</span>퍼스널쇼퍼 앱 <small style="font-weight:500;color:var(--muted);font-size:12px">오늘 뭐 입지</small><span class="st" id="stS"></span></summary>
   <label class="tog"><input type="checkbox" id="shopOn"> 퍼스널쇼퍼 고객이에요 (1회 이용 고객도 '오늘 뭐 입지' 앱 제공)</label>
-  <p class="hint">꺼 두고 저장하면 이미 넣은 퍼스널쇼퍼 내용은 그대로 남아요.</p>
+  <p class="hint" id="shopOnHint">꺼 두고 저장하면 이미 넣은 퍼스널쇼퍼 내용은 그대로 남아요.</p>
   <label class="tog" id="pubRow" style="margin-top:12px"><input type="checkbox" id="shopPub"> 고객에게 공개</label>
   <p class="hint" id="pubHint">끄고 저장하면 중간 저장이에요. 고객 앱에는 '만드는 중'으로만 보이고, 다 만든 뒤 켜고 저장하면 그때 보여요.</p>
   <div id="shopBody">
+   <div id="progWrap">
    <h4 class="sh">프로그램</h4>
    <div class="g2">
     <label class="f"><span>프로그램 이름</span><input type="text" data-p="0" placeholder="예: 퍼스널쇼퍼 5시간"></label>
@@ -337,12 +384,27 @@ h4.sh{margin:22px 0 8px;font-size:15px;border-top:1px solid var(--line);padding-
     <label class="f"><span>'오늘 뭐 입지' 앱 제공</span><select data-p="10"><option value=""></option><option>O</option><option>X</option></select></label>
     <label class="f"><span>메모 <small>(나만 봄)</small></span><input type="text" data-p="9"></label>
    </div>
+   </div>
+   <div id="bookWrap">
    <h4 class="sh">스타일링북 <small id="bookCnt"></small></h4>
    <p class="hint" style="margin-top:0">PPT 한 장 = 한 페이지예요. 첫 사진이 대표 사진(목록 썸네일)이 되니, 그 코디만의 옷이 보이는 사진을 ★ 대표로 골라 주세요. 사진은 끌어다 놓거나, 칸을 한 번 누르고 Ctrl+V로 붙여넣어도 돼요. 사진 여러 장 + 코멘트를 넣고 상황·날씨를 고르면, 고객 앱 '오늘 코디'와 스타일링북(PDF 저장 가능)에 그대로 나와요.</p>
    <label class="tog cutrow" style="margin:0 0 10px" title="켜 두면 2번 단면·스타일링북 사진을 올릴 때 배경을 지워 투명 800×800(정사각·여백 7%)로 저장해요"><input type="checkbox" id="autoCut" checked> 사진 올릴 때 자동 누끼 <small>2번 단면 · 스타일링북 사진</small></label>
    <div id="sBook"></div>
    <button class="btn sm ghost" id="addPage" style="margin-top:10px">＋ 스타일링북 페이지 추가</button>
+   </div>
    <h4 class="sh">쇼핑 리스트</h4>
+   <div class="libbar" style="margin:0 0 8px">
+    <button class="btn sm ghost" id="catOpen" type="button">추천 옷 DB에서 불러오기</button>
+    <button class="btn sm ghost" id="jbOpen" type="button">후보 붙여넣기</button>
+    <small id="catMsg" style="flex:1 1 100%">지난 고객 · 기본 옷장에서 골라 넣어요</small>
+   </div>
+   <div id="catPanel" hidden></div>
+   <div id="jbPanel" class="jbcard" hidden>
+    <label class="f" style="margin-top:0"><span>후보 JSON / 표 붙여넣기 <small>(규격은 downloads/퍼스널쇼퍼_옷_자동수집_규격.md)</small></span><textarea id="jbText" style="min-height:96px" placeholder='[{"brand":"자라","name":"벨티드 트렌치","cat":"아우터","season":["봄","가을"],"price":"89,000원","url":"https://...","img":"https://...","img2":"https://..."}]'></textarea></label>
+    <div class="mkrow" style="margin-top:8px"><button class="btn sm ghost" id="jbPrev" type="button">미리보기</button><small class="hint" style="margin:0" id="jbMsg">JSON 배열 또는 머리글이 있는 탭 표</small></div>
+    <div id="jbList"></div>
+    <button class="btn sm full" id="jbAdd" type="button" style="margin-top:8px" disabled>선택한 옷 쇼핑 리스트에 넣기</button>
+   </div>
    <div id="shopMk" style="margin-top:4px"></div>
    <div id="sShop"></div>
    <button class="btn sm ghost" id="addShopRow" style="margin-top:10px">＋ 쇼핑 리스트 추가</button>
@@ -391,7 +453,7 @@ $('mkAdd').onclick=()=>{
   toast('제품을 넣고 저장하면 마스터가 만들어져요');
 };
 
-async function loadList(){view('vList');$('list').innerHTML='<p class="hint">불러오는 중...</p>';$('masterList').innerHTML='<p class="hint">불러오는 중...</p>';$('refMasterList').innerHTML='<p class="hint">불러오는 중...</p>';
+async function loadList(){view('vList');$('list').innerHTML='<p class="hint">불러오는 중...</p>';$('masterList').innerHTML='<p class="hint">불러오는 중...</p>';$('refMasterList').innerHTML='<p class="hint">불러오는 중...</p>';$('wardList').innerHTML='<p class="hint">불러오는 중...</p>';
   try{const j=await api({action:'list'});CLIENTS=j.list.slice();
     const normal=j.list.filter(c=>!isTpl(c.name)),masters=j.list.filter(c=>isMaster(c.name));
     $('list').innerHTML=normal.length?normal.map(c=>`<div class="row" data-c="${esc(c.code)}"><div><b>${esc(c.name||'(이름 없음)')}</b><small>${esc([c.kind,c.shop&&c.kind!=='퍼스널쇼퍼만'?'퍼스널쇼퍼':'',c.sex,c.type,c.date,c.code].filter(Boolean).join(' · '))}</small></div><span class="go">열기 ›</span></div>`).join(''):'<p class="hint">아직 고객이 없어요. 위 버튼으로 만들어 주세요.</p>';
@@ -406,6 +468,10 @@ async function loadList(){view('vList');$('list').innerHTML='<p class="hint">불
     $('refMasterList').innerHTML=refm.length?(grp('체형',['모래시계형','역삼각형','직사각형','라운드형','삼각형','8자형'])+grp('헤어',FACE_SHAPES)):'<p class="hint">아직 마스터가 없어요. 아래에서 종류를 골라 만들어 주세요.</p>';
     $('refMasterList').querySelectorAll('.row').forEach(r=>r.onclick=()=>openRow(r.dataset.c));
     refm.forEach(async m=>{try{const d=await api({action:'get',code:m.code});const n=(d.photos||[]).filter(p=>p.img).length;const el=$('refMasterList').querySelector('.mkc[data-c="'+m.code+'"]');if(el)el.textContent=((m.sex==='남'?'남 · ':'')+(n?'사진 '+n+'장 · ':'')+m.code)}catch(e){}});
+    const wards=j.list.filter(c=>isWardM(c.name));
+    $('wardList').innerHTML=wards.length?wards.map(m=>`<div class="row" data-c="${esc(m.code)}"><div><b>${esc(wardSexM(m.name)==='남'?'남성 옷장':'여성 옷장')}</b><small class="wkc" data-c="${esc(m.code)}">${esc(m.code)}</small></div><span class="go">열기 ›</span></div>`).join(''):'<p class="hint">아직 옷장이 없어요. 아래에서 여성·남성 옷장을 만들어 주세요.</p>';
+    $('wardList').querySelectorAll('.row').forEach(r=>r.onclick=()=>openRow(r.dataset.c));
+    wards.forEach(async m=>{try{const d=await api({action:'get',code:m.code});const n=((d.shopper||{}).shop||[]).length;const el=$('wardList').querySelector('.wkc[data-c="'+m.code+'"]');if(el)el.textContent=(n?'옷 '+n+'개 · ':'')+m.code}catch(e){}});
     const tones=[...new Set(masters.map(m=>masterTone(m.name)).filter(Boolean))];
     $('dlTone').innerHTML=tones.map(t=>`<option value="${esc(t)}">`).join('');
   }catch(e){$('list').innerHTML='<p class="hint">'+esc(e.message)+'</p>'}}
@@ -752,6 +818,15 @@ async function applyToRows(rows,p){
 function renderMkBox(){
   const box=$('mkBox');box.innerHTML='';
   if(!S)return;
+  if(isWardM(S.name)){
+    const sx=wardSexM(S.name)==='남'?'남성':'여성';
+    $('eTitle').textContent='옷장 마스터 · '+sx;$('preview').hidden=true;
+    box.innerHTML='<div class="done mkbox"><b>'+esc(sx+' 옷장')+'</b>'
+     +'<p class="hint" style="margin:5px 0 10px">자주 추천하는 기본 옷을 모아 두는 곳이에요. 아래 쇼핑 리스트에 옷을 넣고 저장하면, 고객 쇼핑 리스트의 [추천 옷 DB에서 불러오기]에서 다시 꺼내 쓸 수 있어요. 고객 목록에는 나오지 않아요.</p>'
+     +'<p class="hint" style="margin:0">다른 고객 옷을 그대로 가져오려면 그 고객을 연 뒤 [추천 옷 DB에서 불러오기]로 골라 넣으면 돼요.</p>'
+     +'</div>';
+    return;
+  }
   if(isRefM(S.name)){
     const kind=isBodyM(S.name)?'체형':'헤어',type=refType(S.name);
     $('eTitle').textContent=kind+' 마스터 · '+type;$('preview').hidden=true;
@@ -1020,7 +1095,7 @@ document.addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.k==
 /* ---------- 여성 고정 페이지: '기본자료 여성' 고객에서 자동으로 넣기 ---------- */
 const isTpl=n=>/^기본자료/.test(String(n||'').replace(/\s/g,''));
 let TPL=null;
-async function tplGet(){if(TPL)return TPL;const j=await api({action:'list'});const t=j.list.find(c=>isTpl(c.name)&&!isMaster(c.name)&&!isRefM(c.name)&&!/남/.test(c.name));if(!t)return TPL={none:1};return TPL=await api({action:'get',code:t.code})}
+async function tplGet(){if(TPL)return TPL;const j=await api({action:'list'});const t=j.list.find(c=>isTpl(c.name)&&!isMaster(c.name)&&!isRefM(c.name)&&!isWardM(c.name)&&!/남/.test(c.name));if(!t)return TPL={none:1};return TPL=await api({action:'get',code:t.code})}
 async function tplFill(){
   if(!S||sex()!=='여'||isTpl(S.name))return;
   try{const t=await tplGet();if(t.none)return;
@@ -1111,7 +1186,11 @@ const busyTag='<span class="up" style="position:absolute;inset:0;display:grid;pl
 const cutTag='<span class="up" style="position:absolute;inset:0;display:grid;place-items:center;background:rgba(255,255,255,.93);font-weight:700;color:#2f3d86;font-size:12px;text-align:center;line-height:1.3">배경 제거 중…</span>';
 const inShop=(u,x)=>!!u&&(u===x.img||(!!x.img2&&u===x.img2));const coPic=x=>x.img2?{img:x.img2,local:x.local2}:{img:x.img,local:x.local};/* 코디(스타일링북)에는 2번 단면 사진 우선 */
 function renderShop(){
-  $('shopBody').hidden=!S.shopOn;$('pubRow').hidden=$('pubHint').hidden=!S.shopOn;const rs=rounds();
+  const wm=!!(S&&isWardM(S.name));
+  $('shopBody').hidden=!S.shopOn;$('pubRow').hidden=$('pubHint').hidden=!S.shopOn||wm;
+  const onrow=$('shopOn')&&$('shopOn').closest('label.tog');if(onrow)onrow.hidden=wm;if($('shopOnHint'))$('shopOnHint').hidden=wm;
+  if($('progWrap'))$('progWrap').hidden=wm;if($('bookWrap'))$('bookWrap').hidden=wm;
+  const rs=rounds();
   $('bookCnt').textContent=S.sp.book.length?S.sp.book.length+'페이지':'';
   $('sBook').innerHTML=S.sp.book.map((b,i)=>`<div class="item"><div style="display:flex;gap:8px;align-items:center"><b style="color:var(--navy);flex:none">${i+1}</b><input type="text" placeholder="제목 · 아래 '느낌'을 누르면 자동으로 들어가요 (직접 적어도 돼요)" value="${esc(b.name)}" data-bf2="name" data-bi2="${i}" style="font-weight:700">
      <select data-bf2="round" data-bi2="${i}" style="width:auto">${['기존'].concat(rs).map(r=>`<option value="${r}" ${b.round===r?'selected':''}>${r==='기존'?'기존 옷':r+'회차'}</option>`).join('')}</select>
@@ -1127,6 +1206,8 @@ function renderShop(){
    <p class="hint" style="margin-top:4px">상황·날씨를 안 고르면 모든 날에 나와요.</p></div>`).join('');
   const ckn=S.sp.shop.filter(x=>x.ck).length;if(!Array.isArray(S.bought))S.bought=[];const BG=new Set(S.bought),nNo=S.sp.shop.filter(x=>!BG.has(shopKey(x))).length;
   $('shopMk').innerHTML=S.sp.shop.length?`<p class="hint" style="margin:0 0 8px">구입 체크 · 구입 <b>${S.sp.shop.length-nNo}개</b> / 미구입 <b>${nNo}개</b> ${nNo?`<button class="btn sm del" id="rmNo" style="margin-left:6px">미구입 ${nNo}개 삭제</button>`:''}${S.exempt?'<br><small>이 고객은 자동 삭제 제외예요.</small>':`<br><small>미구입은 리스트에 올린 날부터 3개월이 지나면 그 옷이 들어간 코디 페이지와 함께 자동 삭제돼요.</small>`}<br><small>아이템의 <b>구입 / 미구입</b> 배지를 눌러 직접 바꿀 수 있어요. 고객 앱 '내 옷장'에도 바로 똑같이 보여요.</small></p><button class="btn sm ${ckn?'':'ghost'}" id="mkPage" ${ckn?'':'disabled'}>✓ 고른 상품 ${ckn}개로 스타일링북 페이지 만들기</button>`:'';
+  $('sShop').classList.toggle('wm',wm);
+  if(wm&&S.sp.shop.length)$('shopMk').innerHTML='<p class="hint" style="margin:0 0 8px">옷장 옷은 3개월 자동 정리에서 빠지도록 저장할 때 구입 표시로 함께 저장돼요.</p>';
   $('sShop').innerHTML=S.sp.shop.map((x,i)=>{const sz=szParse(x.note),got=BG.has(shopKey(x)),wait=pendBuy.some(p=>p.x===x);return `<div class="item"><div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap"><label class="tog" style="font-size:13px;margin:0;flex:1;min-width:140px"><input type="checkbox" data-sck="${i}" ${x.ck?'checked':''}> 스타일링북에 넣기</label><button type="button" class="bgt${got?' on':''}${wait?' wait':''}" data-buy="${i}" aria-pressed="${got}" title="${got?'눌러서 미구입으로':'눌러서 구입으로'}${wait?' (저장하면 고객 앱에 반영돼요)':''}">${got?'구입 ✓':`미구입${dLeft(x.added)}`}</button></div><div class="top"><label class="ph">${x.local||x.img?`<img src="${esc(x.local||thumb(x.img))}" alt="">`:'사진 추가<br><small style="font-size:10.5px">누르고 Ctrl+V</small>'}${x.busy?busyTag:''}<input type="file" accept="image/*" data-sph="${i}"></label><label class="ph" title="2번 사진 · 상품 단면 (오늘 코디·스타일링북에 쓰여요)">${x.local2||x.img2?`<img src="${esc(x.local2||thumb(x.img2))}" alt="">`:'2번 단면<br><small style="font-size:10.5px">코디용 · Ctrl+V</small>'}${x.busy2?(x.busy2==='cut'?cutTag:busyTag):''}<input type="file" accept="image/*" data-sph2="${i}"></label>
    <div class="fields"><div class="g3" style="gap:8px"><select data-sf="round" data-si2="${i}">${rs.map(r=>`<option value="${r}" ${x.round===r?'selected':''}>${r}회차</option>`).join('')}</select><input type="text" placeholder="구분 (이너, 팬츠…)" value="${esc(x.cat)}" data-sf="cat" data-si2="${i}"><button class="btn sm del" data-srm2="${i}">삭제</button></div>
    <input type="text" placeholder="옷 브랜드 (예: 자라, 코스)" value="${esc(x.brand)}" data-sf="brand" data-si2="${i}"><input type="text" placeholder="상품 이름 (브랜드만 넣어도 돼요)" value="${esc(x.name)}" data-sf="name" data-si2="${i}"><input type="url" placeholder="상품 링크 (선택)" value="${esc(x.url)}" data-sf="url" data-si2="${i}"></div></div>
@@ -1182,6 +1263,247 @@ $('shopCard').addEventListener('click',e=>{const t=e.target.closest('button');if
     B.push({name:'',photos:ph,tip:'',sit:[],wx:[],season:(()=>{const Q=P.filter(x=>(x.season||[]).length);return Q.length?SEASONS.filter(z=>Q.every(x=>x.season.includes(z))):[]})(),round:String(Math.max(...P.map(x=>+x.round||0))||'기존')});S.sp.shop.forEach(x=>delete x.ck);dirty=true;renderShop();toast('스타일링북 페이지를 만들었어요');$('sBook').lastElementChild.scrollIntoView({behavior:'smooth',block:'center'})}
   else if(t.id==='addPage'){e.preventDefault();B.push({name:'',photos:[],tip:'',sit:[],wx:[],season:[],round:String(maxRound()||'기존')});dirty=true;renderShop();$('sBook').lastElementChild.scrollIntoView({behavior:'smooth',block:'center'})}
   else if(t.id==='addShopRow'){e.preventDefault();S.sp.shop.push({round:String(maxRound()||1),cat:'',items:'',url:'',note:'',name:'',img:'',season:[]});dirty=true;renderShop()}});
+/* ---------- 추천 옷 DB (지난 고객 쇼핑 리스트 + 숨은 '기본자료 옷장' 행) ----------
+   DB·Edge Function 수정 없이 admin_list / admin_get 읽기만 한다. 실고객 행은 읽기만 하고 저장하지 않는다.
+   가격 칸이 DB에 없어서 note 의 '가격 …' 줄로 다룬다(고객 앱 코멘트에도 그대로 보인다). */
+const CAT9=['이너','셔츠','팬츠','스커트','원피스','아우터','신발','가방','액세서리'];
+const isWardM=n=>/^기본자료\s*옷장/.test(String(n||''));
+const wardSexM=n=>/남/.test(String(n||'').replace(/^기본자료\s*옷장\s*[·:]?\s*/,''))?'남':'여';
+const wardName=sx=>'기본자료 옷장 · '+(sx==='남'?'남성':'여성');
+const CATF={sex:'',cat:'',season:[],q:''};
+let CAT=null,CATsel=new Set(),CATbusy=false,JBP=[];
+
+function cat9(v){
+  const t=String(v||'').trim();if(!t)return '';
+  if(CAT9.includes(t))return t;
+  if(/원피스|드레스/.test(t))return '원피스';
+  if(/스커트|치마/.test(t))return '스커트';
+  if(/아우터|아웃터|자켓|재킷|코트|패딩|점퍼|집업|블레이저|베스트|조끼/.test(t))return '아우터';
+  if(/셔츠|남방/.test(t))return '셔츠';
+  if(/이너|니트|티셔츠|블라우스|가디건|탑|슬리브/.test(t))return '이너';
+  if(/팬츠|바지|슬랙스|데님/.test(t))return '팬츠';
+  if(/신발|부츠|스니커|구두|샌들|로퍼/.test(t))return '신발';
+  if(/가방|bag/i.test(t))return '가방';
+  if(/악세|액세|양말|스타킹|타이즈|모자|벨트|스카프|머플러|장갑|주얼|목걸이|귀걸이|반지|선글라스|안경/.test(t))return '액세서리';
+  return '';
+}
+const catSeason=v=>{const a=Array.isArray(v)?v:String(v||'').split(/[,，\/·]/);
+  return [...new Set(a.map(s=>String(s).trim()).filter(s=>SEASONS.includes(s)))]};
+const catPriceOf=n=>{const m=String(n||'').split('\n').map(l=>l.match(/^\s*(?:가격|price)\s*[:：]?\s*(.+)$/i)).find(Boolean);return m?m[1].trim():''};
+function catFmtPrice(v){
+  if(v==null||v==='')return '';
+  if(typeof v==='number')return Number.isFinite(v)?v.toLocaleString('ko-KR')+'원':'';
+  const t=String(v).trim();if(!t)return '';
+  const n=t.replace(/[,\s원]/g,'');
+  return /^\d+$/.test(n)?Number(n).toLocaleString('ko-KR')+'원':t;
+}
+const catUrl=u=>String(u||'').trim().replace(/[?#].*$/,'').replace(/\/+$/,'').toLowerCase();
+const catKeyOf=x=>catUrl(x.url)||String(x.img2||x.img||'').trim()||((x.brand||'')+'|'+(x.name||'')+'|'+(x.cat||'')).toLowerCase();
+const catRowKey=x=>catKeyOf({url:x.url,img2:x.img2,img:x.img,brand:x.brand,name:x.name,cat:cat9(x.cat)});
+const catScore=x=>(x.master?2:0)+(x.price?3:0)+(x.img2?2:0)+(x.img?1:0)+(x.brand?1:0)+(x.name?1:0)+(x.season.length?1:0);
+function clientSex(c,d){const s=String((c&&c.sex)||'').trim()||String(((d&&d.values)||{})['성별']||'').trim();
+  if(/^남/.test(s))return '남';if(/^여/.test(s))return '여';
+  const f=SEXFIX[String((c&&c.code)||'')];if(f)return f;
+  return /남/.test(String((c&&c.name)||''))?'남':'';
+}
+/* 성별 칸이 비어 있는 예전 고객의 분류 힌트 (DB는 바꾸지 않는다) */
+const SEXFIX={jyd28eqm:'남',nbvc8rkq:'여'};
+function catItem(x,sx,src,master){
+  const brand=String(x.brand||'').trim(),name=String(x.name||'').trim(),url=String(x.url||'').trim();
+  const img=String(x.img||x.image_url||'').trim(),img2=String(x.img2||x.flatlay_image_url||'').trim();
+  const note=String(x.note||'');
+  if(!brand&&!name&&!url&&!img&&!img2)return null;
+  if(!brand&&!name&&!url&&!img)return null;      /* 사진도 링크도 이름도 없으면 뺀다 */
+  const first=note.split('\n').map(s=>s.trim()).filter(Boolean)[0]||'';
+  return {sex:sx,cat:cat9(x.cat),rawCat:String(x.cat||'').trim(),brand,name,url,img,img2,note,
+    season:catSeason(x.season),price:catPriceOf(note),src,master:!!master,
+    disp:name||brand||first.slice(0,24)||String(x.cat||'옷')};
+}
+async function catLoad(force){
+  if(CAT&&!force)return CAT;
+  if(CATbusy)return CAT||[];
+  CATbusy=true;
+  try{
+    const j=await api({action:'list'});
+    const rows=(j.list||[]).filter(c=>{
+      const n=String(c.name||'').trim();
+      if(!n)return false;
+      if(isWardM(n))return true;
+      if(isTpl(n))return false;                 /* 메이크업·체형·헤어 마스터는 뺀다 */
+      if(/테스트|test/i.test(n))return false;   /* 테스트 행은 뺀다 */
+      return true;
+    }).sort((a,b)=>(isWardM(b.name)?1:0)-(isWardM(a.name)?1:0));
+    const got=await Promise.all(rows.map(async c=>{try{return {c,d:await api({action:'get',code:c.code})}}catch(e){return null}}));
+    const out=[];
+    got.forEach(o=>{if(!o)return;const {c,d}=o;const sx=clientSex(c,d);
+      (((d.shopper||{}).shop)||[]).forEach(x=>{const it=catItem(x,sx,c.name,isWardM(c.name));if(it)out.push(it)})});
+    const by=new Map(),list=[];
+    out.forEach(x=>{const k=catKeyOf(x),p=by.get(k);
+      if(!p){by.set(k,x);list.push(x)}
+      else if(catScore(x)>catScore(p)){by.set(k,x);list[list.indexOf(p)]=x}});
+    const ci=x=>x.cat?CAT9.indexOf(x.cat):99;
+    list.sort((a,b)=>(a.master?0:1)-(b.master?0:1)||ci(a)-ci(b)||String(a.disp).localeCompare(String(b.disp),'ko'));
+    CAT=list;
+  }finally{CATbusy=false}
+  return CAT;
+}
+function catFiltered(){
+  const q=CATF.q.trim().toLowerCase();
+  return (CAT||[]).filter(x=>(!CATF.sex||(CATF.sex==='?'?!x.sex:x.sex===CATF.sex))&&(!CATF.cat||x.cat===CATF.cat)&&(!CATF.season.length||CATF.season.every(s=>x.season.includes(s)))&&(!q||((x.brand+' '+x.name+' '+x.disp+' '+x.rawCat).toLowerCase().includes(q))));
+}
+function catShell(){
+  const hasUnk=(CAT||[]).some(x=>!x.sex);
+  const sexChips=[['','전체'],['여','여성'],['남','남성']].concat(hasUnk?[['?','성별 미지정']]:[]).map(([v,l])=>`<button type="button" class="chip${CATF.sex===v?' on':''}" data-cf="sex" data-cv="${v}">${l}</button>`).join('');
+  const catChips=[['','전체']].concat(CAT9.map(c=>[c,c])).map(([v,l])=>`<button type="button" class="chip${CATF.cat===v?' on':''}" data-cf="cat" data-cv="${v}">${l}</button>`).join('');
+  const seaChips=SEASONS.map(s=>`<button type="button" class="chip${CATF.season.includes(s)?' on':''}" data-cf="season" data-cv="${s}">${s}</button>`).join('');
+  return `<div class="catp">
+   <div class="catf"><b>성별</b>${sexChips}</div>
+   <div class="catf"><b>카테고리</b>${catChips}</div>
+   <div class="catf"><b>계절</b>${seaChips}</div>
+   <div class="catq"><input type="text" id="catQ" placeholder="브랜드 · 상품명 검색" value="${esc(CATF.q)}"><button type="button" class="btn sm ghost" id="catReload">새로고침</button></div>
+   <p class="catcnt" id="catCount"></p>
+   <div class="catgrid" id="catGrid"></div>
+   <div class="mkrow" style="margin-top:10px"><button type="button" class="btn sm" id="catAdd" disabled>선택한 옷 쇼핑 리스트에 추가</button><small class="hint" style="margin:0" id="catSelMsg"></small></div>
+  </div>`;
+}
+function catSelMsg(){
+  const n=CATsel.size,add=$('catAdd');
+  if(add){add.disabled=!n;add.textContent=n?'선택한 옷 쇼핑 리스트에 추가 ('+n+')':'선택한 옷 쇼핑 리스트에 추가'}
+  const m=$('catSelMsg');if(m)m.textContent=n?n+'개 선택':'옷을 눌러 고르세요';
+}
+function catGrid(){
+  const g=$('catGrid');if(!g)return;
+  const L=catFiltered();
+  const cur=new Set(S.sp.shop.map(catRowKey));
+  const items=L.slice(0,240);
+  g.innerHTML=items.map(x=>{
+    const k=catKeyOf(x),on=CATsel.has(k),dup=cur.has(k);
+    const nm=x.disp,br=(x.brand&&x.brand!==nm)?x.brand:'';
+    const meta=[x.price,x.season.join('·')].filter(Boolean).join(' · ')||x.rawCat;
+    return `<button type="button" class="cc${on?' on':''}" data-ck="${esc(k)}"${dup?' disabled':''} title="${esc([x.src,x.sex==='여'?'여성':x.sex==='남'?'남성':'성별 미지정',x.rawCat,x.season.join(' '),x.price,x.name].filter(Boolean).join(' · '))}">
+     <span class="im">${x.img2||x.img?`<img src="${esc(x.img2||x.img)}" alt="" loading="lazy">`:'<i>사진 없음</i>'}</span>
+     <span class="tx">${br?`<span class="br">${esc(br)}</span>`:''}<span class="nm">${esc(nm)}</span><span class="mt">${esc(meta||' ')}</span></span>
+     ${dup?'<span class="du">이미 있음</span>':'<span class="ck">✓</span>'}
+    </button>`;
+  }).join('');
+  const n=$('catCount');
+  if(n)n.textContent=L.length?(L.length>240?'옷 '+L.length+'개 중 240개만 보여요 · 조건을 좁혀 보세요':'옷 '+L.length+'개'):'조건에 맞는 옷이 없어요';
+  catSelMsg();
+}
+async function catOpen(force){
+  const p=$('catPanel');if(!p)return;
+  if(!force&&!p.hidden&&p.querySelector('#catGrid'))return;
+  p.hidden=false;
+  if(!CAT){p.innerHTML='<p class="hint" style="margin:0">옷 DB 불러오는 중...</p>';$('catMsg').textContent='불러오는 중...'}
+  try{await catLoad(force)}catch(e){p.innerHTML='<p class="hint" style="margin:0">'+esc('옷 DB를 불러오지 못했어요: '+e.message)+'</p>';$('catMsg').textContent='';return}
+  $('catMsg').textContent='지난 고객 옷과 기본 옷장에서 골라요';
+  if(!CAT||!CAT.length){p.innerHTML='<p class="hint" style="margin:0">아직 모인 옷이 없어요. 고객 쇼핑 리스트에 옷을 넣거나 기본 옷장에 모아 두면 여기서 다시 꺼내 쓸 수 있어요.</p>';return}
+  p.innerHTML=catShell();catGrid();
+}
+function catAdd(list){
+  if(!list.length)return toast('넣을 옷을 골라 주세요');
+  const cur=new Set(S.sp.shop.map(catRowKey));
+  const r=String(maxRound()||1);
+  let n=0,skip=0;
+  list.forEach(x=>{
+    const k=catKeyOf(x);
+    if(cur.has(k)){skip++;return}
+    S.sp.shop.push({round:x.round||r,cat:x.cat||x.rawCat||'',brand:x.brand||'',items:'',url:x.url||'',note:x.note||'',name:x.name||'',img:x.img||'',img2:x.img2||'',season:(x.season||[]).slice(),added:''});
+    cur.add(k);n++;
+  });
+  if(n){dirty=true;CATsel.clear();renderShop();catGrid();toast('옷 '+n+'개를 넣었어요'+(skip?' · 중복 '+skip+'개':''))}
+  else toast(skip?'이미 쇼핑 리스트에 있는 옷이에요':'넣을 옷을 골라 주세요');
+}
+function catReset(){CATsel.clear();
+  const p=$('catPanel');if(p){p.hidden=true;p.innerHTML=''}
+  const j=$('jbPanel');if(j)j.hidden=true;
+  const t=$('jbText');if(t)t.value='';
+  const l=$('jbList');if(l)l.innerHTML='';
+  const m=$('jbMsg');if(m)m.textContent='JSON 배열 또는 머리글이 있는 탭 표';
+  const b=$('jbAdd');if(b){b.disabled=true;b.textContent='선택한 옷 쇼핑 리스트에 넣기'}
+  JBP=[];
+}
+$('catOpen').onclick=()=>{const p=$('catPanel');if(!p.hidden){p.hidden=true;return}catOpen(false).catch(e=>toast(e.message))};
+$('catPanel').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.id==='catAdd')return catAdd((CAT||[]).filter(x=>CATsel.has(catKeyOf(x))));
+  if(b.id==='catReload')return catOpen(true).catch(err=>toast(err.message));
+  if(b.dataset.cf){
+    const f=b.dataset.cf,v=b.dataset.cv;
+    if(f==='season'){CATF.season.includes(v)?CATF.season=CATF.season.filter(s=>s!==v):CATF.season=CATF.season.concat(v);b.classList.toggle('on')}
+    else{CATF[f]=v;[...b.parentElement.querySelectorAll('.chip')].forEach(x=>x.classList.toggle('on',x===b))}
+    return catGrid();
+  }
+  const c=b.closest('.cc');
+  if(c&&!c.disabled){const k=c.dataset.ck;CATsel.has(k)?CATsel.delete(k):CATsel.add(k);c.classList.toggle('on');catSelMsg()}
+});
+$('catPanel').addEventListener('input',e=>{if(e.target.id==='catQ'){CATF.q=e.target.value;catGrid()}});
+
+/* ---------- 후보 붙여넣기 (JSON / 머리글 있는 탭 표) ---------- */
+const JBAL={cat:['cat','category','구분','카테고리','종류'],brand:['brand','브랜드'],name:['name','상품명','상품이름','이름','title'],
+  url:['url','link','링크','상품링크','상품url'],img:['img','image','사진','이미지','1번','1번사진','모델컷'],
+  img2:['img2','flatlay','누끼','2번','2번사진','단면','단면사진'],season:['season','계절'],
+  price:['price','가격','판매가'],note:['note','코멘트','메모'],round:['round','회차']};
+const jbNorm=s=>String(s||'').replace(/\s/g,'').toLowerCase();
+function jbField(k){const nk=jbNorm(k);for(const f of Object.keys(JBAL)){if(JBAL[f].some(a=>jbNorm(a)===nk))return f}return ''}
+function jbMap(o){const out={};Object.keys(o||{}).forEach(k=>{const f=jbField(k);if(f)out[f]=o[k]});return out}
+function jbParse(t){
+  const raw=String(t||'').trim();if(!raw)return {err:'붙여넣은 내용이 없어요'};
+  let arr=null;
+  if(/^[\[{]/.test(raw)){
+    try{const j=JSON.parse(raw);arr=Array.isArray(j)?j:(Array.isArray(j.items)?j.items:(Array.isArray(j.list)?j.list:null))}
+    catch(e){return {err:'JSON 모양이 아니에요. [ ] 로 시작하는 목록인지 확인해 주세요'}}
+    if(!arr)return {err:'JSON 안에 옷 목록(배열)이 없어요'};
+    arr=arr.map(o=>jbMap(o));
+  }else{
+    const rows=raw.replace(/\r/g,'').split('\n').map(l=>l.trim()).filter(Boolean).map(l=>l.split('\t'));
+    if(!rows.length)return {err:'붙여넣은 내용이 없어요'};
+    const keys=rows[0].map(h=>jbField(h));
+    if(!keys.some(Boolean))return {err:'표는 첫 줄에 머리글이 있어야 해요 (브랜드 · 상품명 · 카테고리 · 계절 · 가격 · 링크 · 사진 · 누끼)'};
+    arr=rows.slice(1).map(r=>{const o={};keys.forEach((f,i)=>{if(f&&String(r[i]||'').trim())o[f]=String(r[i]).trim()});return o});
+  }
+  const out=[];
+  arr.forEach(m=>{
+    const price=catFmtPrice(m.price);
+    const note=[String(m.note||'').trim(),price?'가격 '+price:''].filter(Boolean).join('\n');
+    const it=catItem({cat:m.cat,brand:m.brand,name:m.name,url:m.url,img:m.img,img2:m.img2,season:m.season,note},'여','붙여넣기',false);
+    if(!it)return;
+    it.rawCat=String(m.cat||'').trim();
+    it.disp=it.name||it.brand||String(m.note||'').split('\n')[0].trim()||it.rawCat||'옷';
+    if(m.round!=null&&String(m.round).trim())it.round=String(m.round).trim();
+    out.push(it);
+  });
+  if(!out.length)return {err:'옷으로 읽을 수 있는 줄이 없어요 (브랜드·상품명·사진·링크 중 하나는 있어야 해요)'};
+  return {items:out};
+}
+function jbSync(){const n=JBP.filter(p=>p.on).length;const b=$('jbAdd');if(b){b.disabled=!n;b.textContent=n?'선택한 옷 쇼핑 리스트에 넣기 ('+n+')':'선택한 옷 쇼핑 리스트에 넣기'}}
+function jbRender(items){
+  JBP=items.map(x=>({x,on:true}));
+  $('jbList').innerHTML='<p class="hint" style="margin:8px 0 2px">옷 <b>'+items.length+'</b>개를 읽었어요. 넣지 않을 옷은 체크를 풀어 주세요.</p>'
+   +items.map((x,i)=>`<label class="jbrow"><input type="checkbox" checked data-jp="${i}">${x.img2||x.img?'<img src="'+esc(x.img2||x.img)+'" alt="">':''}<span class="jtx"><b>${esc(x.disp)}</b><small>${esc([x.rawCat||x.cat,x.season.join('·'),x.price,x.brand&&x.brand!==x.disp?x.brand:''].filter(Boolean).join(' · ')||'정보 없음')}</small></span>${x.img2||x.img?'':'<span class="jbw">사진 없음</span>'}</label>`).join('');
+  jbSync();
+}
+$('jbOpen').onclick=()=>{const p=$('jbPanel');p.hidden=!p.hidden;if(!p.hidden)p.scrollIntoView({block:'nearest'})};
+$('jbPrev').onclick=()=>{
+  const r=jbParse($('jbText').value);
+  if(r.err){$('jbList').innerHTML='<p class="hint" style="color:var(--red);margin:8px 0 0">'+esc(r.err)+'</p>';JBP=[];jbSync();return}
+  $('jbMsg').textContent='옷 '+r.items.length+'개를 읽었어요';jbRender(r.items);
+};
+$('jbList').addEventListener('change',e=>{const i=e.target.dataset.jp;if(i==null)return;const p=JBP[+i];if(p){p.on=e.target.checked;jbSync()}});
+$('jbAdd').onclick=()=>{const list=JBP.filter(p=>p.on).map(p=>p.x);if(!list.length)return toast('넣을 옷을 골라 주세요');
+  catAdd(list);$('jbPanel').hidden=true;JBP=[];$('jbList').innerHTML='';$('jbText').value='';$('jbMsg').textContent='JSON 배열 또는 머리글이 있는 탭 표'};
+
+/* 기본 옷장 열기 (없으면 새 숨은 행으로 만든다) */
+async function wardOpen(sx){
+  const nm=wardName(sx),hit=(CLIENTS||[]).find(c=>String(c.name||'').trim()===nm);
+  if(hit)return openRow(hit.code);
+  openEdit({code:'',name:nm,values:{'리포트 종류':'퍼스널쇼퍼만','성별':sx,'측정 방식':'대면'},products:[],photos:[]});
+  S.shopOn=true;$('shopOn').checked=true;renderShop();
+  toast(sx+' 옷장을 새로 열었어요 · 옷을 넣고 저장해 주세요');
+}
+$('wardF').onclick=()=>wardOpen('여');
+$('wardM').onclick=()=>wardOpen('남');
+
 /* ---------- 구입 체크 (대표가 직접 누르기) ---------- */
 /* ootd.html 과 같은 표·같은 키를 쓴다 — 고객이 앱에서 누른 체크와 서로 덮어쓰지 않는다 */
 const SB="https://faewczlsnpsrfitptmmr.supabase.co";
@@ -1257,7 +1579,7 @@ function status(){
   f('st4',S.products.length>0,S.products.length+'개');
   f('st5',!!v['얼굴형'],v['얼굴형']||'');f('st6',!!v['체형'],v['체형']||'');
   if($('stB'))f('stB',S.shop.length>0,S.shop.length+'개');
-  if(S.sp)f('stS',S.shopOn&&S.pub&&S.sp.book.length>0,S.shopOn?((S.pub?'':'작업 중 · ')+'스타일링북 '+S.sp.book.length+' · 쇼핑 '+S.sp.shop.length):'');
+  if(S.sp)f('stS',isWardM(S.name)?S.sp.shop.length>0:(S.shopOn&&S.pub&&S.sp.book.length>0),isWardM(S.name)?'옷 '+S.sp.shop.length+'개':(S.shopOn?((S.pub?'':'작업 중 · ')+'스타일링북 '+S.sp.book.length+' · 쇼핑 '+S.sp.shop.length):''));
   f('st7',S.secs.length>0,S.secs.length+'개 섹션 · '+S.secs.reduce((a,s)=>a+s.items.length,0)+'장');
 }
 
@@ -1276,11 +1598,18 @@ $('save').onclick=async()=>{
     }
     const photos=[];S.secs.forEach(s=>{if(!s.items.length)photos.push({sec:s.sec,desc:s.desc,img:'',cap:''});s.items.forEach((it,j)=>photos.push({sec:s.sec,desc:j===0?s.desc:'',img:it.img,cap:it.cap}))});
     const j=await api({action:'save',code:S.code,name:S.name.trim(),values:S.values,products:S.products.concat(S.shop.map(b=>Object.assign({},b,{name:b.name||b.brand||'아이템'}))).map(({busy,local,...p})=>p),photos,reportOff:so||isTpl(S.name),shopper:shopPayload()});
-    dropLocal('mio-draft-new');S.code=j.code;await flushBuy();dropLocal();dirty=false;$('barMsg').textContent='저장됨 · 코드 '+S.code;$('preview').hidden=false;$('eTitle').textContent=S.name+' 리포트';
-    if(isMaster(S.name)||isRefM(S.name)){
-      const mt=isMaster(S.name)?'메이크업 마스터 · '+masterTone(S.name):(isBodyM(S.name)?'체형 마스터 · ':'헤어 마스터 · ')+refType(S.name);
+    dropLocal('mio-draft-new');S.code=j.code;await flushBuy();dropLocal();dirty=false;CAT=null;$('barMsg').textContent='저장됨 · 코드 '+S.code;$('preview').hidden=false;$('eTitle').textContent=S.name+' 리포트';
+    /* 기본 옷장은 3개월 자동 정리에서 빠지도록 모든 옷을 구입 표시로 함께 저장한다 */
+    if(isWardM(S.name)){
+      const bg=new Set(S.bought||[]);let bad=0;
+      for(const x of S.sp.shop){const k=shopKey(x);if(bg.has(k))continue;try{const r=await rpcBuy(k,true);if(r===true)bg.add(k);else bad++}catch(err){bad++}}
+      S.bought=[...bg];if(bad)toast('옷장 옷 '+bad+'개는 구입 표시를 저장하지 못했어요');
+    }
+    if(isMaster(S.name)||isRefM(S.name)||isWardM(S.name)){
+      const mt=isMaster(S.name)?'메이크업 마스터 · '+masterTone(S.name):(isRefM(S.name)?(isBodyM(S.name)?'체형 마스터 · ':'헤어 마스터 · ')+refType(S.name):'옷장 마스터 · '+(wardSexM(S.name)==='남'?'남성':'여성'));
+      const cnt=isMaster(S.name)?' · 제품 '+S.products.length+'개':(isWardM(S.name)?' · 옷 '+S.sp.shop.length+'개':' · 레퍼런스 사진 '+S.secs.reduce((a,s)=>a+s.items.length,0)+'장');
       $('barMsg').textContent='저장됨 · '+mt;$('eTitle').textContent=mt;
-      $('doneBox').innerHTML='<div class="done mkbox"><b>마스터를 저장했어요 ✓</b><p class="hint" style="margin:6px 0 10px">'+esc(mt)+(isMaster(S.name)?' · 제품 '+S.products.length+'개':' · 레퍼런스 사진 '+S.secs.reduce((a,s)=>a+s.items.length,0)+'장')+'</p><div class="mkrow"><button class="btn sm" id="mkGo">고객 목록으로</button></div></div>';
+      $('doneBox').innerHTML='<div class="done mkbox"><b>마스터를 저장했어요 ✓</b><p class="hint" style="margin:6px 0 10px">'+esc(mt)+cnt+'</p><div class="mkrow"><button class="btn sm" id="mkGo">고객 목록으로</button></div></div>';
       $('mkGo').onclick=loadList;$('preview').hidden=true;$('doneBox').scrollIntoView({behavior:'smooth',block:'center'});toast('저장했어요');
       $('save').disabled=false;upd();return;
     }
@@ -1315,6 +1644,7 @@ function cardHidden(i){
   const k=(S&&S.values['리포트 종류'])||'',pc=/퍼스널컬러/.test(k),fc=/패션컨설팅/.test(k),so=/퍼스널쇼퍼만/.test(k),bs=/체형\+퍼스널쇼퍼/.test(k);
   if(S&&isMaster(S.name))return !/^(1|3|4)$/.test(lb);
   if(S&&isRefM(S.name))return isBodyM(S.name)?!/^(1|6|7)$/.test(lb):!/^(1|5|7)$/.test(lb);
+  if(S&&isWardM(S.name))return !/^(1|S)$/.test(lb);
   if(lb==='2')return pc||so;
   if(lb==='3')return so;
   if(lb==='4')return bs||so;
@@ -1327,7 +1657,7 @@ function cardHidden(i){
 }
 const _status=status;status=function(){_status();if($('side')){side();document.querySelectorAll('#side a').forEach((x,i)=>x.hidden=cardHidden(i))}};
 const wide=()=>matchMedia('(min-width:1000px)').matches;
-function preview(){if(!S||!S.code||isMaster(S.name)||isRefM(S.name)){$('pvF').removeAttribute('src');$('pvMsg').hidden=false;return}$('pvMsg').hidden=true;$('pvF').src=SITE+(/퍼스널쇼퍼만/.test(S.values['리포트 종류']||'')?'ootd.html?c=':'report.html?c=')+encodeURIComponent(S.code)+'&t='+Date.now()}
+function preview(){if(!S||!S.code||isMaster(S.name)||isRefM(S.name)||isWardM(S.name)){$('pvF').removeAttribute('src');$('pvMsg').hidden=false;return}$('pvMsg').hidden=true;$('pvF').src=SITE+(/퍼스널쇼퍼만/.test(S.values['리포트 종류']||'')?'ootd.html?c=':'report.html?c=')+encodeURIComponent(S.code)+'&t='+Date.now()}
 $('pvR').onclick=preview;
 /* 정리 시점 = SQL과 같은 규칙: 매일 04:00 KST에 (오늘 - 3개월, 월말 보정) >= added 이면 삭제 */
 const purgeAt=a=>{const m=String(a||'').match(/^(\d{4})-(\d{2})-(\d{2})/);if(!m)return null;const A=Date.UTC(+m[1],+m[2]-1,+m[3]);
@@ -1351,7 +1681,7 @@ function snapshot(){const photos=[];S.secs.forEach(s=>{if(!s.items.length)photos
 function keepLocal(){if(!S||!dirty)return;try{localStorage.setItem(dkey(),JSON.stringify(snapshot()))}catch(e){}}
 function dropLocal(k){try{localStorage.removeItem(k||dkey())}catch(e){}}
 setInterval(keepLocal,3000);window.addEventListener('beforeunload',keepLocal);
-const _open=openEdit;openEdit=function(d,restoring){_open(d);renderMkBox();renderXlBox();$('draftBox').innerHTML='';
+const _open=openEdit;openEdit=function(d,restoring){_open(d);renderMkBox();renderXlBox();$('draftBox').innerHTML='';catReset();
   if(!restoring){let L=null;try{L=JSON.parse(localStorage.getItem('mio-draft-'+(d.code||'new'))||'null')}catch(e){}
     if(L&&(!d.code||L.code===d.code)){const t=new Date(L._t);$('draftBox').innerHTML=`<div class="done" style="background:#fff7e8;border-color:#f1dfb8"><b>저장하지 않은 작업이 있어요</b><p class="hint" style="margin:4px 0 10px">${t.getMonth()+1}월 ${t.getDate()}일 ${t.getHours()}:${String(t.getMinutes()).padStart(2,'0')}에 이 컴퓨터에 보관된 작업이에요.</p><div style="display:flex;gap:8px"><button class="btn sm" id="dlUse">이어서 하기</button><button class="btn sm ghost" id="dlDrop">버리기</button></div></div>`;
       $('dlUse').onclick=()=>{$('draftBox').innerHTML='';openEdit(L,true);dirty=true;$('barMsg').textContent='이어서 작업 중 · 저장하기를 눌러야 시트에 저장돼요';toast('불러왔어요')};$('dlDrop').onclick=()=>{dropLocal('mio-draft-'+(d.code||'new'));$('draftBox').innerHTML=''}}}if(wide())document.querySelectorAll('#vEdit details.card').forEach(c=>c.open=true);status();preview()};
