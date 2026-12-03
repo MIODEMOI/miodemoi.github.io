@@ -431,7 +431,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const BODY={여:['역삼각형','직사각형','라운드형','삼각형','모래시계형','8자형'],남:['직사각형','삼각형','사다리꼴형','타원형','역삼각형','모래시계형']};
 const CATS={여:['베이스','아이','브로우','립','블러셔','스킨케어','선케어','클렌징'],남:['클렌징','스킨케어','선케어','베이스','립케어','헤어']};
-const SECS=['퍼스널컬러 활용 예','자켓 허리선의 중요성','팬츠 고르는 방법','흑백 티셔츠','추천 헤어스타일','팬츠 스타일링','아우터 스타일링','셔츠 스타일링','원피스 스타일링','스커트 스타일링','데님 스타일링','자켓 WORST & BEST','컬러 코디 예시'];
+const SECS=['퍼스널컬러 활용 예','자켓 허리선의 중요성','팬츠 고르는 방법','흑백 티셔츠','추천 헤어스타일','추천 네크라인','팬츠 스타일링','아우터 스타일링','셔츠 스타일링','원피스 스타일링','스커트 스타일링','데님 스타일링','자켓 WORST & BEST','컬러 코디 예시'];
 const LEVELS=['고명도','중고명도','중명도','중저명도','저명도'];const LV=g=>[...g.querySelectorAll('.chip')].map(b=>b.textContent);
 let PW='',S=null,dirty=false;let pendBuy=[];let CLIENTS=[];   // 고객 목록 캐시(마스터 시드 고르기에 씀)   // 저장 전(새 아이템)에 누른 구입 체크 — 저장이 끝나면 서버에 반영
 try{PW=localStorage.getItem('mio-admin-pw')||''}catch(e){}
@@ -486,7 +486,7 @@ function openEdit(d){
   document.querySelectorAll('[data-k]').forEach(el=>el.value=S.values[el.dataset.k]||'');
   shopInit(d);syncChips();renderBody();renderProds();renderSecs();renderBrands();calc();status();
   $('doneBox').innerHTML='';$('preview').hidden=!S.code;$('barMsg').textContent=S.code?'코드 '+S.code:'저장 전이에요';dirty=false;
-  ['추천 헤어스타일','잘 어울리는 스타일','추천 스타일링'].forEach(n=>{if(!S.secs.some(x=>x.sec===n))S.secs.push({sec:n,desc:'',items:[]})});renderSecs();
+  ['추천 헤어스타일','잘 어울리는 스타일','추천 네크라인','추천 스타일링'].forEach(n=>{if(!S.secs.some(x=>x.sec===n))S.secs.push({sec:n,desc:'',items:[]})});renderSecs();
   view('vEdit');tplFill();
 }
 function sex(){return /^남/.test(S.values['성별']||'')?'남':'여'}
@@ -832,7 +832,7 @@ function renderMkBox(){
     $('eTitle').textContent=kind+' 마스터 · '+type;$('preview').hidden=true;
     box.innerHTML='<div class="done mkbox"><b>'+esc(kind+' 마스터 · '+type)+'</b>'
      +'<p class="hint" style="margin:5px 0 10px">'+(kind==='체형'
-        ?'이 체형 고객의 [체형 레퍼런스 채우기]가 쓰는 요약 · 분석 노트 · 스타일 · 핏 문구예요. 7번 레퍼런스 사진의 <b>잘 어울리는 스타일</b> 섹션 사진도 함께 쓰여요.'
+        ?'이 체형 고객의 [체형 레퍼런스 채우기]가 쓰는 요약 · 분석 노트 · 스타일 · 핏 문구예요. 7번 레퍼런스 사진의 <b>잘 어울리는 스타일</b> · <b>추천 네크라인</b> 섹션 사진도 함께 쓰여요.'
         :'이 얼굴형 고객의 [헤어 레퍼런스 채우기]가 쓰는 문구예요. 7번 레퍼런스 사진의 <b>추천 헤어스타일</b> 섹션 사진도 함께 쓰여요. 균형 포인트는 치수로 계산해 채워요.')+'</p>'
      +'<div class="mkrow"><select id="refSeedSel"><option value="">다른 고객에게서 복사…</option>'+mkClients().map(c=>'<option value="'+esc(c.code)+'">'+esc((c.name||'').replace(/님$/,''))+' · '+esc(c.kind||'')+'</option>').join('')+'</select><button class="btn sm ghost" id="refSeedGo">복사</button></div>'
      +'<div class="mkrow" style="margin-top:8px"><button class="btn sm" id="refDefaults">기본 문구 채우기</button></div>'
@@ -1003,6 +1003,17 @@ function refPhotos(sec,d,auto){
   if(n)renderSecs();
   return n;
 }
+/* 이름이 조금 달라도(예: '네크라인', '추천 네크라인') 같은 섹션으로 보고 사진을 넣는다 — 정해진 이름(sec)이 없으면 만든다 */
+function refPhotosAny(re,sec,d,auto){
+  const ph=((d&&d.photos)||[]).filter(p=>p.img&&re.test(p.sec||''));if(!ph.length)return 0;
+  let mine=S.secs.find(x=>x.sec===sec)||S.secs.find(x=>re.test(x.sec||''));
+  if(auto&&mine&&mine.items.length)return 0;
+  if(!mine){mine={sec,desc:'',items:[]};S.secs.push(mine)}
+  const has=new Set(mine.items.map(i=>i.img));let n=0;
+  ph.forEach(p=>{if(has.has(p.img))return;if(p.desc&&!mine.desc)mine.desc=p.desc;mine.items.push({img:p.img,cap:p.cap||''});has.add(p.img);n++});
+  if(n)renderSecs();
+  return n;
+}
 async function bodyFill(auto){
   const msg=$('bodyMsg'),sx=sex();
   let type=String(S.values['체형']||'').trim();
@@ -1020,7 +1031,7 @@ async function bodyFill(auto){
   let over=false;
   if(con.length&&!auto)over=confirm('이미 값이 있는 칸 '+con.length+'개가 있어요. 그것도 바꿀까요?\n(취소하면 빈 칸과 이전에 자동으로 넣은 칸만 채워요)');
   let n=0;items.forEach(x=>{const c=cur(x.k);if(!over&&c&&!seedish('body',x.k,c))return;S.values[x.k]=x.v;n++});
-  const pn=refPhotos('잘 어울리는 스타일',d,auto);
+  const pn=refPhotos('잘 어울리는 스타일',d,auto)+refPhotosAny(/네크라인/,'추천 네크라인',d,auto);
   if(n||pn){dirty=true;xlSync()}
   if(!auto){
     msg.textContent=(n||pn?type+' 기준으로 '+(n?'문구 '+n+'칸':'')+(n&&pn?' · ':'')+(pn?'사진 '+pn+'장':'')+'을 채웠어요':type+' 문구는 이미 채워져 있어요 · 바꿀 때는 한 번 더 눌러 주세요')
@@ -1064,14 +1075,17 @@ function refSeedDefaults(){
 }
 async function refSeedFrom(){
   const sel=$('refSeedSel');if(!sel)return;const code=sel.value;if(!code)return toast('복사할 고객을 골라 주세요');
-  const kind=isBodyM(S.name)?'체형':'헤어',sec=kind==='체형'?'잘 어울리는 스타일':'추천 헤어스타일';
+  const kind=isBodyM(S.name)?'체형':'헤어',secs=kind==='체형'?['잘 어울리는 스타일','추천 네크라인']:['추천 헤어스타일'];
   const keys=kind==='체형'?['체형 요약','체형 분석 노트','잘 어울리는 스타일','피하면 좋은 핏','체형 분석 코멘트']:['얼굴형 컨설턴트 노트','추천 헤어','피할 헤어','안경 추천'];
   try{const d=await api({action:'get',code});
     let n=0;keys.forEach(k=>{const v=String((d.values||{})[k]||'').trim();if(v&&!String(S.values[k]||'').trim()){S.values[k]=v;n++}});
-    const ph=(d.photos||[]).filter(p=>p.sec===sec&&p.img);
-    let mine=S.secs.find(x=>x.sec===sec);if(ph.length&&!mine){mine={sec,desc:'',items:[]};S.secs.push(mine)}
-    const has=new Set(mine?mine.items.map(i=>i.img):[]);let pn=0;
-    ph.forEach(p=>{if(has.has(p.img))return;if(/님/.test(p.cap||''))return;mine.items.push({img:p.img,cap:p.cap||''});has.add(p.img);pn++});
+    let pn=0;
+    secs.forEach(sec=>{
+      const ph=(d.photos||[]).filter(p=>p.sec===sec&&p.img);
+      let mine=S.secs.find(x=>x.sec===sec);if(ph.length&&!mine){mine={sec,desc:'',items:[]};S.secs.push(mine)}
+      const has=new Set(mine?mine.items.map(i=>i.img):[]);
+      ph.forEach(p=>{if(has.has(p.img))return;if(/님/.test(p.cap||''))return;mine.items.push({img:p.img,cap:p.cap||''});has.add(p.img);pn++});
+    });
     if(n||pn){dirty=true;xlSync()}
     toast('문구 '+n+'칸 · 사진 '+pn+'장을 가져왔어요. 저장을 눌러 마스터에 반영해 주세요.');
   }catch(e){toast(e.message)}
