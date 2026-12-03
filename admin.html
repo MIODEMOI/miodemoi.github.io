@@ -349,7 +349,7 @@ h4.sh{margin:22px 0 8px;font-size:15px;border-top:1px solid var(--line);padding-
  </details>
 
  <details class="card"><summary><span class="n">7</span>레퍼런스 사진<span class="st" id="st7"></span></summary>
-  <p class="hint" style="margin-top:0">섹션을 만들고 사진을 여러 장 한 번에 고르세요. 사진 아래 칸에 코멘트를 적으면 리포트에 그대로 나와요. '헤어'가 들어간 섹션은 얼굴형 탭, '네크라인'이 들어간 섹션은 체형 탭, '흑백 티셔츠'는 컬러 탭, 나머지는 스타일 탭에 나와요.</p>
+  <p class="hint" style="margin-top:0">섹션을 만들고 사진을 여러 장 한 번에 고르세요. 사진 아래 칸에 코멘트를 적으면 리포트에 그대로 나와요. '헤어'가 들어간 섹션은 얼굴형 탭, '네크라인'이 들어간 섹션은 04 스타일 탭(바지핏 앞), '흑백 티셔츠'는 컬러 탭, 나머지는 스타일 탭에 나와요.</p>
   <div class="chips" id="secPreset" style="margin-top:10px"></div>
   <div id="secs"></div>
  </details>
@@ -486,7 +486,7 @@ function openEdit(d){
   document.querySelectorAll('[data-k]').forEach(el=>el.value=S.values[el.dataset.k]||'');
   shopInit(d);syncChips();renderBody();renderProds();renderSecs();renderBrands();calc();status();
   $('doneBox').innerHTML='';$('preview').hidden=!S.code;$('barMsg').textContent=S.code?'코드 '+S.code:'저장 전이에요';dirty=false;
-  ['추천 헤어스타일','잘 어울리는 스타일','추천 네크라인','추천 스타일링'].forEach(n=>{if(!S.secs.some(x=>x.sec===n))S.secs.push({sec:n,desc:'',items:[]})});renderSecs();
+  ['추천 헤어스타일','잘 어울리는 스타일','추천 스타일링','추천 네크라인'].forEach(n=>{if(!S.secs.some(x=>x.sec===n))S.secs.push({sec:n,desc:'',items:[]})});renderSecs();
   view('vEdit');tplFill();
 }
 function sex(){return /^남/.test(S.values['성별']||'')?'남':'여'}
