@@ -389,13 +389,18 @@ function perkCard(){
     +`<ul class="perk-tiers">${tier('1개월 이내',20,s1)}${tier('3개월 이내',10,s2)}</ul>`
     +`<p class="perk-d">${desc}</p><p class="perk-when">${when}${note?`<small>${note}</small>`:''}</p></div>`;
 }
-/* 추천 네크라인은 04 스타일 탭에서 첫 번째 팬츠/바지 섹션 바로 앞에 놓는다(그런 섹션이 없으면 원래 자리) */
+/* 추천 네크라인은 04 스타일 탭에서 '자켓 허리선의 중요성' 바로 다음에 놓는다.
+   허리선 섹션이 없는 리포트(남성 등)는 예전처럼 첫 팬츠/바지 섹션 바로 앞에 둔다(그런 섹션도 없으면 원래 자리) */
 function stylePhotos(){
   const list=(D.styles||[]).filter(s=>!/헤어|퍼스널컬러/.test(s.sec));
   const neck=list.filter(s=>/네크라인/.test(s.sec)),rest=list.filter(s=>!/네크라인/.test(s.sec));
   let out=list;
-  const i=rest.findIndex(s=>/팬츠|바지/.test(s.sec));
-  if(neck.length&&i>=0)out=rest.slice(0,i).concat(neck,rest.slice(i));
+  if(neck.length){
+    let w=rest.findIndex(s=>/자켓.*허리선|허리선.*자켓/.test(s.sec));
+    if(w<0)w=rest.findIndex(s=>/허리선/.test(s.sec));
+    if(w>=0)out=rest.slice(0,w+1).concat(neck,rest.slice(w+1));
+    else{const i=rest.findIndex(s=>/팬츠|바지/.test(s.sec));if(i>=0)out=rest.slice(0,i).concat(neck,rest.slice(i));}
+  }
   return gallery(out,()=>true);
 }
 function styleOutro(){
