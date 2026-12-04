@@ -186,6 +186,21 @@ h1,h2,h3,h4,.big,.sec-h h2,.prod b,.cover p{text-wrap:balance}
 .gal img,.tees img,.prod img{object-position:center}
 .gal figcaption{margin-top:6px;line-height:1.5}
 .gal .lb{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.14em;padding:3px 10px;border-radius:999px}.gal .lb.b{background:#ecebe7;color:#8a8478}.gal .lb.g{background:var(--accent);color:#fff}
+/* 메이크업 도안 — 메이크업 코멘트를 얼굴 그림 위 번호로 표시 */
+.muchart{position:relative;width:100%;max-width:330px;margin:14px auto 4px}
+.muchart img{display:block;width:100%;border-radius:14px;background:#faf7f1;border:1px solid var(--line)}
+.muchart i{position:absolute;transform:translate(-50%,-50%);width:21px;height:21px;border-radius:50%;background:#fff;border:1.5px solid var(--accent);color:var(--accent);font:800 11px/1 "Pretendard",sans-serif;font-style:normal;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(29,26,23,.12)}
+.mulegend{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:11px}
+.mulegend li{display:flex;gap:9px;align-items:flex-start}
+.mulegend b{flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--accent);color:var(--accent);font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.mulegend small{display:block;font-size:11px;letter-spacing:.08em;color:var(--accent);font-weight:800;margin-bottom:1px}
+.mulegend span{display:block;font-size:14.5px;line-height:1.65;color:var(--ink)}
+.mutip{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.mutip b{font-size:11px;letter-spacing:.1em;color:var(--muted);font-weight:800}
+.mutip p{margin:5px 0 0;font-size:14px;line-height:1.65;color:var(--sub)}
+.mupal{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.mupal small{font-size:10.5px;letter-spacing:.14em;color:var(--muted);font-weight:800}
+.mupal div{display:flex;gap:5px}.mupal i{width:24px;height:24px;border-radius:50%;border:1px solid rgba(29,26,23,.1)}
 .gal.two figure:has(.lb){text-align:center}
 .tees{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 .tees figure{flex:0 0 calc((100% - 20px)/3)}
@@ -305,6 +320,40 @@ function prodSec(){
    list.map(card).join('');
 }
 
+/* 메이크업 코멘트(얼굴형 컨설턴트 노트 · 균형 포인트 중 메이크업 줄)를 얼굴 도안 위 번호로 표시한다.
+   번호 좌표는 mu_chart.jpg(700×938) 기준 % */
+const MU_ZONE=[
+ ['눈썹',/눈썹|브로우/,31,43.4],
+ ['아이 메이크업',/아이섀도|아이새도|아이섀도우|아이라인|마스카라|속눈썹/,32.3,50.8],
+ ['애교살',/애교살/,31.7,55.7],
+ ['베이스 · 컨실러',/베이스|컨실러|파운데이션|쿠션|피부톤|톤업|파데|프라이머|잡티/,50.1,64],
+ ['블러셔',/블러셔|볼터치|치크/,72,60],
+ ['셰이딩 · 하이라이트',/셰이딩|섀딩|쉐이딩|하이라이트|음영/,26,69],
+ ['립',/립|입술/,50.1,76]];
+const MU_RE=/메이크업|화장|눈썹|브로우|아이섀도|아이새도|아이라인|마스카라|속눈썹|애교살|블러셔|볼터치|치크|셰이딩|섀딩|쉐이딩|하이라이트|컨실러|파운데이션|파데|쿠션|프라이머|피부톤|톤업|립|입술/;
+function muData(F){
+  const all=L(F.notes).concat(L(F.balance));
+  const mk=[...new Set(all.filter(l=>MU_RE.test(l)))];
+  if(!mk.length)return null;
+  const taken=new Set(),rows=[];
+  MU_ZONE.forEach(([label,re,x,y])=>{
+    const hit=mk.filter(l=>!taken.has(l)&&re.test(l));if(!hit.length)return;
+    hit.forEach(l=>taken.add(l));rows.push({label,text:hit.join(' '),x,y});
+  });
+  if(!rows.length)return null;
+  const C=D.color||{},tone=(C.tit&&C.tit.length?C.tit:C.tot)||[];
+  return {rows,tips:mk.filter(l=>!taken.has(l)),pal:tone.slice(0,6).map(hex),used:new Set(mk)};
+}
+function muChart(mu){
+  if(!mu)return '';
+  return `<div class="card"><p class="k">MAKEUP CHART</p><p class="big ko" style="font-size:20px">메이크업 도안</p>
+  <p class="desc" style="color:var(--sub);margin:6px 0 0">얼굴에 표시한 번호 순서대로 하시면 됩니다.</p>
+  <div class="muchart"><img src="mu_chart.jpg" alt="메이크업 도안" loading="lazy" referrerpolicy="no-referrer">${mu.rows.map((r,i)=>`<i style="left:${r.x}%;top:${r.y}%">${i+1}</i>`).join('')}</div>
+  <ol class="mulegend">${mu.rows.map((r,i)=>`<li><b>${i+1}</b><div><small>${esc(r.label)}</small><span>${esc(r.text)}</span></div></li>`).join('')}</ol>
+  ${mu.tips.length?`<div class="mutip"><b>TIP</b>${mu.tips.map(t=>`<p>${esc(t)}</p>`).join('')}</div>`:''}
+  ${mu.pal.length?`<div class="mupal"><small>CLASS PALETTE</small><div>${mu.pal.map(c=>`<i style="background:${esc(c)}"></i>`).join('')}</div></div>`:''}
+  </div>`;
+}
 function faceTab(){
   const F=D.face||{},f=(F.f||[]).map(Number);const ok=f.length===3&&f.every(x=>x>0);
   let parts='';
@@ -314,14 +363,16 @@ function faceTab(){
     <div class="fbars">${f.map((x,i)=>`<div class="r"><b>${nm[i]}</b> ${pc[i].toFixed(1)}% <span style="color:var(--muted);font-size:12px">(${(pc[i]-33.3>=0?'+':'')+(pc[i]-33.3).toFixed(1)}%p)</span>${long[i]?' <span class="tag" style="margin:0 0 0 4px">긴 편</span>':''}<div class="bar"><i style="width:${Math.min(100,pc[i]*2)}%"></i><u style="left:66.6%"></u></div></div>`).join('')}
     <p style="font-size:11px;color:var(--muted);margin:6px 0 0">세로선은 이상 비율 33.3%예요.</p></div></div>
     <p class="desc" style="margin-top:12px">${bal?'세 부위가 고르게 균형 잡힌 얼굴이에요.':esc(nm.filter((_,i)=>long[i]).join(' · '))+'가 가장 짧은 부위보다 1cm 이상 길어요.'}</p>`}
-  const S=F.shop||{};
+  const S=F.shop||{},mu=muData(F),keep=x=>!(mu&&mu.used.has(String(x).trim()));
+  const bal=L(F.balance).filter(keep),nts=L(F.notes).filter(keep);
   return head('02','FACE SHAPE','얼굴 비율 분석')+
   `<div class="card"><p class="k">RESULT</p><p class="big ko">${esc(F.type||'')}</p>${parts}</div>`+
   `<div class="card"><div class="cols"><div><h4>추천 헤어</h4><ul>${L(F.hair).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div><h4>피할 헤어</h4><ul>${L(F.avoid).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div></div>`+
-  (L(F.balance).length?`<div class="card"><p class="k">BALANCE POINT</p>${ul(F.balance)}</div>`:'')+
+  (bal.length?`<div class="card"><p class="k">BALANCE POINT</p>${ul(bal)}</div>`:'')+
   (F.glasses?`<div class="card"><p class="k">GLASSES</p><p class="desc">${esc(F.glasses)}</p></div>`:'')+
-  (L(F.notes).length?`<div class="card"><p class="k">CONSULTANT NOTE</p>${ul(F.notes)}</div>`:'')+
-  gallery(D.styles,s=>/헤어/.test(s.sec))+
+  (nts.length?`<div class="card"><p class="k">CONSULTANT NOTE</p>${ul(nts)}</div>`:'')+
+  gallery(D.styles,s=>/헤어|메이크업/.test(s.sec))+
+  muChart(mu)+
   (S.name?`<div class="card shop"><p class="k">추천 드리는 샵</p><p class="big ko" style="font-size:20px">${esc(S.name)}</p><p class="desc">${S.addr?`📍 ${esc(S.addr)}<br>`:''}${S.tel?`📞 <a href="tel:${esc(S.tel.replace(/[^\d]/g,''))}">${esc(S.tel)}</a>`:''}</p>${S.url?`<a class="btn" href="${esc(S.url)}" target="_blank" rel="noopener">네이버에서 보기</a>`:''}</div>`:'');
 }
 const TYPES_F=[['역삼각형','<path d="M8 6h34l-10 38H18z"/>'],['직사각형','<rect x="14" y="6" width="22" height="38" rx="2"/>'],['라운드형','<ellipse cx="25" cy="25" rx="13" ry="19"/>'],['삼각형','<path d="M18 6h14l8 38H10z"/>'],['모래시계형','<path d="M10 6h30l-10 19 10 19H10l10-19z"/>'],['8자형','<path d="M25 6c-14 0-14 17 0 19c14 2 14 19 0 19c-14 0-14-17 0-19c14-2 14-19 0-19z"/>']];
@@ -519,9 +570,10 @@ const FIXED_F=[
  {sec:'컬러 코디 예시',desc:'',items:[['w_fixed_4_1.jpg','상의를 화이트로 맞춤'],['w_fixed_4_2.jpg','상,하의를 화이트로 맞춤'],['w_fixed_4_3.jpg','상의를 블랙으로 맞춤'],['w_fixed_4_4.jpg','상의를 블랙으로 맞춤'],['w_fixed_4_5.jpg','톤인톤 코디'],['w_fixed_4_6.jpg','톤인톤 코디'],['w_fixed_4_7.jpg','톤온톤 코디'],['w_fixed_4_8.jpg','톤온톤 코디']]},
  {sec:'퍼스널컬러 활용 예',desc:'',items:[['w_fixed_1_1.jpg?v=2','BEFORE'],['w_fixed_1_2.jpg?v=2','AFTER'],['w_fixed_1_3.jpg?v=2','BEFORE'],['w_fixed_1_4.jpg?v=2','AFTER']]},
  {sec:'자켓 허리선의 중요성',desc:'WORST · 자켓이 허리라인을 가림, 자켓의 단추가 허리선보다 밑이라 이 자켓에는 자켓과 비슷한 길이의 스커트나 쇼츠를 입는 것이 좋음\nBEST · 자켓의 첫 단추가 내 허리선보다 살짝 높고, 루즈한 핏이라 슬림한 핏의 스커트와 입기 좋음',items:[['w_fixed_2_1.jpg?v=2','WORST'],['w_fixed_2_2.jpg?v=2','BEST'],['w_fixed_2_3.jpg?v=2','BEST']]},
+ {sec:'추천 네크라인',desc:'브이넥을 권하지는 않습니다. 브이넥은 목이 짧은 분이 목을 길어 보이게 하려고 입는 옷이라 잘못된 건 아니지만, 모두에게 맞는 넥라인도 아닙니다.\n브이넥 대신 셔츠 단추를 2~3개 열어 만드는 라인을 권하고, 라운드넥은 기본으로 입으시면 됩니다.',items:[['w_fixed_5_1.jpg','스퀘어넥'],['w_fixed_5_2.jpg','브이넥 + 랩스타일'],['w_fixed_5_3.jpg','비대칭 오프숄더'],['w_fixed_5_4.jpg','브이넥 대신 셔츠 단추 2~3개 오픈'],['w_fixed_5_5.jpg','얕은 브이넥 니트는 라운드넥과 함께']]},
  {sec:'팬츠 고르는 방법',desc:'왼쪽 사진: 어깨와 골반에 있는 선은 같은 길이입니다. 이렇게 상하체 밸런스를 맞춰 주시고\n오른쪽 사진을 보시면, 사다리꼴이 그려지죠? 이런 핏의 팬츠를 입으세요. 슬랙스에서도 찾으실 수 있어요!',items:[['w_fixed_3_1.jpg?v=2','BEST'],['w_fixed_3_2.jpg?v=2','BEST'],['w_fixed_3_3.jpg','BEST',1],['w_fixed_3_4.jpg','BEST',1],['w_fixed_3_5.jpg','BEST',1]]}];
 function addFixed(){if(!D||!/^여/.test(D.sex||''))return;D.styles=D.styles||[];
- FIXED_F.filter(f=>!PCM||/퍼스널컬러|컬러 코디/.test(f.sec)).forEach(f=>{const m=D.styles.find(x=>x.sec===f.sec);if(m&&(m.items||[]).length)return;const g={sec:f.sec,desc:(m&&m.desc)||f.desc,items:f.items.map(([img,cap,row])=>({img,cap,row:row||0}))};if(m)Object.assign(m,g);else D.styles.push(g)})}
+ FIXED_F.filter(f=>!PCM||/퍼스널컬러|컬러 코디/.test(f.sec)).forEach(f=>{const same=x=>/네크라인/.test(f.sec)?/네크라인/.test(x.sec||''):x.sec===f.sec;const m=D.styles.find(same);if(m&&(m.items||[]).length)return;const g={sec:f.sec,desc:(m&&m.desc)||f.desc,items:f.items.map(([img,cap,row])=>({img,cap,row:row||0}))};if(m)Object.assign(m,g);else D.styles.push(g)})}
 function start(){
   PCM=/퍼스널컬러/.test(D.kind||'');FC=!PCM&&/패션컨설팅/.test(D.kind||'');BS=!PCM&&!FC&&/체형\+퍼스널쇼퍼/.test(D.kind||'');LKC=PCM||BS;D.shop=(D.products||[]).filter(p=>SHOP_CATS.includes(p.cat));D.products=(D.products||[]).filter(p=>!SHOP_CATS.includes(p.cat));addFixed();
   $('who').textContent=PCM?`${D.name||'고객'} 님의 퍼스널컬러 분석`:`${D.name||'고객'} 님을 위한 퍼스널컬러 · 얼굴형 · 체형 분석`;$('date').textContent=D.date||'';
