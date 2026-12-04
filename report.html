@@ -340,8 +340,9 @@ function muData(F){
   if(!mk.length)return null;
   const taken=new Set(),rows=[];
   mk.forEach(l=>{
-    const t=l.replace(/속눈썹/g,'LASH');let best=null,bi=1e9;
-    MU_ZONE.forEach(z=>{const m=t.match(z[1]);if(m&&m.index<bi){bi=m.index;best=z}});
+    const t=l.replace(/속눈썹/g,'LASH');let best=null,bc=0,bi=1e9;
+    MU_ZONE.forEach(z=>{const m=t.match(new RegExp(z[1].source,'g'));if(!m)return;const i=t.search(z[1]);
+      if(m.length>bc||(m.length===bc&&i<bi)){bc=m.length;bi=i;best=z}});
     if(!best)return;
     taken.add(l);
     const row=rows.find(r=>r.label===best[0]);
