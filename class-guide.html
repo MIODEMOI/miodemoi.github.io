@@ -53,14 +53,14 @@ a.inline{color:var(--accent);font-weight:700;text-decoration:underline;text-unde
 </main>
 <script>
 (function(){
-  var to='class-before.html';
+  var base='class-before.html', frag='';
   try{
     var h=(location.hash||'').toLowerCase();
     // 예전 한 페이지(#before·#during·#after) 앵커를 새 페이지 자리로 옮겨 줌
-    if(h==='#before'||h==='#during') to='class-before.html'+h;
-    else if(h==='#after'||h==='#ai'||h==='#review') to='makeup.html#ai';
-    location.replace(to+location.search);
-  }catch(e){location.replace(to+location.search)}
+    if(h==='#before'||h==='#during') frag=h;
+    else if(h==='#after'||h==='#ai'||h==='#review'){base='makeup.html';frag='#ai';}
+  }catch(e){}
+  location.replace(base+location.search+frag);
 })();
 </script>
 </body>

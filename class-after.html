@@ -53,15 +53,15 @@ a.inline{color:var(--accent);font-weight:700;text-decoration:underline;text-unde
 </main>
 <script>
 (function(){
-  var to='makeup.html';
+  var base='makeup.html', frag='';
   try{
     var h=(location.hash||'').toLowerCase();
     // 수업 후 페이지에 있는 앵커는 그대로 넘겨 줌 (#after 는 AI 정리 자리로)
     var keep=['#ai','#chart','#parts','#eye','#aegyo','#liner','#blush','#nose','#review','#coupon'];
-    if(h==='#after') to='makeup.html#ai';
-    else if(keep.indexOf(h)>=0) to='makeup.html'+h;
-    location.replace(to+location.search);
-  }catch(e){location.replace(to+location.search)}
+    if(h==='#after') frag='#ai';
+    else if(keep.indexOf(h)>=0) frag=h;
+  }catch(e){}
+  location.replace(base+location.search+frag);
 })();
 </script>
 </body>
