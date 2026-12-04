@@ -333,10 +333,13 @@ const MU_ZONE=[
 const MU_RE=/메이크업|화장|눈썹|브로우|아이섀도|아이새도|아이라인|마스카라|속눈썹|애교살|블러셔|볼터치|치크|셰이딩|섀딩|쉐이딩|하이라이트|컨실러|파운데이션|파데|쿠션|프라이머|피부톤|톤업|립|입술/;
 const MU_HAIR=/정수리|헤어|머리|앞머리|가르마|귀\s?뒤|레이어드|단발|커트|펌|볼륨/;
 const MU_STRONG=/메이크업|화장|눈썹|아이섀도|아이라인|마스카라|블러셔|컨실러|립|입술/;
+/* 문장 단위로 나눈다 — 점은 남기고 뒤 공백만 끊어 둔다 */
+const muSents=s=>String(s||'').replace(/([.!?。])\s+/g,'$1\u0001').split('\u0001').map(x=>x.trim()).filter(Boolean);
 function muData(F){
   const all=L(F.notes).concat(L(F.balance));
+  const sents=[];all.forEach(l=>muSents(l).forEach(s=>sents.push(s)));
   /* 메이크업 얘기만 — 머리·정수리 볼륨 얘기(섀딩컬러 등)는 헤어 쪽이라 뺀다 */
-  const mk=[...new Set(all.filter(l=>MU_RE.test(l)&&!(MU_HAIR.test(l)&&!MU_STRONG.test(l))))];
+  const mk=[...new Set(sents.filter(l=>MU_RE.test(l)&&!(MU_HAIR.test(l)&&!MU_STRONG.test(l))))];
   if(!mk.length)return null;
   const taken=new Set(),rows=[];
   mk.forEach(l=>{
@@ -372,8 +375,10 @@ function faceTab(){
     <div class="fbars">${f.map((x,i)=>`<div class="r"><b>${nm[i]}</b> ${pc[i].toFixed(1)}% <span style="color:var(--muted);font-size:12px">(${(pc[i]-33.3>=0?'+':'')+(pc[i]-33.3).toFixed(1)}%p)</span>${long[i]?' <span class="tag" style="margin:0 0 0 4px">긴 편</span>':''}<div class="bar"><i style="width:${Math.min(100,pc[i]*2)}%"></i><u style="left:66.6%"></u></div></div>`).join('')}
     <p style="font-size:11px;color:var(--muted);margin:6px 0 0">세로선은 이상 비율 33.3%예요.</p></div></div>
     <p class="desc" style="margin-top:12px">${bal?'세 부위가 고르게 균형 잡힌 얼굴이에요.':esc(nm.filter((_,i)=>long[i]).join(' · '))+'가 가장 짧은 부위보다 1cm 이상 길어요.'}</p>`}
-  const S=F.shop||{},mu=muData(F),keep=x=>!(mu&&mu.used.has(String(x).trim()));
-  const bal=L(F.balance).filter(keep),nts=L(F.notes).filter(keep);
+  const S=F.shop||{},mu=muData(F);
+  /* 도안에 들어간 문장은 아래 카드에서 빼고, 나머지 문장은 그대로 보여 준다 */
+  const rest=a=>mu?L(a).map(l=>muSents(l).filter(s=>!mu.used.has(s)).join(' ').trim()).filter(Boolean):L(a);
+  const bal=rest(F.balance),nts=rest(F.notes);
   return head('02','FACE SHAPE','얼굴 비율 분석')+
   `<div class="card"><p class="k">RESULT</p><p class="big ko">${esc(F.type||'')}</p>${parts}</div>`+
   `<div class="card"><div class="cols"><div><h4>추천 헤어</h4><ul>${L(F.hair).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div><h4>피할 헤어</h4><ul>${L(F.avoid).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div></div>`+
