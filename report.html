@@ -324,23 +324,31 @@ function prodSec(){
    번호 좌표는 mu_chart.jpg(700×938) 기준 % */
 const MU_ZONE=[
  ['눈썹',/눈썹|브로우/,31,43.4],
- ['아이 메이크업',/아이섀도|아이새도|아이섀도우|아이라인|마스카라|속눈썹/,32.3,50.8],
+ ['아이 메이크업',/LASH|아이섀도|아이새도|아이섀도우|아이라인|마스카라/,32.3,50.8],
  ['애교살',/애교살/,31.7,55.7],
  ['베이스 · 컨실러',/베이스|컨실러|파운데이션|쿠션|피부톤|톤업|파데|프라이머|잡티/,50.1,64],
  ['블러셔',/블러셔|볼터치|치크/,72,60],
  ['셰이딩 · 하이라이트',/셰이딩|섀딩|쉐이딩|하이라이트|음영/,26,69],
  ['립',/립|입술/,50.1,76]];
 const MU_RE=/메이크업|화장|눈썹|브로우|아이섀도|아이새도|아이라인|마스카라|속눈썹|애교살|블러셔|볼터치|치크|셰이딩|섀딩|쉐이딩|하이라이트|컨실러|파운데이션|파데|쿠션|프라이머|피부톤|톤업|립|입술/;
+const MU_HAIR=/정수리|헤어|머리|앞머리|가르마|귀\s?뒤|레이어드|단발|커트|펌|볼륨/;
+const MU_STRONG=/메이크업|화장|눈썹|아이섀도|아이라인|마스카라|블러셔|컨실러|립|입술/;
 function muData(F){
   const all=L(F.notes).concat(L(F.balance));
-  const mk=[...new Set(all.filter(l=>MU_RE.test(l)))];
+  /* 메이크업 얘기만 — 머리·정수리 볼륨 얘기(섀딩컬러 등)는 헤어 쪽이라 뺀다 */
+  const mk=[...new Set(all.filter(l=>MU_RE.test(l)&&!(MU_HAIR.test(l)&&!MU_STRONG.test(l))))];
   if(!mk.length)return null;
   const taken=new Set(),rows=[];
-  MU_ZONE.forEach(([label,re,x,y])=>{
-    const hit=mk.filter(l=>!taken.has(l)&&re.test(l));if(!hit.length)return;
-    hit.forEach(l=>taken.add(l));rows.push({label,text:hit.join(' '),x,y});
+  mk.forEach(l=>{
+    const t=l.replace(/속눈썹/g,'LASH');let best=null,bi=1e9;
+    MU_ZONE.forEach(z=>{const m=t.match(z[1]);if(m&&m.index<bi){bi=m.index;best=z}});
+    if(!best)return;
+    taken.add(l);
+    const row=rows.find(r=>r.label===best[0]);
+    if(row)row.text+=' '+l;else rows.push({label:best[0],text:l,x:best[2],y:best[3]});
   });
   if(!rows.length)return null;
+  rows.sort((a,b)=>MU_ZONE.findIndex(z=>z[0]===a.label)-MU_ZONE.findIndex(z=>z[0]===b.label));
   const C=D.color||{},tone=(C.tit&&C.tit.length?C.tit:C.tot)||[];
   return {rows,tips:mk.filter(l=>!taken.has(l)),pal:tone.slice(0,6).map(hex),used:new Set(mk)};
 }
