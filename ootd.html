@@ -69,6 +69,14 @@ h2 small{font-size:13px}
 .chips.band{display:grid;grid-template-columns:repeat(6,1fr);flex-wrap:nowrap;gap:5px;margin:0 0 4px}
 .chips.band .chip{min-width:0;padding:8px 0;font-size:12px;font-weight:700;text-align:center;white-space:nowrap;letter-spacing:-.05em;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);color:var(--muted)}
 .chips.band .chip[aria-pressed="true"]{background:var(--navy);color:#fff;box-shadow:inset 0 0 0 1px var(--navy)}
+/* 오늘 코디 상단 탭 (전체 · 지금 입어야 하는 옷 · 기온) — 어떤 폭에서도 1줄 */
+.ttabs{display:flex;flex-wrap:nowrap;gap:4px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:4px;margin:16px 0 2px;overflow:hidden}
+.ttabs button{flex:1 1 0;min-width:0;border:0;background:none;border-radius:999px;padding:9px 2px;font:inherit;font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap;letter-spacing:-.05em;cursor:pointer}
+.ttabs button:nth-child(2){flex-grow:1.7}
+.ttabs button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.ttabs button:active{opacity:.6}
+#shopNow .chips{gap:6px;margin:0 0 12px}
+#shopNow .chip{padding:8px 14px;font-size:13px;font-weight:700}
 h3.nsec{display:flex;align-items:baseline;gap:6px;margin:22px 0 10px;font-size:15.5px;font-weight:800;letter-spacing:-.03em}
 h3.nsec small{font-size:12.5px;font-weight:700;color:var(--teal)}
 .chip{flex:none;border:0;background:var(--paper);border-radius:999px;padding:9px 16px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;color:var(--muted);box-shadow:inset 0 0 0 1px var(--line)}
@@ -165,23 +173,26 @@ html.sec .wrap{padding-top:14px}
 <div class="noti" id="noti" hidden></div>
 
 <section id="t-today">
- <h2>오늘 어디 가세요?</h2>
- <div class="chips" id="sits"></div>
- <div id="out"><p class="msg">코디를 불러오고 있어요...</p></div>
-</section>
-
-<section id="t-now" hidden>
- <h2>지금 입어야 하는 옷</h2>
- <div class="wxline" id="nwx"></div>
- <div id="nbody"></div>
-</section>
-
-<section id="t-heat" hidden>
- <h2>기온별 코디</h2>
- <div class="wxline" id="hwx"></div>
- <div class="chips band" id="hband"></div>
- <p class="note" id="hnote" style="margin:8px 0 0"></p>
- <div id="hbody"></div>
+ <div class="ttabs" id="ttabs" hidden>
+  <button type="button" data-tt="all" aria-pressed="true">전체</button>
+  <button type="button" data-tt="now" aria-pressed="false">지금 입어야 하는 옷</button>
+  <button type="button" data-tt="heat" aria-pressed="false">기온</button>
+ </div>
+ <div id="todayMain">
+  <h2>오늘 어디 가세요?</h2>
+  <div class="chips" id="sits"></div>
+  <div id="out"><p class="msg">코디를 불러오고 있어요...</p></div>
+ </div>
+ <div id="nowBody" hidden>
+  <div class="wxline" id="nwx"></div>
+  <div id="nbody"></div>
+ </div>
+ <div id="heatBody" hidden>
+  <div class="wxline" id="hwx"></div>
+  <div class="chips band" id="hband"></div>
+  <p class="note" id="hnote" style="margin:8px 0 0"></p>
+  <div id="hbody"></div>
+ </div>
 </section>
 
 <section id="t-closet" hidden>
@@ -192,7 +203,7 @@ html.sec .wrap{padding-top:14px}
  <div id="closet"></div>
 </section>
 
-<section id="t-shop" hidden><h2>쇼핑 리스트 <small id="scnt" style="color:var(--muted);font-weight:400"></small></h2><p class="note" style="margin-top:-4px" id="shopNote">미오드모이가 골라 드린 아이템이에요.</p><div id="sf"></div><div id="kf"></div><div id="shop"></div></section>
+<section id="t-shop" hidden><h2>쇼핑 리스트 <small id="scnt" style="color:var(--muted);font-weight:400"></small></h2><div id="shopNow"></div><p class="note" style="margin-top:-4px" id="shopNote">미오드모이가 골라 드린 아이템이에요.</p><div id="sf"></div><div id="kf"></div><div id="shop"></div></section>
 
 <section id="t-sec" hidden><div class="repwrap"><iframe id="repf" title="내 분석"></iframe></div><a class="repopen" id="repo" target="_blank" rel="noopener">새 창으로 크게 보기 →</a></section>
 
@@ -203,8 +214,6 @@ html.sec .wrap{padding-top:14px}
 <nav><div id="navrow">
  <button data-t="shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.4 8.1h11.2l.9 12.3H5.5z"/><path d="M9.2 8.1V6.3a2.8 2.8 0 0 1 5.6 0v1.8"/></svg>쇼핑 리스트</button>
  <button data-t="today" aria-current="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9.6V8.2a2.1 2.1 0 1 0-2.1-2.1"/><path d="M12 9.6 3.6 16.7a1.3 1.3 0 0 0 .8 2.3h15.2a1.3 1.3 0 0 0 .8-2.3L12 9.6Z"/></svg>오늘 코디</button>
- <button data-t="now" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 4.7 12 7.1l2.5-2.4a1.6 1.6 0 0 1 2.2 2.3L15 8.7l2 1.2a1.2 1.2 0 0 1 .6 1v7.3a1.2 1.2 0 0 1-1.2 1.2H7.6a1.2 1.2 0 0 1-1.2-1.2v-7.3a1.2 1.2 0 0 1 .6-1l2-1.2-1.7-1.7a1.6 1.6 0 0 1 2.2-2.3Z"/></svg>지금 입을 옷</button>
- <button data-t="heat" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.6a1.8 1.8 0 0 1 1.8 1.8v7a3.2 3.2 0 1 1-3.6 0v-7A1.8 1.8 0 0 1 12 4.6Z"/><path d="M12 9.9v4.3"/></svg>기온</button>
  <button data-t="closet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.3C10.5 5.1 8.5 4.6 6 4.6H3.7v13.2H6c2.5 0 4.5.5 6 1.7 1.5-1.2 3.5-1.7 6-1.7h2.3V4.6H18c-2.5 0-4.5.5-6 1.7Z"/><path d="M12 6.3v13.2"/></svg>내 옷장</button>
  <button data-t="prog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.6" y="5.4" width="16.8" height="15" rx="2.4"/><path d="M3.6 9.9h16.8M8.3 3.4v3.6M15.7 3.4v3.6M9.3 15.4l1.9 1.9 3.6-3.7"/></svg>내 프로그램</button>
 </div></nav>
@@ -234,7 +243,7 @@ const KAKAO="http://pf.kakao.com/_ESuxln";
 const BUCKET=t=>t>=28?0:t>=23?1:t>=17?2:t>=12?3:t>=5?4:5;
 const KINDS=['아우터','상의','원피스','하의','신발','양말','가방','액세서리'];
 const code=new URLSearchParams(location.search).get('c')||'';
-let D=window.DEMO||null,wxi=null,sit='전체',list=[],idx=0,focus=null,cf='전체',ssz='전체',scat='전체';
+let D=window.DEMO||null,wxi=null,sit='전체',list=[],idx=0,focus=null,cf='전체',ssz='전체',scat='전체',son='전체';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const SZN=['봄','여름','가을','겨울'];const szTag=a=>(a&&a.length)?`<span class="sz">${a.length===4?'사계절':SZN.filter(z=>a.includes(z)).join(' · ')}</span>`:'';
@@ -282,6 +291,7 @@ const tile=(id,i)=>`<button class="it" data-id="${esc(id)}"><span class="badge $
 
 $('navrow').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.sec)tab('sec',b.dataset.sec);else if(b.dataset.t)tab(b.dataset.t)});
+$('ttabs').addEventListener('click',e=>{const b=e.target.closest('button[data-tt]');if(!b)return;todayTab(b.dataset.tt)});
 function navHint(){const r=$('navrow');if(!r)return;
   const max=r.scrollWidth-r.clientWidth;let m='';
   if(max>2){const l=r.scrollLeft>2,rt=r.scrollLeft<max-2;
@@ -300,6 +310,18 @@ $('navrow').addEventListener('scroll',navHint,{passive:true});
 addEventListener('resize',()=>{navHint();centerNav(document.querySelector('#navrow button[aria-current="true"]'))});
 /* 패널 전환은 애니메이션 없이 즉시 — 페이드·opacity·트랜지션을 쓰지 않습니다 */
 let curTab='today';
+/* 오늘 코디 상단 탭: 전체 · 지금 입어야 하는 옷 · 기온 (하단 메뉴는 원래 구조 그대로) */
+let ttab='all';
+function todayTab(v){
+  ttab=v;
+  const bar=$('ttabs');if(bar)bar.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tt===v)));
+  if($('todayMain'))$('todayMain').hidden=v!=='all';
+  if($('nowBody'))$('nowBody').hidden=v!=='now';
+  if($('heatBody'))$('heatBody').hidden=v!=='heat';
+  if(v==='now')renderNow();
+  if(v==='heat')renderHeat();
+  try{window.scrollTo({top:0,left:0,behavior:'instant'})}catch(e){window.scrollTo(0,0)}
+}
 function tab(t,s){
   if(t==='sec')s=s||sec||(SECS[0]&&SECS[0].k);
   let active=null;
@@ -308,14 +330,13 @@ function tab(t,s){
     if(on){b.setAttribute('aria-current','true');active=b}else b.removeAttribute('aria-current');
   });
   const next=$('t-'+t);
-  ['today','now','heat','closet','shop','sec','prog'].forEach(x=>{if(x!==t)$('t-'+x).hidden=true});
+  ['today','closet','shop','sec','prog'].forEach(x=>{if(x!==t)$('t-'+x).hidden=true});
   if(next)next.hidden=false;   /* 누르는 즉시 표시, 페이드 없음 */
   document.documentElement.classList.toggle('sec',t==='sec');
   /* 새 탭은 언제나 첫머리에서 — 스크롤이 허공에 남지 않게 */
   try{window.scrollTo({top:0,left:0,behavior:'instant'})}catch(e){window.scrollTo(0,0)}
   curTab=t;
-  if(t==='now')renderNow();
-  if(t==='heat')renderHeat();
+  if(t==='today'&&ttab!=='all')todayTab(ttab);
   if(t==='sec')showSec(s);
   noti();
   centerNav(active);navHint();
@@ -420,23 +441,39 @@ const bandShop=b=>(D.shop||[]).filter(x=>{const s=x.season||[];return s.length&&
 function bandCards(L,attr){
   const bl=o=>{const w=oWx(o);return w.length>2?BANDS[w[0]]+' 외 '+(w.length-1):w.map(x=>BANDS[x]).join(' · ')};
   return `<div class="grid">${L.map((x,i)=>`<button class="pg" data-${attr}="${i}">${LATEST&&+x.o.round===LATEST?'<span class="badge new">NEW</span>':''}${x.img?`<img src="${esc(x.img)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:''}<div><span class="pgt">${esc(x.nm)}</span>${oWx(x.o).length?`<span class="sz">🌡 ${esc(bl(x.o))}</span>`:''}</div></button>`).join('')}</div>`}
-function bindBandCards(box,attr,L){box.querySelectorAll(`[data-${attr}]`).forEach(b=>b.onclick=()=>{const x=L[+b.getAttribute('data-'+attr)];if(x&&x.o){focus={page:x.o};tab('today');render(true)}})}
+function bindBandCards(box,attr,L){box.querySelectorAll(`[data-${attr}]`).forEach(b=>b.onclick=()=>{const x=L[+b.getAttribute('data-'+attr)];if(x&&x.o){focus={page:x.o};todayTab('all');tab('today');render(true)}})}
+/* 옷 타일 — 어드민에서 '지금 입어야 하는 옷'으로 표기한 옷에는 지금 배지 */
+function shopTiles(L,attr){
+  return `<div class="grid three">${L.map((x,i)=>`<button class="it" data-${attr}="${i}">${x.now?'<span class="badge new">지금</span>':''}<img src="${esc(x.img2||x.img)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><div>${esc(x.name||x.brand||x.cat||'옷')}<em>${esc([x.brand,x.cat].filter(Boolean).join(' · '))}</em></div></button>`).join('')}</div>`}
 function renderNow(){
   const box=$('nbody');if(!box||!D)return;
   const b=NOW?NOW.band:monthBand();
   $('nwx').innerHTML=wxLine();
-  const R=bandRes(b),shop=bandShop(b);
+  const P=covers();
+  const pick=P.filter(x=>x.o.now===true);                  /* 대표님이 어드민에서 직접 표기한 코디 */
+  const pickShop=(D.shop||[]).filter(x=>x.now===true);     /* 직접 표기한 옷 */
+  const R=bandRes(b), shop=bandShop(b);
   let h='';
-  if(R.P.length)h+=`<h3 class="nsec">이 기온에 맞는 코디 <small>${R.P.length}</small></h3>`
-    +(R.exact?'':`<p class="note" style="margin:-4px 0 10px">${bandName(b)} 코디가 아직 없어 가까운 ${bandName(R.nb)} 코디를 보여드려요.</p>`)
-    +bandCards(R.P,'nb');
-  else h+='<p class="msg">이 기온에 맞는 코디가 아직 없어요.<br>아래에서 다른 기온을 골라 보세요.</p>';
-  if(shop.length)h+=`<h3 class="nsec">지금 입기 좋은 옷 <small>${shop.length}</small></h3><div class="grid three">${shop.map((x,i)=>`<button class="it" data-ns="${i}"><img src="${esc(x.img2||x.img)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><div>${esc(x.name||x.brand||x.cat||'옷')}<em>${esc([x.brand,x.cat].filter(Boolean).join(' · '))}</em></div></button>`).join('')}</div>`;
+  if(pick.length||pickShop.length){
+    if(pick.length)h+=`<h3 class="nsec">지금 입어야 하는 옷 <small>${pick.length}</small></h3>`+bandCards(pick,'np');
+    if(pickShop.length)h+=`<h3 class="nsec">지금 입기 좋은 옷 <small>${pickShop.length}</small></h3>`+shopTiles(pickShop,'nps');
+    const more=R.P.filter(x=>x.o.now!==true);
+    if(more.length)h+=`<h3 class="nsec">${bandName(b)}에 맞는 다른 코디 <small>${more.length}</small></h3>`+(R.exact?'':`<p class="note" style="margin:-4px 0 10px">${bandName(b)} 코디가 아직 없어 가까운 ${bandName(R.nb)} 코디를 보여드려요.</p>`)+bandCards(more,'nb');
+    const moreShop=shop.filter(x=>x.now!==true);
+    if(moreShop.length)h+=`<h3 class="nsec">${bandName(b)}에 맞는 다른 옷 <small>${moreShop.length}</small></h3>`+shopTiles(moreShop,'ns');
+  }else{
+    /* 아직 직접 표기한 게 없으면: 지금 기온(부산)에 맞는 코디·옷을 보여 줍니다 (처음 방식 그대로) */
+    if(R.P.length)h+=`<h3 class="nsec">이 기온에 맞는 코디 <small>${R.P.length}</small></h3>`
+      +(R.exact?'':`<p class="note" style="margin:-4px 0 10px">${bandName(b)} 코디가 아직 없어 가까운 ${bandName(R.nb)} 코디를 보여드려요.</p>`)
+      +bandCards(R.P,'nb');
+    else h+='<p class="msg">이 기온에 맞는 코디가 아직 없어요.<br>아래에서 다른 기온을 골라 보세요.</p>';
+    if(shop.length)h+=`<h3 class="nsec">지금 입기 좋은 옷 <small>${shop.length}</small></h3>`+shopTiles(shop,'ns');
+  }
   h+='<button class="btn ghost" style="margin-top:18px" id="goHeat">기온별로 골라 보기 →</button>';
   box.innerHTML=h;
-  bindBandCards(box,'nb',R.P);
-  box.querySelectorAll('[data-ns]').forEach(b2=>b2.onclick=()=>tab('shop'));
-  if($('goHeat'))$('goHeat').onclick=()=>tab('heat')}
+  bindBandCards(box,'np',pick);bindBandCards(box,'nb',R.P);
+  box.querySelectorAll('[data-nps],[data-ns]').forEach(b2=>b2.onclick=()=>tab('shop'));
+  if($('goHeat'))$('goHeat').onclick=()=>todayTab('heat')}
 function renderHeat(){
   const box=$('hbody');if(!box||!D)return;
   const b=bandSel==null?(NOW?NOW.band:monthBand()):bandSel;bandSel=b;
@@ -487,6 +524,10 @@ function shopList(){
   const ALL=D.shop||[];if(!ALL.length)return;loadBought();
   /* 쇼핑 리스트 모아보기: 계절 · 아이템(카테고리)을 함께 걸어 좁혀 봅니다 */
   const haz=ALL.some(x=>(x.season||[]).length);if(!haz)ssz='전체';
+  const nowN=ALL.filter(x=>x.now===true).length;if(!nowN)son='전체';
+  const snBox=$('shopNow');
+  if(snBox){snBox.innerHTML=nowN?`<div class="chips">${['전체','지금 입어야 하는 옷'].map(t=>`<button class="chip" data-son="${t}" aria-pressed="${t===son}">${t}${t==='전체'?'':' '+nowN}</button>`).join('')}</div>`:'';
+    snBox.querySelectorAll('button').forEach(b=>b.onclick=()=>{son=b.dataset.son;shopList()})}
   const cats=[...new Set(ALL.map(x=>String(x.cat||'').trim()).filter(Boolean))]
     .sort((a,b)=>{const ia=CATORD.indexOf(a),ib=CATORD.indexOf(b);return (ia<0?99:ia)-(ib<0?99:ib)});
   if(scat!=='전체'&&!cats.includes(scat))scat='전체';
@@ -495,11 +536,11 @@ function shopList(){
     sf.querySelectorAll('button').forEach(b=>b.onclick=()=>{ssz=b.dataset.sz;shopList()})}
   if(kf){kf.innerHTML=cats.length>1?`<p class="flab">아이템</p><div class="chips cat">${['전체',...cats].map(c=>`<button class="chip" data-ct="${esc(c)}" aria-pressed="${c===scat}">${esc(c)}</button>`).join('')}</div>`:'';
     kf.querySelectorAll('button').forEach(b=>b.onclick=()=>{scat=b.dataset.ct;shopList()})}
-  const L=ALL.filter(x=>(ssz==='전체'||(x.season||[]).includes(ssz))&&(scat==='전체'||String(x.cat||'').trim()===scat));
+  const L=ALL.filter(x=>(ssz==='전체'||(x.season||[]).includes(ssz))&&(scat==='전체'||String(x.cat||'').trim()===scat)&&(son==='전체'||x.now===true));
   const rounds=[...new Set(L.map(x=>+x.round||0))].sort((a,b)=>b-a);
   const newest=Math.max(...ALL.map(x=>+x.round||0));   /* '최근'은 필터와 상관없이 가장 최근 회차에만 */
   const sn=$('shopNote');if(sn)sn.textContent='미오드모이가 골라 드린 아이템이에요.'+(ALL.some(x=>x.url)?' 링크를 누르면 상품 페이지로 이동해요.':'');
-  const filtered=ssz!=='전체'||scat!=='전체';
+  const filtered=ssz!=='전체'||scat!=='전체'||son!=='전체';
   $('scnt').textContent=filtered?`${L.length}개 · 전체 ${ALL.length}개`:`${ALL.length}개`;const nb=ALL.filter(x=>BOUGHT.has(shopKey(x))).length;
   const HB=Array.isArray(D.bought);
   const hint=HB?`<p class="buyhint">구입했거나 구입할 옷에 체크해 주세요. <b>${nb}/${ALL.length}</b><br>${EXEMPT()?'':`<small>체크하지 않은 옷은 미구입으로 표시되고, 리스트에 올린 날부터 3개월이 지나면 그 옷이 들어간 코디와 함께 정리돼요.</small>`}</p>`:'';
@@ -507,7 +548,7 @@ function shopList(){
   $('shop').innerHTML=hint+rounds.map(r=>`${rounds.length>1||r?`<p class="shop-r">${r?r+'회차 쇼핑':'추천'}${(+r)===newest?' · 최근':''}</p>`:''}`+L.filter(x=>(+x.round||0)===r).map(x=>{const its=(x.items||[]).map(id=>[id,D.items[id]]).filter(y=>y[1]);
     const bk=shopKey(x),on=BOUGHT.has(bk),zN=shSz(x.note);return `<div class="card sh${on?' got':''}"><div style="display:flex;align-items:center;gap:8px">${x.cat?`<div class="tags" style="flex:1;margin:0"><span>${esc(x.cat)}</span></div>`:'<span style="flex:1"></span>'}${HB?`${on?'':`<span class="nobuy">미구입${dLeft(x.added)}</span>`}<button class="buy${on?' on':''}" data-bk="${esc(bk)}">${on?'✓ 구입 · 구입 예정':'구입 체크'}</button>`:''}</div>
     ${its.length?`<div class="sh-row">${its.map(([id,i])=>`<button class="sh-it" data-id="${esc(id)}"><img src="${esc(i.img)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span>${esc(i.name)}</span></button>`).join('')}</div>`:''}
-    ${(x.img||x.img2)?`<img class="shimg" src="${esc(x.img||x.img2)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:''}${x.brand?`<b style="display:block;margin-top:4px">${esc(x.brand)}</b>${x.name?`<span style="display:block;font-size:13.5px;color:var(--muted)">${esc(x.name)}</span>`:''}`:(x.name?`<b style="display:block;margin-top:4px">${esc(x.name)}</b>`:'')}${szTag(x.season)}
+    ${(x.img||x.img2)?`<img class="shimg" src="${esc(x.img||x.img2)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:''}${x.brand?`<b style="display:block;margin-top:4px">${esc(x.brand)}</b>${x.name?`<span style="display:block;font-size:13.5px;color:var(--muted)">${esc(x.name)}</span>`:''}`:(x.name?`<b style="display:block;margin-top:4px">${esc(x.name)}</b>`:'')}${szTag(x.season)}${x.now?'<span class="sz" style="background:#e8f6f4;color:#1f8a80">지금 입어야 하는 옷</span>':''}
     ${zN.sz?`<span class="sh-sz">사이즈 ${esc(zN.sz)}</span>`:''}
     ${zN.body?`<p class="sh-note">${esc(zN.body)}</p>`:''}
     ${x.url?`<a class="btn ghost sm" href="${esc(x.url)}" target="_blank" rel="noopener">상품 페이지 보기 →</a>`:''}</div>`}).join('')).join('');
@@ -619,8 +660,8 @@ function start(){useImg2(D);
   if(showKnote)$('knote').hidden=false;
   chips();closet();shopList();program();noti();
   if(!(D.shop||[]).length)document.querySelector('nav button[data-t=shop]').hidden=true;
-  const hasOut=(D.outfits||[]).length>0;   /* 코디가 있는 퍼스널쇼퍼 고객에게만 기온 탭을 보여 줍니다 */
-  ['now','heat'].forEach(k=>{const b=document.querySelector('nav button[data-t='+k+']');if(b)b.hidden=!hasOut});
+  const hasOut=(D.outfits||[]).length>0;   /* 코디가 있는 고객에게만 오늘 코디 상단 탭을 보여 줍니다 */
+  const tt=$('ttabs');if(tt)tt.hidden=!hasOut;if(!hasOut)todayTab('all');
   if(D.title)$('ttl').textContent=D.title;
   COV=null;render(true);renderNow();renderHeat();loadWx();
 }
