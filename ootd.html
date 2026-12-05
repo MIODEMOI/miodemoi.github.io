@@ -59,22 +59,11 @@ h2 small{font-size:13px}
 .chips.cat{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
 .chips.cat .chip{padding:7px 12px;font-size:12.5px;font-weight:700;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line)}
 .chips.cat .chip[aria-pressed="true"]{background:var(--teal);color:#fff;box-shadow:inset 0 0 0 1px var(--teal)}
-/* 기온 · 지금 입을 옷: 오늘 기온 한 줄 + 6칸 기온대(어떤 폭에서도 1줄) */
-.wxline{display:flex;align-items:center;gap:12px;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:13px 15px;margin:0 0 12px}
-.wxline>b{flex:none;font-size:24px;font-weight:800;letter-spacing:-.04em;white-space:nowrap;line-height:1.1}
-.wxline>b small{font-size:13px;font-weight:700;color:var(--muted);margin-left:1px}
-.wxline>div{min-width:0}
-.wxline em{display:block;font-style:normal;font-size:13.5px;font-weight:800;color:var(--ink);letter-spacing:-.03em}
-.wxline span{display:block;font-size:11.5px;color:var(--muted);line-height:1.45;margin-top:2px}
-.chips.band{display:grid;grid-template-columns:repeat(6,1fr);flex-wrap:nowrap;gap:5px;margin:0 0 4px}
+/* 기온 칩: '기온'을 누르면 위 칩 줄 바로 아래에 6칸 기온대가 펼쳐집니다 (어떤 폭에서도 1줄) */
+#heatBand{margin:10px 0 12px}
+.chips.band{display:grid;grid-template-columns:repeat(6,1fr);flex-wrap:nowrap;gap:5px;margin:0}
 .chips.band .chip{min-width:0;padding:8px 0;font-size:12px;font-weight:700;text-align:center;white-space:nowrap;letter-spacing:-.05em;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);color:var(--muted)}
 .chips.band .chip[aria-pressed="true"]{background:var(--navy);color:#fff;box-shadow:inset 0 0 0 1px var(--navy)}
-/* 오늘 코디 상단 탭 (전체 · 지금 입어야 하는 옷 · 기온) — 어떤 폭에서도 1줄 */
-.ttabs{display:flex;flex-wrap:nowrap;gap:4px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:4px;margin:16px 0 2px;overflow:hidden}
-.ttabs button{flex:1 1 0;min-width:0;border:0;background:none;border-radius:999px;padding:9px 2px;font:inherit;font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap;letter-spacing:-.05em;cursor:pointer}
-.ttabs button:nth-child(2){flex-grow:1.7}
-.ttabs button[aria-pressed="true"]{background:var(--navy);color:#fff}
-.ttabs button:active{opacity:.6}
 #shopNow .chips{gap:6px;margin:0 0 12px}
 #shopNow .chip{padding:8px 14px;font-size:13px;font-weight:700}
 h3.nsec{display:flex;align-items:baseline;gap:6px;margin:22px 0 10px;font-size:15.5px;font-weight:800;letter-spacing:-.03em}
@@ -173,26 +162,15 @@ html.sec .wrap{padding-top:14px}
 <div class="noti" id="noti" hidden></div>
 
 <section id="t-today">
- <div class="ttabs" id="ttabs" hidden>
-  <button type="button" data-tt="all" aria-pressed="true">전체</button>
-  <button type="button" data-tt="now" aria-pressed="false">지금 입어야 하는 옷</button>
-  <button type="button" data-tt="heat" aria-pressed="false">기온</button>
- </div>
- <div id="todayMain">
-  <h2>오늘 어디 가세요?</h2>
-  <div class="chips" id="sits"></div>
-  <div id="out"><p class="msg">코디를 불러오고 있어요...</p></div>
- </div>
- <div id="nowBody" hidden>
-  <div class="wxline" id="nwx"></div>
-  <div id="nbody"></div>
- </div>
+ <h2>오늘 어디 가세요?</h2>
+ <div class="chips" id="sits"></div>
+ <div id="heatBand" hidden><div class="chips band" id="hband"></div></div>
+ <div id="nowBody" hidden><div id="nbody"></div></div>
  <div id="heatBody" hidden>
-  <div class="wxline" id="hwx"></div>
-  <div class="chips band" id="hband"></div>
-  <p class="note" id="hnote" style="margin:8px 0 0"></p>
+  <p class="note" id="hnote" style="margin:0 0 10px"></p>
   <div id="hbody"></div>
  </div>
+ <div id="todayMain"><div id="out"><p class="msg">코디를 불러오고 있어요...</p></div></div>
 </section>
 
 <section id="t-closet" hidden>
@@ -240,7 +218,6 @@ async function setBought(k,on){on?BOUGHT.add(k):BOUGHT.delete(k);D.bought=[...BO
   catch(e){on?BOUGHT.delete(k):BOUGHT.add(k);D.bought=[...BOUGHT];shopList();if(typeof noti==='function')try{noti()}catch(_){}toast('체크가 저장되지 않았어요. 잠시 후 다시 눌러 주세요.')}}
 function toast(m){let t=document.getElementById('mtoast');if(!t){t=document.createElement('div');t.id='mtoast';t.style.cssText='position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#16181f;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:99;max-width:90vw;text-align:center';document.body.appendChild(t)}t.textContent=m;t.style.opacity=1;clearTimeout(t._h);t._h=setTimeout(()=>t.style.opacity=0,2600)}
 const KAKAO="http://pf.kakao.com/_ESuxln";
-const BUCKET=t=>t>=28?0:t>=23?1:t>=17?2:t>=12?3:t>=5?4:5;
 const KINDS=['아우터','상의','원피스','하의','신발','양말','가방','액세서리'];
 const code=new URLSearchParams(location.search).get('c')||'';
 let D=window.DEMO||null,wxi=null,sit='전체',list=[],idx=0,focus=null,cf='전체',ssz='전체',scat='전체',son='전체';
@@ -291,7 +268,6 @@ const tile=(id,i)=>`<button class="it" data-id="${esc(id)}"><span class="badge $
 
 $('navrow').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.sec)tab('sec',b.dataset.sec);else if(b.dataset.t)tab(b.dataset.t)});
-$('ttabs').addEventListener('click',e=>{const b=e.target.closest('button[data-tt]');if(!b)return;todayTab(b.dataset.tt)});
 function navHint(){const r=$('navrow');if(!r)return;
   const max=r.scrollWidth-r.clientWidth;let m='';
   if(max>2){const l=r.scrollLeft>2,rt=r.scrollLeft<max-2;
@@ -310,14 +286,16 @@ $('navrow').addEventListener('scroll',navHint,{passive:true});
 addEventListener('resize',()=>{navHint();centerNav(document.querySelector('#navrow button[aria-current="true"]'))});
 /* 패널 전환은 애니메이션 없이 즉시 — 페이드·opacity·트랜지션을 쓰지 않습니다 */
 let curTab='today';
-/* 오늘 코디 상단 탭: 전체 · 지금 입어야 하는 옷 · 기온 (하단 메뉴는 원래 구조 그대로) */
-let ttab='all';
+/* 오늘 코디 칩 상태: all(상황별 코디) · now(지금 입어야 하는 옷) · heat(기온)
+   위에 따로 바를 두지 않고 '오늘 어디 가세요?' 칩 목록 안에서 고릅니다 (하단 메뉴는 원래 구조 그대로) */
+let ttab='all',HASOUT=false;
 function todayTab(v){
   ttab=v;
-  const bar=$('ttabs');if(bar)bar.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tt===v)));
   if($('todayMain'))$('todayMain').hidden=v!=='all';
   if($('nowBody'))$('nowBody').hidden=v!=='now';
   if($('heatBody'))$('heatBody').hidden=v!=='heat';
+  if($('heatBand'))$('heatBand').hidden=v!=='heat';
+  chips();
   if(v==='now')renderNow();
   if(v==='heat')renderHeat();
   try{window.scrollTo({top:0,left:0,behavior:'instant'})}catch(e){window.scrollTo(0,0)}
@@ -363,11 +341,17 @@ function noti(){
 }
 
 
+/* 오늘 코디 칩 한 줄: 전체 · 지금 입어야 하는 옷 · 기온 · 상황들 */
 function chips(){
-  const used=new Set();D.outfits.forEach(o=>o.sit.forEach(s=>used.add(s)));
-  const all=['전체',...D.situations.filter(s=>used.has(s))];
-  $('sits').innerHTML=all.map(s=>`<button class="chip" aria-pressed="${s===sit}">${esc(s)}</button>`).join('');
-  $('sits').querySelectorAll('button').forEach(b=>b.onclick=()=>{sit=b.textContent;focus=null;chips();render(true)});
+  if(!D)return;
+  const used=new Set();(D.outfits||[]).forEach(o=>(o.sit||[]).forEach(s=>used.add(s)));
+  const mode=(k,n)=>HASOUT?`<button class="chip" data-go="${k}" aria-pressed="${ttab===k}">${n}</button>`:'';
+  $('sits').innerHTML=`<button class="chip" data-sit="전체" aria-pressed="${ttab==='all'&&sit==='전체'}">전체</button>`
+    +mode('now','지금 입어야 하는 옷')+mode('heat','기온')
+    +(D.situations||[]).filter(s=>used.has(s)).map(s=>`<button class="chip" data-sit="${esc(s)}" aria-pressed="${ttab==='all'&&sit===s}">${esc(s)}</button>`).join('');
+  $('sits').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+    if(b.dataset.go)return todayTab(b.dataset.go);
+    sit=b.dataset.sit||'전체';focus=null;todayTab('all');render(true)});
 }
 
 function pick(){
@@ -411,21 +395,17 @@ function bindUnf(){if($('unf'))$('unf').onclick=()=>{focus=null;render(true)}}
 
 /* ---- 기온 · 지금 입을 옷 ----
    스타일링북 페이지의 기온대(wx)와 쇼핑 리스트의 계절(season)로 걸러 봅니다.
-   지금 기온은 부산(매장 기준) Open-Meteo 현재 기온을 받아오고, 못 받으면 달 평균 기준으로 보여 줍니다. — 새 데이터를 만들지 않습니다 */
+   실시간 날씨 API는 부르지 않습니다 — 부산 달 평균 기온대(아래 MONBAND)만으로 바로 보여 줍니다. — 새 데이터를 만들지 않습니다 */
 const BANDS=['한여름','여름','간절기','선선','쌀쌀','한겨울'];
 const BRANGE=[[28,99],[23,27],[17,22],[12,16],[5,11],[-99,4]];
 const BSEASON=[['여름'],['여름'],['봄','가을'],['봄','가을'],['가을','겨울'],['겨울']];
 const MONBAND=[5,4,4,3,2,1,1,1,2,2,4,4];   /* 부산 달 평균 기온대 (1~12월) */
-const WXAPI='https://api.open-meteo.com/v1/forecast?latitude=35.1796&longitude=129.0756&current=temperature_2m&daily=temperature_2m_max,temperature_2m_min&timezone=Asia%2FSeoul&forecast_days=1';
-let NOW=null,bandSel=null,COV=null;
+let bandSel=null,COV=null;
 const bandRange=b=>{const r=BRANGE[b];return r[0]<=-99?r[1]+'° 이하':r[1]>=99?r[0]+'° 이상':r[0]+'~'+r[1]+'°'};
 const bandName=b=>BANDS[b]+' '+bandRange(b);
 const monthBand=()=>MONBAND[new Date().getMonth()];
 const oWx=o=>(o.wx||[]).map(Number).filter(x=>x>=0&&x<6);
-function wxLine(){
-  if(!NOW)return '<b>—</b><div><em>오늘 기온을 확인하고 있어요</em><span>부산 기준</span></div>';
-  if(NOW.live)return `<b>${NOW.t}<small>°</small></b><div><em>지금 ${bandName(NOW.band)}</em><span>부산 기준 · 오늘 ${NOW.lo}°~${NOW.hi}°</span></div>`;
-  return `<b>${bandRange(NOW.band).replace('°','')}<small>°</small></b><div><em>${bandName(NOW.band)}</em><span>오늘 기온을 못 받아 ${new Date().getMonth()+1}월 기준으로 보여드려요</span></div>`}
+const monthName=()=>new Date().getMonth()+1+'월';
 function covers(){
   if(COV)return COV;
   const P=(D.outfits||[]).filter(o=>o.photos&&o.photos.length);
@@ -447,8 +427,7 @@ function shopTiles(L,attr){
   return `<div class="grid three">${L.map((x,i)=>`<button class="it" data-${attr}="${i}">${x.now?'<span class="badge new">지금</span>':''}<img src="${esc(x.img2||x.img)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><div>${esc(x.name||x.brand||x.cat||'옷')}<em>${esc([x.brand,x.cat].filter(Boolean).join(' · '))}</em></div></button>`).join('')}</div>`}
 function renderNow(){
   const box=$('nbody');if(!box||!D)return;
-  const b=NOW?NOW.band:monthBand();
-  $('nwx').innerHTML=wxLine();
+  const b=monthBand();
   const P=covers();
   const pick=P.filter(x=>x.o.now===true);                  /* 대표님이 어드민에서 직접 표기한 코디 */
   const pickShop=(D.shop||[]).filter(x=>x.now===true);     /* 직접 표기한 옷 */
@@ -462,11 +441,11 @@ function renderNow(){
     const moreShop=shop.filter(x=>x.now!==true);
     if(moreShop.length)h+=`<h3 class="nsec">${bandName(b)}에 맞는 다른 옷 <small>${moreShop.length}</small></h3>`+shopTiles(moreShop,'ns');
   }else{
-    /* 아직 직접 표기한 게 없으면: 지금 기온(부산)에 맞는 코디·옷을 보여 줍니다 (처음 방식 그대로) */
-    if(R.P.length)h+=`<h3 class="nsec">이 기온에 맞는 코디 <small>${R.P.length}</small></h3>`
-      +(R.exact?'':`<p class="note" style="margin:-4px 0 10px">${bandName(b)} 코디가 아직 없어 가까운 ${bandName(R.nb)} 코디를 보여드려요.</p>`)
+    /* 아직 직접 표기한 게 없으면: 이달 평균 기온대(부산)에 맞는 코디·옷을 바로 보여 줍니다 */
+    if(R.P.length)h+=`<h3 class="nsec">지금 기온대 코디 <small>${R.P.length}</small></h3>`
+      +(R.exact?`<p class="note" style="margin:-4px 0 10px">${monthName()} 평균 ${bandName(b)} 기준이에요.</p>`:`<p class="note" style="margin:-4px 0 10px">${bandName(b)} 코디가 아직 없어 가까운 ${bandName(R.nb)} 코디를 보여드려요.</p>`)
       +bandCards(R.P,'nb');
-    else h+='<p class="msg">이 기온에 맞는 코디가 아직 없어요.<br>아래에서 다른 기온을 골라 보세요.</p>';
+    else h+='<p class="msg">이 기온대에 맞는 코디가 아직 없어요.<br>「기온」을 눌러 다른 기온을 골라 보세요.</p>';
     if(shop.length)h+=`<h3 class="nsec">지금 입기 좋은 옷 <small>${shop.length}</small></h3>`+shopTiles(shop,'ns');
   }
   h+='<button class="btn ghost" style="margin-top:18px" id="goHeat">기온별로 골라 보기 →</button>';
@@ -476,8 +455,7 @@ function renderNow(){
   if($('goHeat'))$('goHeat').onclick=()=>todayTab('heat')}
 function renderHeat(){
   const box=$('hbody');if(!box||!D)return;
-  const b=bandSel==null?(NOW?NOW.band:monthBand()):bandSel;bandSel=b;
-  $('hwx').innerHTML=wxLine();
+  const b=bandSel==null?monthBand():bandSel;bandSel=b;
   const bar=$('hband');
   bar.innerHTML=BANDS.map((n,i)=>`<button class="chip" data-bn="${i}" aria-pressed="${i===b}">${n}</button>`).join('');
   bar.querySelectorAll('[data-bn]').forEach(x=>x.onclick=()=>{bandSel=+x.dataset.bn;renderHeat()});
@@ -485,19 +463,6 @@ function renderHeat(){
   $('hnote').textContent=R.exact?`${bandName(b)}에 맞춘 코디 ${R.P.length}개`:(R.P.length?`${bandName(b)} 코디가 아직 없어 가까운 ${bandName(R.nb)} 코디 ${R.P.length}개를 보여드려요`:`${bandName(b)} 코디가 아직 없어요`);
   box.innerHTML=R.P.length?bandCards(R.P,'hb'):'<p class="msg">이 기온대 코디가 아직 없어요.<br>다른 기온을 눌러 보세요.</p>';
   bindBandCards(box,'hb',R.P)}
-async function loadWx(){
-  try{const c=JSON.parse(sessionStorage.getItem('mio-wx')||'null');if(c&&isFinite(c.temp)&&Date.now()-c.t<30*60*1000){setNow(c.temp,c.lo,c.hi,true);return}}catch(e){}
-  try{
-    const r=await fetch(WXAPI,{cache:'no-store'});const j=await r.json();
-    const t=Math.round(j.current.temperature_2m),lo=Math.round(j.daily.temperature_2m_min[0]),hi=Math.round(j.daily.temperature_2m_max[0]);
-    if(!isFinite(t))throw 0;
-    try{sessionStorage.setItem('mio-wx',JSON.stringify({t:Date.now(),temp:t,lo,hi}))}catch(e){}
-    setNow(t,lo,hi,true);
-  }catch(e){setNow(null,null,null,false)}}
-function setNow(t,lo,hi,live){
-  NOW={t,lo,hi,live,band:live?BUCKET(t):monthBand()};
-  if(bandSel==null)bandSel=NOW.band;
-  renderNow();renderHeat()}
 
 function closet(){
   if(D.book){const P=D.outfits.filter(o=>o.photos);const KK=mkKeys(P,D.shop);const CV=coverAssign(P),cover=(o,i)=>CV[i]||KK.ord(o.photos)[0];const n=P.filter(o=>LATEST&&+o.round===LATEST).length;
@@ -658,12 +623,12 @@ function start(){useImg2(D);
   const kOnce=(koff<=2&&kon===0)||(koff===0&&kon<=1);
   const showKnote=D.kind==='체형+퍼스널쇼퍼'||((D.kind==='퍼스널쇼퍼만'||D.kind==='종합')&&kOnce);
   if(showKnote)$('knote').hidden=false;
+  HASOUT=(D.outfits||[]).length>0;   /* 코디가 있는 고객에게만 '지금 입어야 하는 옷'·'기온' 칩을 보여 줍니다 */
+  if(!HASOUT)ttab='all';
   chips();closet();shopList();program();noti();
   if(!(D.shop||[]).length)document.querySelector('nav button[data-t=shop]').hidden=true;
-  const hasOut=(D.outfits||[]).length>0;   /* 코디가 있는 고객에게만 오늘 코디 상단 탭을 보여 줍니다 */
-  const tt=$('ttabs');if(tt)tt.hidden=!hasOut;if(!hasOut)todayTab('all');
   if(D.title)$('ttl').textContent=D.title;
-  COV=null;render(true);renderNow();renderHeat();loadWx();
+  COV=null;render(true);renderNow();renderHeat();
 }
 
 (async()=>{

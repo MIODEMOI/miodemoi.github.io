@@ -1186,18 +1186,11 @@ const BANDN=['한여름','여름','간절기','선선','쌀쌀','한겨울'];
 const BANDSEA=[['여름'],['여름'],['봄','가을'],['봄','가을'],['가을','겨울'],['겨울']];
 const BANDT=[[28,99],[23,27],[17,22],[12,16],[5,11],[-99,4]];
 const MONBAND=[5,4,4,3,2,1,1,1,2,2,4,4];   /* 부산 달 평균 기온대 (1~12월) */
-const WXAPI='https://api.open-meteo.com/v1/forecast?latitude=35.1796&longitude=129.0756&current=temperature_2m&daily=temperature_2m_max,temperature_2m_min&timezone=Asia%2FSeoul&forecast_days=1';
-const bandOf=t=>t>=28?0:t>=23?1:t>=17?2:t>=12?3:t>=5?4:5;
 const bandRange=b=>{const r=BANDT[b];return r[0]<=-99?r[1]+'° 이하':r[1]>=99?r[0]+'° 이상':r[0]+'~'+r[1]+'°'};
-let AWX=null,BANDF=-1;   // BANDF: -1 전체 · 0~5 기온대 · 99 기온 미지정
-const awxBand=()=>AWX&&AWX.live?AWX.band:MONBAND[new Date().getMonth()];
-const awxTxt=()=>AWX&&AWX.live?`부산 지금 ${AWX.t}° · ${BANDN[AWX.band]} ${bandRange(AWX.band)}`:`${new Date().getMonth()+1}월 기준 ${BANDN[awxBand()]} ${bandRange(awxBand())}`;
-async function loadAWX(){
-  try{const r=await fetch(WXAPI,{cache:'no-store'});const j=await r.json();
-    const t=Math.round(j.current.temperature_2m);if(!isFinite(t))throw 0;
-    AWX={t,live:true,band:bandOf(t),lo:Math.round(j.daily.temperature_2m_min[0]),hi:Math.round(j.daily.temperature_2m_max[0])};
-  }catch(e){AWX={live:false,band:MONBAND[new Date().getMonth()]}}
-  if(S&&S.sp&&!$('vEdit').hidden)renderShop()}
+let BANDF=-1;   // BANDF: -1 전체 · 0~5 기온대 · 99 기온 미지정
+/* 실시간 날씨 API는 부르지 않습니다 — 부산 달 평균 기온대(MONBAND)만 씁니다 (고객 앱 ootd.html 과 같은 기준) */
+const awxBand=()=>MONBAND[new Date().getMonth()];
+const awxTxt=()=>`${new Date().getMonth()+1}월 기준 ${BANDN[awxBand()]} ${bandRange(awxBand())}`;
 const SEASONS=['봄','여름','가을','겨울'];
 const MOODS=['단정하게','세련되게','고급스럽게','편안하게','캐주얼하게','포멀하게','따뜻하게','여성스럽게','귀엽게','트렌디하게'];
 /* 쇼핑 리스트 '사야 할 사이즈' — 값은 note 한 칸에 '사이즈 M' 첫 줄 + 코멘트로 저장해 DB 는 그대로 둔다 */
@@ -1245,7 +1238,7 @@ function renderShop(){
   if($('bwx'))$('bwx').innerHTML=(wm||!S.sp.book.length)?'':`<div class="catf"><b>기온</b>`+[['전체',-1]].concat(BANDN.map((n,i)=>[n,i])).concat([['미지정',99]])
     .map(([n,v])=>`<button type="button" class="chip${BANDF===v?' on':''}" data-wxf="${v}">${esc(n)}${v>=0&&v<6&&bCnt[v]?' '+bCnt[v]:''}${v===99&&bNo?' '+bNo:''}</button>`).join('')
     +`</div><div class="catf"><b>지금</b><button type="button" class="chip${BANDF===-2?' on':''}" data-wxf="-2">지금 입어야 하는 옷${bNowN?' '+bNowN:''}</button><button type="button" class="chip${BANDF===nowB?' on':''}" data-wxf="${nowB}">지금 ${BANDN[nowB]} 코디만</button></div>`
-    +`<p class="hint">${esc(awxTxt())}${AWX&&AWX.live?' (오늘 '+AWX.lo+'°~'+AWX.hi+'°)':''} · 고객 앱 '오늘 코디' 상단 「지금 입어야 하는 옷」과 같은 기준 · 쇼핑 리스트 지금 입어야 하는 옷 <b>${nowShop}개</b>${BANDF!==-1?' · 보기만 거르는 중(저장 내용은 그대로)':''}</p>`;
+    +`<p class="hint">${esc(awxTxt())} · 고객 앱 '오늘 코디' 「지금 입어야 하는 옷」과 같은 기준 · 쇼핑 리스트 지금 입어야 하는 옷 <b>${nowShop}개</b>${BANDF!==-1?' · 보기만 거르는 중(저장 내용은 그대로)':''}</p>`;
   const bshow=S.sp.book.map((b,i)=>[b,i]).filter(([b])=>BANDF===-2?!!b.now:BANDF<0?true:BANDF===99?!bIdx(b).length:bIdx(b).includes(BANDF));
   $('bookCnt').textContent=S.sp.book.length?(BANDF!==-1?bshow.length+'/'+S.sp.book.length:S.sp.book.length)+'페이지':'';
   $('sBook').innerHTML=bshow.map(([b,i])=>`<div class="item"><div style="display:flex;gap:8px;align-items:center"><b style="color:var(--navy);flex:none">${i+1}</b><input type="text" placeholder="제목 · 아래 '느낌'을 누르면 자동으로 들어가요 (직접 적어도 돼요)" value="${esc(b.name)}" data-bf2="name" data-bi2="${i}" style="font-weight:700">
@@ -1752,7 +1745,7 @@ document.addEventListener('drop',e=>{const z=e.target.closest('#secs .item, #pro
   const inp=z.querySelector('input[type=file]');if(!inp)return;const dt=new DataTransfer();(inp.multiple?files:files.slice(0,1)).forEach(f=>dt.items.add(f));inp.files=dt.files;inp.dispatchEvent(new Event('change',{bubbles:true}))});
 
 if(PW){api({action:'ping'}).then(loadList).catch(()=>view('vLogin'))}else view('vLogin');
-loadAWX();
+
 </script>
 </body>
 </html>
