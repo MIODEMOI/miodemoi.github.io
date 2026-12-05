@@ -153,11 +153,8 @@ img{max-width:100%;display:block;height:auto}
 .fit3 b{display:block;font-size:12.5px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
 .fit3 p{font-size:12px;line-height:1.65;color:var(--muted);margin-top:5px}
 .color-copy .link{margin-top:clamp(22px,2.6vw,30px)}
-.color-media{position:relative;padding-bottom:clamp(24px,4vw,54px)}
+.color-media{position:relative}
 .color-media .drape img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 40%}
-.color-media .chart{position:absolute;left:-4%;bottom:0;width:42%;background:var(--paper);padding:9px 9px 7px;box-shadow:0 16px 38px -26px rgba(20,20,19,.5)}
-.color-media .chart img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 20%}
-.color-media .chart figcaption{font-size:9px;letter-spacing:var(--ls-label);text-transform:uppercase;color:#9A968E;margin-top:6px;text-align:center}
 
 /* programs */
 .prog{display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(22px,3vw,36px);border-top:1px solid var(--ink)}
@@ -257,7 +254,7 @@ section[id],.sec[id]{scroll-margin-top:84px}
 /* final */
 .final{padding:clamp(56px,7.4vw,100px) 0 clamp(46px,5.6vw,78px);text-align:center}
 .final .sec-index{justify-content:center}
-.final-en{margin-top:18px;font-family:var(--serif);font-weight:300;font-size:clamp(32px,4.2vw,54px);line-height:1;letter-spacing:.01em;color:var(--ink)}
+.final-en{margin-top:18px;font-family:var(--serif);font-weight:300;font-size:clamp(25px,3.4vw,42px);line-height:1.18;letter-spacing:.005em;color:var(--ink)}
 .final h2{margin-top:12px;font-size:clamp(21px,2.4vw,30px);font-weight:500;line-height:1.42;letter-spacing:-.028em;color:var(--ink)}
 .final-ko{margin-top:14px;font-size:13.5px;color:var(--muted)}
 .final .cta{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:clamp(24px,2.8vw,32px)}
@@ -279,7 +276,6 @@ footer nav a:hover{color:var(--ink)}
   .book-block>div:nth-child(2){order:2}
   .about-media{max-width:620px}
   .color-media{max-width:600px;width:100%}
-  .color-media .chart{left:0}
   .prog{grid-template-columns:1fr 1fr}
   .p-col{padding:24px 22px 24px 0}
   .p-col:nth-child(3){border-left:0;padding-left:0;border-top:1px solid var(--line);margin-top:24px}
@@ -294,6 +290,7 @@ footer nav a:hover{color:var(--ink)}
 @media (max-width:880px){
   .hero-grid{grid-template-columns:1fr;gap:clamp(22px,3.4vw,32px)}
   .hero-fig{max-width:320px;margin:0 auto}
+  .hero-fig figcaption{flex-direction:column;align-items:center;gap:5px}
 }
 @media (max-width:720px){
   .top-in{height:auto;padding:14px 0 15px;flex-wrap:wrap;row-gap:12px}
@@ -324,7 +321,6 @@ footer nav a:hover{color:var(--ink)}
   .colorbar .sw{height:84px}
   .colorbar .nm,.colorbar .hx{font-size:8.5px;letter-spacing:.015em}
   .colorbar .pair{display:none}
-  .color-media .chart{left:auto;right:0;width:48%}
   .looks-grid{grid-template-columns:1fr}
   section[id],.sec[id]{scroll-margin-top:126px}
   .caution ul{grid-template-columns:1fr}
@@ -377,7 +373,7 @@ sessionStorage.setItem(K,JSON.stringify({utm_source:c(u.get('utm_source')),utm_m
     </div>
     <figure class="hero-fig">
       <img src="assets/landing/hero-chloe.jpg" alt="미오드모이 대표" width="900" height="1080" fetchpriority="high">
-      <figcaption><span>Chloe — Director</span><span>Studio, Busan</span></figcaption>
+      <figcaption><span>Chloe — Director</span><span>MIO DE MOI STUDIO, BUSAN</span></figcaption>
     </figure>
   </div>
 </div></section>
@@ -393,8 +389,8 @@ sessionStorage.setItem(K,JSON.stringify({utm_source:c(u.get('utm_source')),utm_m
   <div class="about-copy">
     <p class="sec-index"><span class="idx">01</span>About Chloe</p>
     <h2 class="h2">18년 동안 패션 현장에서<br>사람과 옷을 직접 마주해 왔습니다.</h2>
-    <p class="body">베이징의 하이엔드 컨템포러리 브랜드에서 VMD 실장을 지냈습니다. 매장과 화보 현장에서 옷이 어떻게 몸에 얹히고, 어디서 어색해지는지를 눈으로 익혀 온 시간입니다.</p>
-    <p class="body">그래서 진단의 언어도 현장에서 왔습니다. 컬러 · 얼굴형 · 체형을 따로 떼어 보지 않고, 하나의 기준으로 잇습니다.</p>
+    <p class="body">하이엔드 컨템포러리 브랜드 해외지사에서 VMD 실장을 지냈습니다. 매장과 화보 현장에서 옷이 어떻게 몸에 얹히고, 어디서 어색해지는지를 눈으로 익혀 온 시간입니다.</p>
+    <p class="body">그래서 진단의 언어도 현장에서 왔습니다. 컬러 · 얼굴형 · 체형을 따로 떼어 보지 않고, 하나의 기준으로 이어갑니다.</p>
     <p class="body">분석에서 끝나지 않습니다. 옷장에 있는 옷, 출근룩, 그리고 다음에 살 옷까지 이어서 정리합니다.</p>
     <p class="about-rule">단순한 진단을 넘어,<br>실제 옷장과 출근룩까지.</p>
     <div class="press">
@@ -448,10 +444,6 @@ sessionStorage.setItem(K,JSON.stringify({utm_source:c(u.get('utm_source')),utm_m
     <div class="color-media">
       <figure class="drape">
         <img src="assets/landing/drape.jpg" alt="아이보리 울과 차콜 새틴, 올리브 원단" width="1073" height="1466" loading="lazy">
-      </figure>
-      <figure class="chart">
-        <img src="assets/landing/face-chart.jpg" alt="얼굴형과 이목구비 비율을 그린 도안" width="700" height="938" loading="lazy">
-        <figcaption>Face chart</figcaption>
       </figure>
     </div>
   </div>
@@ -709,8 +701,8 @@ sessionStorage.setItem(K,JSON.stringify({utm_source:c(u.get('utm_source')),utm_m
 
 <section class="final"><div class="wrap">
   <p class="sec-index">Start here</p>
-  <p class="final-en">Your own edit</p>
-  <h2>지금, 나에게 맞는<br>스타일부터 시작하세요.</h2>
+  <p class="final-en">From ordinary to unique,<br>your style defines you.</p>
+  <h2>나를 찾는 여정을 시작하세요.</h2>
   <p class="final-ko">줄자 하나면 1분, 무료 체형 확인으로 먼저 시작해 보세요.</p>
   <div class="cta">
     <a class="btn" href="bodycheck.html">무료 체형 확인하기 <span class="ar">→</span></a>
