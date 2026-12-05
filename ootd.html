@@ -458,10 +458,7 @@ async function loadWx(){
 function setNow(t,lo,hi,live){
   NOW={t,lo,hi,live,band:live?BUCKET(t):monthBand()};
   if(bandSel==null)bandSel=NOW.band;
-  wxi=NOW.band;   /* '오늘 코디'도 오늘 기온에 맞는 코디부터 */
-  renderNow();renderHeat();
-  if(curTab==='today')render(true);
-  noti()}
+  renderNow();renderHeat()}
 
 function closet(){
   if(D.book){const P=D.outfits.filter(o=>o.photos);const KK=mkKeys(P,D.shop);const CV=coverAssign(P),cover=(o,i)=>CV[i]||KK.ord(o.photos)[0];const n=P.filter(o=>LATEST&&+o.round===LATEST).length;
