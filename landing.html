@@ -35,6 +35,7 @@ window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);
   --green-deep:#1E4D3B;
   --coral:#D95D39;
   --coral-deep:#C84B31;
+  --sky:#B7D3E2;
   --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
   --sans:'Pretendard','Apple SD Gothic Neo','Noto Sans KR',-apple-system,BlinkMacSystemFont,sans-serif;
   --mark:'Montserrat','Pretendard','Apple SD Gothic Neo',sans-serif;
@@ -94,9 +95,21 @@ img{max-width:100%;display:block;height:auto}
 .hero-lead{margin-top:14px;font-size:14.5px;line-height:1.85;color:var(--ink-2);max-width:31em}
 .hero-cta{display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin-top:clamp(22px,2.8vw,32px)}
 .hero-fine{margin-top:16px;font-size:11.5px;letter-spacing:.01em;color:#9A968E}
-.hero-fig{position:relative;width:100%;max-width:400px;margin:0 auto;align-self:center}
-.hero-fig img{width:100%;aspect-ratio:5/6;object-fit:cover;object-position:center center;background:var(--mist)}
+.hero-fig{position:relative;width:100%;max-width:548px;margin:0 auto;align-self:center}
+.hero-plate{position:relative;aspect-ratio:4/3;background:var(--sky);overflow:hidden;container-type:inline-size;isolation:isolate}
+.plate-type{position:absolute;left:0;right:0;top:30%;z-index:1;font-family:var(--serif);font-weight:300;font-size:18.4cqw;line-height:.94;letter-spacing:-.024em;color:var(--coral);text-transform:lowercase}
+.plate-type span{display:block;white-space:nowrap;text-align:center;margin-left:-21%}
+.plate-type span:nth-child(2){margin-left:-12%}
+.plate-type span:nth-child(3){margin-left:-17%}
+.plate-cut{position:absolute;right:-4%;bottom:0;z-index:2;height:93%;width:auto}
+.plate-tag{position:absolute;left:6.5%;top:6.5%;z-index:3;font-size:9.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:rgba(20,20,19,.52)}
 .hero-fig figcaption{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-size:10px;letter-spacing:var(--ls-label);text-transform:uppercase;color:#9A968E}
+/* editorial type band */
+.ed-band{background:var(--sky);overflow:hidden;padding:clamp(6px,1vw,12px) 0;border-top:1px solid rgba(20,20,19,.06);border-bottom:1px solid rgba(20,20,19,.06)}
+.ed-band-in{display:flex;flex-direction:column;gap:0;font-family:var(--serif);font-weight:300;font-size:clamp(46px,6.6vw,94px);line-height:.98;letter-spacing:-.015em;text-transform:lowercase;color:var(--coral);white-space:nowrap}
+.ed-band-in span{display:block}
+.ed-band-in span:nth-child(2){margin-left:-6%}
+.ed-band-in span:nth-child(1){margin-left:-2%}
 
 /* ---------- stats ---------- */
 .stats{border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
@@ -175,13 +188,18 @@ img{max-width:100%;display:block;height:auto}
 .p-col{padding:clamp(20px,2.2vw,28px) clamp(14px,1.7vw,24px) 0 0;display:flex;flex-direction:column}
 .p-col+.p-col{border-left:1px solid var(--line);padding-left:clamp(14px,1.7vw,24px)}
 .p-media{margin-bottom:18px;position:relative;overflow:hidden;background:var(--mist)}
+@media (min-width:1081px){
+  .p-media{height:clamp(280px,23vw,320px)}
+  .p-media img{height:100%;object-fit:cover}
+}
 .p-media img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%}
 .p-media.keep45 img{aspect-ratio:4/5;object-position:50% 50%}
 .p-media.swatch{display:grid;grid-template-rows:repeat(3,1fr);aspect-ratio:4/5}
 .p-media.swatch i{display:block;background:var(--c)}
 .p-no{font-size:9.5px;letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--muted)}
 .p-col h3{margin-top:7px}
-.p-desc{margin-top:9px;font-size:12.5px;line-height:1.72;color:var(--muted);min-height:5.2em}
+.p-desc{margin-top:9px;font-size:12.5px;line-height:1.72;color:var(--muted);min-height:10.4em}
+.p-no b{font-family:var(--serif);font-weight:400;font-size:12.5px;letter-spacing:.02em;color:var(--coral);text-transform:none}
 .p-meta{margin-top:14px;border-top:1px solid var(--line-2)}
 .p-meta div{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line-2)}
 .p-meta dt{font-size:10.5px;letter-spacing:.02em;color:var(--muted)}
@@ -249,7 +267,7 @@ img{max-width:100%;display:block;height:auto}
 .rate.r2{--c:var(--green)}
 .app-line{margin-top:clamp(20px,2.4vw,28px);padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-2);line-height:1.8}
 .app-line b{font-weight:600;color:var(--ink)}
-.app-line a{border-bottom:1px solid #BDBBB5}
+.app-line a{border-bottom:1px solid #BDBBB5;white-space:nowrap}
 
 /* faq */
 .faq-grid{display:grid;grid-template-columns:.76fr 1.24fr;gap:clamp(24px,3.6vw,64px);align-items:start}
@@ -323,7 +341,7 @@ footer nav a:hover{color:var(--ink)}
   .p-col{padding:24px 22px 24px 0}
   .p-col:nth-child(3){border-left:0;padding-left:0;border-top:1px solid var(--line);margin-top:24px}
   .p-col:nth-child(4){border-top:1px solid var(--line);margin-top:24px}
-  .p-desc{min-height:4.5em}
+  .p-desc{min-height:7em}
   .benefit-in{grid-template-columns:1fr;gap:24px}
   .rates{justify-content:flex-start}
   .faq-grid{grid-template-columns:1fr;gap:24px}
@@ -332,8 +350,14 @@ footer nav a:hover{color:var(--ink)}
 }
 @media (max-width:880px){
   .hero-grid{grid-template-columns:1fr;gap:clamp(22px,3.4vw,32px)}
-  .hero-fig{max-width:320px;margin:0 auto}
+  .hero-fig{max-width:340px;margin:0 auto}
   .hero-fig figcaption{flex-direction:column;align-items:center;gap:5px}
+  .hero-plate{aspect-ratio:4/3}
+  .plate-type{top:34%;font-size:15.4cqw}
+  .plate-type span{margin-left:-11%}
+  .plate-type span:nth-child(2){margin-left:-1%}
+  .plate-type span:nth-child(3){margin-left:-6%}
+  .plate-cut{height:95%;right:-4%}
 }
 @media (max-width:720px){
   .top-in{height:auto;padding:14px 0 15px;flex-wrap:wrap;row-gap:12px}
@@ -341,8 +365,10 @@ footer nav a:hover{color:var(--ink)}
   .nav{order:3;width:100%;gap:16px;overflow-x:auto;scrollbar-width:none;font-size:9.5px;letter-spacing:.02em;padding-bottom:2px}
   .nav::-webkit-scrollbar{display:none}
   .wordmark{font-size:clamp(34px,13vw,72px);letter-spacing:-.025em}
-  .hero-fig{max-width:252px;margin:0 auto}
-  .hero-fig figcaption{font-size:9px}
+  .hero-fig{width:auto;max-width:none;margin:0 calc(-1 * var(--gutter))}
+  .plate-cut{height:95%}
+  .plate-type{font-size:15.2cqw;top:33%}
+  .hero-fig figcaption{padding:0 var(--gutter);font-size:9px}
   .stats-grid{grid-template-columns:1fr 1fr}
   .stats-grid>div{padding:20px 14px 20px 0;border-left:0}
   .stats-grid>div:nth-child(even){border-left:1px solid var(--line);padding-left:16px}
@@ -420,7 +446,11 @@ sessionStorage.setItem(K,JSON.stringify({utm_source:c(u.get('utm_source')),utm_m
       <p class="hero-fine">줄자 하나면 1분 · 이름과 연락처는 받지 않습니다</p>
     </div>
     <figure class="hero-fig">
-      <img src="assets/landing/hero-chloe.jpg" alt="미오드모이 대표" width="900" height="1080" fetchpriority="high">
+      <div class="hero-plate">
+        <div class="plate-type" aria-hidden="true"><span>mio de moi</span><span>mio de moi</span><span>mio de moi</span></div>
+        <img class="plate-cut" src="assets/landing/hero-chloe-cut.webp" alt="미오드모이 대표 곽채경" width="732" height="922" fetchpriority="high">
+        <span class="plate-tag">Studio — Busan, KR</span>
+      </div>
       <figcaption><span>Chloe — Director</span><span>MIO DE MOI STUDIO, BUSAN</span></figcaption>
     </figure>
   </div>
@@ -536,7 +566,7 @@ sessionStorage.setItem(K,JSON.stringify({utm_source:c(u.get('utm_source')),utm_m
 
     <article class="p-col">
       <div class="p-media keep45"><img src="assets/landing/p01-color.jpg" alt="퍼스널컬러 드레이핑으로 얼굴에 색을 대보는 수업 장면" width="800" height="1000" loading="lazy"></div>
-      <p class="p-no">No.01 / Personal Color</p>
+      <p class="p-no"><b>No.01</b> / Personal Color</p>
       <h3 class="h3">퍼스널컬러</h3>
       <p class="p-desc">내 피부 · 눈 · 머리색에 맞는 색의 기준을 세웁니다. 화장대와 옷장의 색이 한 번에 정리됩니다.</p>
       <dl class="p-meta">
@@ -548,9 +578,9 @@ sessionStorage.setItem(K,JSON.stringify({utm_source:c(u.get('utm_source')),utm_m
 
     <article class="p-col">
       <div class="p-media"><img src="assets/landing/measure.jpg" alt="스튜디오에서 줄자로 허리둘레를 실측하는 모습" width="1106" height="830" loading="lazy" style="object-position:52% 50%"></div>
-      <p class="p-no">No.02 / Body &amp; Face</p>
+      <p class="p-no"><b>No.02</b> / Body &amp; Face</p>
       <h3 class="h3">체형 · 얼굴형 분석</h3>
-      <p class="p-desc">옷이 어디서 어색해지는지 짚습니다. 스튜디오에서 직접 재거나, 부산 밖이면 택배 키트로 비대면 진행합니다.</p>
+      <p class="p-desc">키와 몸무게가 아니라 어깨·가슴·허리·엉덩이 둘레와 얼굴 비율로 골격을 읽습니다. 그 위에서 네크라인·소매·기장·소재·실루엣·헤어를 하나의 기준으로 정리해, 옷이 어디서 어색해지는지 짚어 드립니다. 스튜디오에서 직접 재거나, 부산 밖이면 택배 키트로 같은 분석을 받습니다.</p>
       <dl class="p-meta">
         <div><dt>대면</dt><dd>퍼스널컬러와 함께 <b>150,000</b>원</dd></div>
         <div><dt>비대면</dt><dd><b>120,000</b>원</dd></div>
@@ -560,7 +590,7 @@ sessionStorage.setItem(K,JSON.stringify({utm_source:c(u.get('utm_source')),utm_m
 
     <article class="p-col">
       <div class="p-media keep45"><img src="assets/landing/makeup-chart.jpg" alt="눈썹부터 립까지 번호로 표시된 얼굴 메이크업 도안" width="1500" height="1876" loading="lazy"></div>
-      <p class="p-no">No.03 / Makeup Class</p>
+      <p class="p-no"><b>No.03</b> / Makeup Class</p>
       <h3 class="h3">메이크업 클래스</h3>
       <p class="p-desc">내 얼굴형과 이목구비 비율에 맞는 순서를 손에 익히는 1:1 클래스입니다. 수업 후에는 본인 얼굴형에 맞춘 번호별 메이크업 도안과 애프터 자료를 함께 드립니다. 모든 클래스에 퍼스널컬러 진단이 포함됩니다.</p>
       <dl class="p-meta">
@@ -572,7 +602,7 @@ sessionStorage.setItem(K,JSON.stringify({utm_source:c(u.get('utm_source')),utm_m
 
     <article class="p-col">
       <div class="p-media keep45"><img src="assets/landing/p04-shopper.jpg" alt="매장 피팅룸에서 퍼스널쇼퍼로 핏을 확인하는 모습" width="800" height="1000" loading="lazy"></div>
-      <p class="p-no">No.04 / Personal Shopper</p>
+      <p class="p-no"><b>No.04</b> / Personal Shopper</p>
       <h3 class="h3">퍼스널쇼퍼</h3>
       <p class="p-desc">체형분석을 먼저 받으신 분만 이용할 수 있습니다. 오프라인 1회는 2시간, 온라인 1회는 1시간이 차감됩니다.</p>
       <dl class="p-meta">
@@ -623,6 +653,11 @@ sessionStorage.setItem(K,JSON.stringify({utm_source:c(u.get('utm_source')),utm_m
   </div>
 
 </div></section>
+
+<div class="ed-band" aria-hidden="true"><div class="ed-band-in">
+  <span>mio de moi — color, face, fit — busan</span>
+  <span>mio de moi — color, face, fit — busan</span>
+</div></div>
 
 <section id="cases" class="sec"><div class="wrap">
   <div class="sec-head">
