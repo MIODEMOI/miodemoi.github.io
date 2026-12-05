@@ -1237,7 +1237,7 @@ function renderShop(){
   S.sp.book.forEach(b=>{const ix=bIdx(b);if(!ix.length)bNo++;ix.forEach(n=>bCnt[n]++)});
   const nowB=awxBand();
   const nowShop=S.sp.shop.filter(x=>(x.season||[]).some(z=>BANDSEA[nowB].includes(z))).length;
-  if($('bwx'))$('bwx').innerHTML=wm?'':`<div class="catf"><b>기온</b>`+[['전체',-1]].concat(BANDN.map((n,i)=>[n,i])).concat([['미지정',99]])
+  if($('bwx'))$('bwx').innerHTML=(wm||!S.sp.book.length)?'':`<div class="catf"><b>기온</b>`+[['전체',-1]].concat(BANDN.map((n,i)=>[n,i])).concat([['미지정',99]])
     .map(([n,v])=>`<button type="button" class="chip${BANDF===v?' on':''}" data-wxf="${v}">${esc(n)}${v>=0&&v<6&&bCnt[v]?' '+bCnt[v]:''}${v===99&&bNo?' '+bNo:''}</button>`).join('')
     +`</div><div class="catf"><b>지금</b><button type="button" class="chip${BANDF===nowB?' on':''}" data-wxf="${nowB}">지금 ${BANDN[nowB]} 코디만</button></div>`
     +`<p class="hint">${esc(awxTxt())}${AWX&&AWX.live?' (오늘 '+AWX.lo+'°~'+AWX.hi+'°)':''} · 고객 앱 '지금 입을 옷'과 같은 기준 · 쇼핑 리스트 지금 입을 옷 <b>${nowShop}개</b>${BANDF>=0?' · 보기만 거르는 중(저장 내용은 그대로)':''}</p>`;
