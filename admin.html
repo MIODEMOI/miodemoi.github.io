@@ -132,6 +132,13 @@ h4.sh{margin:22px 0 8px;font-size:15px;border-top:1px solid var(--line);padding-
 .pz-on{position:relative}.pz-on::after{content:'Ctrl+V 붙여넣기';position:absolute;right:10px;bottom:-11px;background:var(--teal);color:#fff;font-size:11px;font-weight:700;border-radius:999px;padding:2px 9px;pointer-events:none;z-index:3}
 .pic .cov{position:absolute;left:5px;top:5px;background:var(--navy);color:#fff;font-size:11px;font-weight:800;border-radius:6px;padding:2px 7px}.pic .mv{position:absolute;left:5px;bottom:5px;border:0;background:rgba(255,255,255,.92);color:var(--navy);font:inherit;font-size:11px;font-weight:800;border-radius:6px;padding:3px 7px;cursor:pointer}
 .libbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:4px 0 10px}.libbar small{color:#8a8d99;font-size:12px}
+/* 기온 필터 · 지금 입을 옷 */
+.bwxbar{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:0 0 10px}
+.bwxbar .catf{margin:2px 0}
+.bwxbar .catf b{font-size:12px;color:var(--sub);align-self:center;margin-right:2px;padding-right:2px;flex:none;font-weight:700}
+.bwxbar .chip{padding:5px 10px;font-size:12.5px;flex:none;white-space:nowrap}
+.bwxbar .hint{flex:1 1 100%;margin:4px 0 0}
+.nowb{font-size:11px;font-weight:800;color:#2ba59a;border:1px solid #bfe6df;background:#eef8f6;border-radius:999px;padding:2px 8px;align-self:center;margin-left:2px}
 .bgt{font-family:inherit;font-size:12px;font-weight:800;line-height:1.2;padding:6px 12px;border-radius:999px;background:#f1efe9;color:#9a8f80;border:1.5px solid transparent;cursor:pointer;white-space:nowrap}.bgt.on{background:#2ba59a;color:#fff}.bgt:active{transform:scale(.96)}.bgt.wait{border-color:#d9a23a;border-style:dashed}
 /* 메이크업 마스터 */
 .mkbox{background:#f3f8f7;border-color:#cfe9e3}
@@ -390,6 +397,7 @@ h4.sh{margin:22px 0 8px;font-size:15px;border-top:1px solid var(--line);padding-
    <h4 class="sh">스타일링북 <small id="bookCnt"></small></h4>
    <p class="hint" style="margin-top:0">PPT 한 장 = 한 페이지예요. 첫 사진이 대표 사진(목록 썸네일)이 되니, 그 코디만의 옷이 보이는 사진을 ★ 대표로 골라 주세요. 사진은 끌어다 놓거나, 칸을 한 번 누르고 Ctrl+V로 붙여넣어도 돼요. 사진 여러 장 + 코멘트를 넣고 상황·날씨를 고르면, 고객 앱 '오늘 코디'와 스타일링북(PDF 저장 가능)에 그대로 나와요.</p>
    <label class="tog cutrow" style="margin:0 0 10px" title="켜 두면 2번 단면·스타일링북 사진을 올릴 때 배경을 지워 투명 800×800(정사각·여백 7%)로 저장해요"><input type="checkbox" id="autoCut" checked> 사진 올릴 때 자동 누끼 <small>2번 단면 · 스타일링북 사진</small></label>
+   <div id="bwx" class="bwxbar"></div>
    <div id="sBook"></div>
    <button class="btn sm ghost" id="addPage" style="margin-top:10px">＋ 스타일링북 페이지 추가</button>
    </div>
@@ -1169,6 +1177,23 @@ $('brands').addEventListener('change',async e=>{const t=e.target;let its,files;
 /* ---------- personal shopper ---------- */
 const SITU=['출근','데이트','모임·약속','주말·나들이','격식 있는 자리','여행'];
 const WX=['한여름 28°↑','여름 23~27°','간절기 17~22°','선선 12~16°','쌀쌀 5~11°','한겨울 4°↓'];
+/* 기온대 · 지금 입을 옷: 스타일링북 페이지의 기온대(wx)와 쇼핑 리스트 계절(season)로 거른다. DB·Edge Function 은 그대로. */
+const BANDN=['한여름','여름','간절기','선선','쌀쌀','한겨울'];
+const BANDSEA=[['여름'],['여름'],['봄','가을'],['봄','가을'],['가을','겨울'],['겨울']];
+const BANDT=[[28,99],[23,27],[17,22],[12,16],[5,11],[-99,4]];
+const MONBAND=[5,4,4,3,2,1,1,1,2,2,4,4];   /* 부산 달 평균 기온대 (1~12월) */
+const WXAPI='https://api.open-meteo.com/v1/forecast?latitude=35.1796&longitude=129.0756&current=temperature_2m&daily=temperature_2m_max,temperature_2m_min&timezone=Asia%2FSeoul&forecast_days=1';
+const bandOf=t=>t>=28?0:t>=23?1:t>=17?2:t>=12?3:t>=5?4:5;
+const bandRange=b=>{const r=BANDT[b];return r[0]<=-99?r[1]+'° 이하':r[1]>=99?r[0]+'° 이상':r[0]+'~'+r[1]+'°'};
+let AWX=null,BANDF=-1;   // BANDF: -1 전체 · 0~5 기온대 · 99 기온 미지정
+const awxBand=()=>AWX&&AWX.live?AWX.band:MONBAND[new Date().getMonth()];
+const awxTxt=()=>AWX&&AWX.live?`부산 지금 ${AWX.t}° · ${BANDN[AWX.band]} ${bandRange(AWX.band)}`:`${new Date().getMonth()+1}월 기준 ${BANDN[awxBand()]} ${bandRange(awxBand())}`;
+async function loadAWX(){
+  try{const r=await fetch(WXAPI,{cache:'no-store'});const j=await r.json();
+    const t=Math.round(j.current.temperature_2m);if(!isFinite(t))throw 0;
+    AWX={t,live:true,band:bandOf(t),lo:Math.round(j.daily.temperature_2m_min[0]),hi:Math.round(j.daily.temperature_2m_max[0])};
+  }catch(e){AWX={live:false,band:MONBAND[new Date().getMonth()]}}
+  if(S&&S.sp&&!$('vEdit').hidden)renderShop()}
 const SEASONS=['봄','여름','가을','겨울'];
 const MOODS=['단정하게','세련되게','고급스럽게','편안하게','캐주얼하게','포멀하게','따뜻하게','여성스럽게','귀엽게','트렌디하게'];
 /* 쇼핑 리스트 '사야 할 사이즈' — 값은 note 한 칸에 '사이즈 M' 첫 줄 + 코멘트로 저장해 DB 는 그대로 둔다 */
@@ -1189,7 +1214,7 @@ function szParse(note){
 function szNote(std,custom,text){const head=std?'사이즈 '+std:(custom?'사이즈 '+custom:'');const body=String(text||'').replace(/^\n+/,'');return [head,body].filter(Boolean).join('\n')}
 const lst=v=>String(v||'').split(/[,，\/]/).map(x=>x.trim()).filter(Boolean);
 const wxFix=v=>lst(v).map(w=>WX.find(x=>x.startsWith(w.split(' ')[0]))||w);
-function shopInit(d){const sp=d.shopper||{};S.shopOn=!!d.shopper;S.pub=d.shopper?sp.pub!==false:false;$('shopPub').checked=S.pub;
+function shopInit(d){const sp=d.shopper||{};BANDF=-1;S.shopOn=!!d.shopper;S.pub=d.shopper?sp.pub!==false:false;$('shopPub').checked=S.pub;
   S.sp={prog:(sp.prog||[]).map(x=>x==null?'':String(x)),items:sp.items||[],outfits:sp.outfits||[],
     book:(sp.book||[]).map(b=>({name:b.name||'',photos:String(b.photos||'').split(/\n/).map(x=>x.trim()).filter(Boolean).map(u=>({img:u})),tip:b.tip||'',sit:lst(b.sit),wx:wxFix(b.wx),round:String(b.round||'기존'),season:lst(b.season)})),
     shop:(sp.shop||[]).map(x=>({round:String(x.round||''),cat:x.cat||'',brand:x.brand||'',items:x.items||'',url:x.url||'',note:x.note||'',name:x.name||'',img:x.img||'',img2:x.img2||'',season:lst(x.season),added:x.added||''}))};S.bought=Array.isArray(sp.bought)?sp.bought.slice():(Array.isArray(d.bought)?d.bought.slice():[]);S.exempt=sp.purge_exempt===true||d.purge_exempt===true;pendBuy=[];   // 퍼스널쇼퍼 고객은 bought 가 비어 있어도 대표가 직접 누를 수 있게 항상 배열로 둔다
@@ -1206,8 +1231,19 @@ function renderShop(){
   const onrow=$('shopOn')&&$('shopOn').closest('label.tog');if(onrow)onrow.hidden=wm;if($('shopOnHint'))$('shopOnHint').hidden=wm;
   if($('progWrap'))$('progWrap').hidden=wm;if($('bookWrap'))$('bookWrap').hidden=wm;
   const rs=rounds();
-  $('bookCnt').textContent=S.sp.book.length?S.sp.book.length+'페이지':'';
-  $('sBook').innerHTML=S.sp.book.map((b,i)=>`<div class="item"><div style="display:flex;gap:8px;align-items:center"><b style="color:var(--navy);flex:none">${i+1}</b><input type="text" placeholder="제목 · 아래 '느낌'을 누르면 자동으로 들어가요 (직접 적어도 돼요)" value="${esc(b.name)}" data-bf2="name" data-bi2="${i}" style="font-weight:700">
+  /* 기온 필터 — 화면에서만 거른다(저장 내용·데이터는 그대로) */
+  const bIdx=b=>(b.wx||[]).map(v=>WX.indexOf(v)).filter(n=>n>=0);
+  const bCnt=[0,0,0,0,0,0];let bNo=0;
+  S.sp.book.forEach(b=>{const ix=bIdx(b);if(!ix.length)bNo++;ix.forEach(n=>bCnt[n]++)});
+  const nowB=awxBand();
+  const nowShop=S.sp.shop.filter(x=>(x.season||[]).some(z=>BANDSEA[nowB].includes(z))).length;
+  if($('bwx'))$('bwx').innerHTML=wm?'':`<div class="catf"><b>기온</b>`+[['전체',-1]].concat(BANDN.map((n,i)=>[n,i])).concat([['미지정',99]])
+    .map(([n,v])=>`<button type="button" class="chip${BANDF===v?' on':''}" data-wxf="${v}">${esc(n)}${v>=0&&v<6&&bCnt[v]?' '+bCnt[v]:''}${v===99&&bNo?' '+bNo:''}</button>`).join('')
+    +`</div><div class="catf"><b>지금</b><button type="button" class="chip${BANDF===nowB?' on':''}" data-wxf="${nowB}">지금 ${BANDN[nowB]} 코디만</button></div>`
+    +`<p class="hint">${esc(awxTxt())}${AWX&&AWX.live?' (오늘 '+AWX.lo+'°~'+AWX.hi+'°)':''} · 고객 앱 '지금 입을 옷'과 같은 기준 · 쇼핑 리스트 지금 입을 옷 <b>${nowShop}개</b>${BANDF>=0?' · 보기만 거르는 중(저장 내용은 그대로)':''}</p>`;
+  const bshow=S.sp.book.map((b,i)=>[b,i]).filter(([b])=>BANDF<0?true:BANDF===99?!bIdx(b).length:bIdx(b).includes(BANDF));
+  $('bookCnt').textContent=S.sp.book.length?(BANDF>=0?bshow.length+'/'+S.sp.book.length:S.sp.book.length)+'페이지':'';
+  $('sBook').innerHTML=bshow.map(([b,i])=>`<div class="item"><div style="display:flex;gap:8px;align-items:center"><b style="color:var(--navy);flex:none">${i+1}</b><input type="text" placeholder="제목 · 아래 '느낌'을 누르면 자동으로 들어가요 (직접 적어도 돼요)" value="${esc(b.name)}" data-bf2="name" data-bi2="${i}" style="font-weight:700">
      <select data-bf2="round" data-bi2="${i}" style="width:auto">${['기존'].concat(rs).map(r=>`<option value="${r}" ${b.round===r?'selected':''}>${r==='기존'?'기존 옷':r+'회차'}</option>`).join('')}</select>
      <button class="btn sm ghost" data-bup="${i}" title="위로">▲</button><button class="btn sm del" data-brm="${i}">삭제</button></div>
    <div class="pics">${b.photos.map((ph,j)=>`<div class="pic"><div class="im">${ph.local||ph.img?`<img src="${esc(ph.local||thumb(ph.img))}" alt="">`:''}${ph.busy?(ph.busy==='cut'?cutTag:busyTag):''}<button class="x" data-bpx="${i}:${j}">✕</button>${j===0?'<span class="cov">대표</span>':`<button class="mv" data-bcv="${i}:${j}" title="대표 사진으로">★ 대표로</button>`}</div></div>`).join('')}
@@ -1226,7 +1262,7 @@ function renderShop(){
   $('sShop').innerHTML=S.sp.shop.map((x,i)=>{const sz=szParse(x.note),got=BG.has(shopKey(x)),wait=pendBuy.some(p=>p.x===x);return `<div class="item"><div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap"><label class="tog" style="font-size:13px;margin:0;flex:1;min-width:140px"><input type="checkbox" data-sck="${i}" ${x.ck?'checked':''}> 스타일링북에 넣기</label><button type="button" class="bgt${got?' on':''}${wait?' wait':''}" data-buy="${i}" aria-pressed="${got}" title="${got?'눌러서 미구입으로':'눌러서 구입으로'}${wait?' (저장하면 고객 앱에 반영돼요)':''}">${got?'구입 ✓':`미구입${dLeft(x.added)}`}</button></div><div class="top"><label class="ph">${x.local||x.img?`<img src="${esc(x.local||thumb(x.img))}" alt="">`:'사진 추가<br><small style="font-size:10.5px">누르고 Ctrl+V</small>'}${x.busy?busyTag:''}<input type="file" accept="image/*" data-sph="${i}"></label><label class="ph" title="2번 사진 · 상품 단면 (오늘 코디·스타일링북에 쓰여요)">${x.local2||x.img2?`<img src="${esc(x.local2||thumb(x.img2))}" alt="">`:'2번 단면<br><small style="font-size:10.5px">코디용 · Ctrl+V</small>'}${x.busy2?(x.busy2==='cut'?cutTag:busyTag):''}<input type="file" accept="image/*" data-sph2="${i}"></label>
    <div class="fields"><div class="g3" style="gap:8px"><select data-sf="round" data-si2="${i}">${rs.map(r=>`<option value="${r}" ${x.round===r?'selected':''}>${r}회차</option>`).join('')}</select><input type="text" placeholder="구분 (이너, 팬츠…)" value="${esc(x.cat)}" data-sf="cat" data-si2="${i}"><button class="btn sm del" data-srm2="${i}">삭제</button></div>
    <input type="text" placeholder="옷 브랜드 (예: 자라, 코스)" value="${esc(x.brand)}" data-sf="brand" data-si2="${i}"><input type="text" placeholder="상품 이름 (브랜드만 넣어도 돼요)" value="${esc(x.name)}" data-sf="name" data-si2="${i}"><input type="url" placeholder="상품 링크 (선택)" value="${esc(x.url)}" data-sf="url" data-si2="${i}"></div></div>
-   <div class="mini"><b style="font-size:12.5px;color:var(--sub);align-self:center;margin-right:2px">입는 계절</b>${SEASONS.map(z=>`<button type="button" class="chip ${x.season.includes(z)?'on':''}" data-sse="${i}">${z}</button>`).join('')}</div>
+   <div class="mini"><b style="font-size:12.5px;color:var(--sub);align-self:center;margin-right:2px">입는 계절</b>${SEASONS.map(z=>`<button type="button" class="chip ${x.season.includes(z)?'on':''}" data-sse="${i}">${z}</button>`).join('')}${(x.season||[]).some(z=>BANDSEA[nowB].includes(z))?'<span class="nowb">지금</span>':''}</div>
    <div class="szb" data-szbox="${i}"><div class="h"><b>사야 할 사이즈</b><span class="v">${esc(sz.std||sz.custom||'')}</span></div>
     <div class="szg">${SIZES.map(s=>`<button type="button" class="szc${sz.std===s?' on':''}" data-sz="${i}" data-sv="${s}">${s}</button>`).join('')}</div>
     <input type="text" class="szi" placeholder="목록에 없으면 직접 입력 (예: FREE, 240, 66)" value="${esc(sz.custom)}" data-szx="${i}">
@@ -1236,6 +1272,7 @@ function renderShop(){
   status();
 }
 $('shopOn').onchange=e=>{S.shopOn=e.target.checked;dirty=true;renderShop()};
+$('bookWrap').addEventListener('click',e=>{const b=e.target.closest('[data-wxf]');if(!b)return;e.preventDefault();const v=+b.dataset.wxf;BANDF=(v===-1?-1:(BANDF===v?-1:v));renderShop()});
 $('shopPub').onchange=e=>{S.pub=e.target.checked;dirty=true;status()};
 document.addEventListener('input',e=>{const t=e.target;if(!S||!S.sp)return;
   if(t.dataset.p!=null){S.sp.prog[+t.dataset.p]=t.value;dirty=true}
@@ -1707,6 +1744,7 @@ document.addEventListener('drop',e=>{const z=e.target.closest('#secs .item, #pro
   const inp=z.querySelector('input[type=file]');if(!inp)return;const dt=new DataTransfer();(inp.multiple?files:files.slice(0,1)).forEach(f=>dt.items.add(f));inp.files=dt.files;inp.dispatchEvent(new Event('change',{bubbles:true}))});
 
 if(PW){api({action:'ping'}).then(loadList).catch(()=>view('vLogin'))}else view('vLogin');
+loadAWX();
 </script>
 </body>
 </html>
