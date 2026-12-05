@@ -31,10 +31,10 @@ window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);
   --muted:#7C7972;
   --line:#E5E4E0;
   --line-2:#EFEEEB;
-  --blue:#1D4ED8;
-  --blue-deep:#1B3A8B;
-  --coral:#E85D3F;
-  --coral-deep:#C1452B;
+  --green:#2E5B46;
+  --green-deep:#1E4D3B;
+  --coral:#D95D39;
+  --coral-deep:#C84B31;
   --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
   --sans:'Pretendard','Apple SD Gothic Neo','Noto Sans KR',-apple-system,BlinkMacSystemFont,sans-serif;
   --gutter:clamp(20px,4vw,56px);
@@ -60,13 +60,13 @@ img{max-width:100%;display:block;height:auto}
 .label{font-size:10.5px;font-weight:500;letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--muted)}
 .cap{font-size:11px;line-height:1.6;color:var(--muted);letter-spacing:.01em}
 .sec-index{display:flex;align-items:center;gap:10px;font-size:10.5px;font-weight:500;letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--muted)}
-.sec-index .idx{font-family:var(--serif);font-size:13px;font-weight:400;letter-spacing:.06em;color:var(--blue)}
+.sec-index .idx{font-family:var(--serif);font-size:13px;font-weight:400;letter-spacing:.06em;color:var(--green)}
 .link{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--ink);border-bottom:1px solid #CFCEC9;padding-bottom:3px;transition:border-color .2s,color .2s}
 .link:hover{border-color:var(--coral);color:var(--coral-deep)}
 .link .ar{font-size:11px;color:var(--coral)}
 
 /* ---------- buttons ---------- */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--blue-deep);color:#fff;font-size:13.5px;font-weight:500;letter-spacing:.01em;padding:15px 26px;border-radius:999px;border:1px solid var(--blue-deep);transition:background .2s,border-color .2s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--green-deep);color:#fff;font-size:13.5px;font-weight:500;letter-spacing:.01em;padding:15px 26px;border-radius:999px;border:1px solid var(--green-deep);transition:background .2s,border-color .2s}
 .btn .ar{font-size:12px}
 .btn:hover{background:var(--ink);border-color:var(--ink)}
 .btn-line{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:transparent;color:var(--ink);font-size:13.5px;font-weight:500;padding:15px 26px;border:1px solid var(--line);border-radius:999px;transition:border-color .2s}
@@ -176,21 +176,17 @@ img{max-width:100%;display:block;height:auto}
 .prog-note a{border-bottom:1px solid #CFCEC9;color:var(--ink)}
 
 /* before & after */
-.looks-top{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,28px)}
-.looks-bottom{display:grid;grid-template-columns:1.16fr .84fr;gap:clamp(14px,2vw,28px);margin-top:clamp(14px,2vw,28px);align-items:start}
-.plate img{width:100%;background:var(--mist);border:1px solid var(--line-2)}
-.plate.tall img{aspect-ratio:1200/1230;object-fit:cover}
-.plate.wide img{aspect-ratio:1206/1026;object-fit:cover}
-.plate figcaption{margin-top:10px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:11.5px;color:var(--ink-2);letter-spacing:-.005em}
-.plate .no{font-family:var(--serif);font-size:13px;color:var(--blue);letter-spacing:.06em}
-.plate .arrow{color:var(--coral);font-size:11px}
-.groom{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1.4vw,18px)}
-.groom figure{border-top:2px solid var(--tone,var(--line));padding-top:9px}
-.groom .g-b{--tone:var(--blue)}
-.groom .g-a{--tone:var(--coral)}
-.groom .tag{display:block;font-size:9.5px;font-weight:600;letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--tone);margin-bottom:7px}
-.groom img{width:100%;aspect-ratio:900/1600;object-fit:cover;object-position:50% 40%}
-.groom figcaption{margin-top:7px;font-size:10.5px;line-height:1.55;color:var(--muted)}
+.looks-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.2vw,30px)}
+.ba{background:var(--paper);border:1px solid var(--line-2);padding:clamp(10px,1.1vw,16px)}
+.ba-head{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1vw,14px);margin-bottom:9px}
+.ba-tag{font-size:9.5px;font-weight:600;letter-spacing:var(--ls-label);text-transform:uppercase;line-height:1}
+.ba-tag.b{color:var(--green)}
+.ba-tag.a{color:var(--coral);text-align:right}
+.ba-panes{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1vw,14px)}
+.ba-panes img{display:block;width:100%;aspect-ratio:400/940;object-fit:cover;object-position:50% 50%;background:var(--mist);border:1px solid var(--line-2)}
+.ba figcaption{margin-top:11px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:11.5px;color:var(--ink-2);letter-spacing:-.005em}
+.ba .no{font-family:var(--serif);font-size:13px;color:var(--green);letter-spacing:.06em}
+.ba .arrow{color:var(--coral);font-size:11px}
 
 /* benefit */
 .benefit{padding:clamp(46px,6vw,80px) 0;background:var(--mist);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -204,7 +200,7 @@ img{max-width:100%;display:block;height:auto}
 .rate b em{font-family:var(--sans);font-style:normal;font-size:.3em;font-weight:400;margin-left:2px;vertical-align:15px;letter-spacing:0}
 .rate span{display:block;margin-top:8px;font-size:11.5px;letter-spacing:.01em;color:var(--muted)}
 .rate.r1{--c:var(--coral-deep)}
-.rate.r2{--c:var(--blue)}
+.rate.r2{--c:var(--green)}
 .app-line{margin-top:clamp(20px,2.4vw,28px);padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-2);line-height:1.8}
 .app-line b{font-weight:600;color:var(--ink)}
 .app-line a{border-bottom:1px solid #BDBBB5}
@@ -234,6 +230,12 @@ details p{font-size:13px;color:var(--muted);padding:0 40px 20px 0;line-height:1.
 .book-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(22px,2.8vw,32px)}
 .book-note{margin-top:14px;font-size:11.5px;line-height:1.7;color:var(--muted)}
 .book-note b{font-weight:600;color:var(--ink-2)}
+.cal-embed{margin-top:clamp(18px,2.2vw,26px);border:1px solid var(--line);background:#fff;border-radius:2px}
+.cal-embed>div{border-radius:2px}
+#my-cal-inline-private{min-height:520px;overflow:hidden}
+#my-cal-inline-private cal-inline{display:block!important;height:auto!important;min-height:0!important;align-items:flex-start!important}
+.book-block .cal-embed{grid-column:1/-1;max-width:900px;margin:clamp(24px,3vw,40px) 0 0}
+section[id],.sec[id]{scroll-margin-top:84px}
 .visit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.8vw,40px);margin-top:clamp(24px,3vw,36px)}
 .visit-grid h3{font-size:10px;font-weight:600;letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--muted)}
 .visit-grid p{margin-top:9px;font-size:13.5px;line-height:1.8;color:var(--ink-2)}
@@ -267,6 +269,8 @@ footer nav a:hover{color:var(--ink)}
 /* ---------- responsive ---------- */
 @media (max-width:1080px){
   .about-grid,.color-grid,.book-block{grid-template-columns:1fr;gap:clamp(26px,3.6vw,40px)}
+  .book-block>.cal-embed{order:1;max-width:100%}
+  .book-block>div:nth-child(2){order:2}
   .about-media{max-width:620px}
   .color-media{max-width:600px;width:100%}
   .color-media .chart{left:0}
@@ -284,8 +288,6 @@ footer nav a:hover{color:var(--ink)}
 @media (max-width:880px){
   .hero-grid{grid-template-columns:1fr;gap:clamp(22px,3.4vw,32px)}
   .hero-fig{max-width:600px}
-  .looks-bottom{grid-template-columns:1fr}
-  .groom{max-width:520px}
 }
 @media (max-width:720px){
   .top-in{height:auto;padding:14px 0 15px;flex-wrap:wrap;row-gap:12px}
@@ -309,7 +311,7 @@ footer nav a:hover{color:var(--ink)}
   .colorbar .nm,.colorbar .hx{font-size:8.5px;letter-spacing:.04em}
   .colorbar .pair{display:none}
   .color-media .chart{left:auto;right:0;width:48%}
-  .looks-top{grid-template-columns:1fr}
+  .looks-grid{grid-template-columns:1fr}
   .caution ul{grid-template-columns:1fr}
   .f-mark{font-size:15vw;letter-spacing:-.005em}
   .f-meta{gap:18px;flex-direction:column}
@@ -413,8 +415,8 @@ sessionStorage.setItem(K,JSON.stringify({utm_source:c(u.get('utm_source')),utm_m
   <div class="colorbar" aria-label="미오드모이 컬러 디렉션">
     <figure><span class="sw" style="--c:#FFFFFF;border-color:#DEDCD6"></span><span class="nm">Paper</span><span class="hx">#FFFFFF</span></figure>
     <figure><span class="sw" style="--c:#E7D6BC"></span><span class="nm">Warm Sand</span><span class="hx">#E7D6BC</span></figure>
-    <figure><span class="sw" style="--c:#1D4ED8"></span><span class="nm">Cobalt</span><span class="hx">#1D4ED8</span><span class="pair">Complementary</span></figure>
-    <figure><span class="sw" style="--c:#E85D3F"></span><span class="nm">Vermilion</span><span class="hx">#E85D3F</span><span class="pair">Complementary</span></figure>
+    <figure><span class="sw" style="--c:#2E5B46"></span><span class="nm">Mio Green</span><span class="hx">#2E5B46</span><span class="pair">Complementary</span></figure>
+    <figure><span class="sw" style="--c:#D95D39"></span><span class="nm">Terracotta</span><span class="hx">#D95D39</span><span class="pair">Complementary</span></figure>
     <figure><span class="sw" style="--c:#161513"></span><span class="nm">Ink</span><span class="hx">#161513</span></figure>
   </div>
 
@@ -522,37 +524,42 @@ sessionStorage.setItem(K,JSON.stringify({utm_source:c(u.get('utm_source')),utm_m
       <p class="sec-index"><span class="idx">04</span>Before &amp; After</p>
       <h2 class="h2">같은 사람, 다른 실루엣.</h2>
     </div>
-    <p class="cap" style="max-width:24em">수업에서 촬영한 실제 컷입니다. 옷과 헤어, 메이크업이 어디서 달라지는지 봐 주세요.</p>
+    <p class="cap" style="max-width:24em">수업에서 촬영한 실제 컷입니다. 옷과 헤어, 메이크업이 어디서 달라지는지 봐 주세요. 고객 초상권 보호를 위해 얼굴은 가렸습니다.</p>
   </div>
 
-  <div class="looks-top">
-    <figure class="plate tall">
-      <img src="assets/landing/looks-01.jpg" alt="니트와 블랙 숏츠에서 퍼프 블라우스와 베이지 숏츠로 바뀐 비포 애프터" width="1200" height="1230" loading="lazy">
+  <div class="looks-grid">
+    <figure class="ba">
+      <div class="ba-head"><span class="ba-tag b">Before</span><span class="ba-tag a">After</span></div>
+      <div class="ba-panes">
+        <img src="assets/landing/ba-01-before.jpg" alt="니트와 블랙 숏츠를 입은 수업 전" width="800" height="1880" loading="lazy">
+        <img src="assets/landing/ba-01-after.jpg" alt="퍼프 블라우스와 베이지 숏츠로 바뀐 수업 후" width="800" height="1880" loading="lazy">
+      </div>
       <figcaption><span class="no">01</span>니트 · 블랙 숏츠 <span class="arrow">→</span> 퍼프 블라우스 · 베이지 숏츠</figcaption>
     </figure>
-    <figure class="plate tall">
-      <img src="assets/landing/looks-02.jpg" alt="셔츠와 슬립 원피스에서 스퀘어넥 플레어 원피스로 바뀐 비포 애프터" width="1200" height="1230" loading="lazy">
+    <figure class="ba">
+      <div class="ba-head"><span class="ba-tag b">Before</span><span class="ba-tag a">After</span></div>
+      <div class="ba-panes">
+        <img src="assets/landing/ba-02-before.jpg" alt="셔츠와 슬립 원피스를 입은 수업 전" width="800" height="1880" loading="lazy">
+        <img src="assets/landing/ba-02-after.jpg" alt="스퀘어넥 플레어 원피스로 바뀐 수업 후" width="800" height="1880" loading="lazy">
+      </div>
       <figcaption><span class="no">02</span>셔츠 · 슬립 원피스 <span class="arrow">→</span> 스퀘어넥 플레어 원피스</figcaption>
     </figure>
-  </div>
-
-  <div class="looks-bottom">
-    <figure class="plate wide">
-      <img src="assets/landing/looks-03.jpg" alt="화이트 티와 블랙 팬츠에서 그레이 니트와 슬랙스로 바뀐 남성 스타일링 비포 애프터" width="1206" height="1026" loading="lazy">
+    <figure class="ba">
+      <div class="ba-head"><span class="ba-tag b">Before</span><span class="ba-tag a">After</span></div>
+      <div class="ba-panes">
+        <img src="assets/landing/ba-03-before.jpg" alt="화이트 티와 블랙 팬츠를 입은 남성 고객" width="800" height="1880" loading="lazy">
+        <img src="assets/landing/ba-03-after.jpg" alt="그레이 니트와 슬랙스로 바뀐 남성 고객" width="800" height="1880" loading="lazy">
+      </div>
       <figcaption><span class="no">03</span>화이트 티 · 블랙 팬츠 <span class="arrow">→</span> 그레이 니트 · 슬랙스</figcaption>
     </figure>
-    <div class="groom">
-      <figure class="g-b">
-        <span class="tag">Before</span>
-        <img src="assets/landing/looks-04-before.jpg" alt="메이크업 전 남성 고객" width="900" height="1600" loading="lazy">
-        <figcaption>헤어 · 눈썹 · 피부 정돈 전</figcaption>
-      </figure>
-      <figure class="g-a">
-        <span class="tag">After</span>
-        <img src="assets/landing/looks-04-after.jpg" alt="메이크업 후 남성 고객" width="900" height="1601" loading="lazy">
-        <figcaption>헤어 · 눈썹 · 피부 정돈 후</figcaption>
-      </figure>
-    </div>
+    <figure class="ba">
+      <div class="ba-head"><span class="ba-tag b">Before</span><span class="ba-tag a">After</span></div>
+      <div class="ba-panes">
+        <img src="assets/landing/ba-04-before.jpg" alt="헤어와 눈썹, 피부를 정돈하기 전" width="800" height="1880" loading="lazy">
+        <img src="assets/landing/ba-04-after.jpg" alt="눈썹과 피부를 정돈한 뒤" width="800" height="1880" loading="lazy">
+      </div>
+      <figcaption><span class="no">04</span>헤어 · 눈썹 · 피부 <span class="arrow">→</span> 정돈 후</figcaption>
+    </figure>
   </div>
 
 </div></section>
@@ -602,7 +609,7 @@ sessionStorage.setItem(K,JSON.stringify({utm_source:c(u.get('utm_source')),utm_m
         <a class="btn" href="https://m.booking.naver.com/booking/13/bizes/1050893">네이버 예약 <span class="ar">↗</span></a>
         <a class="btn-line" href="https://open.kakao.com/o/scwBObIi">카카오톡 문의 <span class="ar">↗</span></a>
       </div>
-      <p class="book-note"><b>온라인 예약 캘린더를 준비하고 있습니다.</b> 연결 전까지는 위 네이버 예약 또는 카카오톡으로 문의해 주세요.</p>
+      <p class="book-note"><b>아래 캘린더에서 바로 예약하실 수 있습니다.</b> 예약금 20,000원 입금이 확인되면 확정되고, 차액은 현장에서 결제하시면 됩니다.</p>
     </div>
     <div>
       <div class="visit-grid" style="grid-template-columns:1fr;margin-top:0">
@@ -622,6 +629,48 @@ sessionStorage.setItem(K,JSON.stringify({utm_source:c(u.get('utm_source')),utm_m
           <p><span>전화 또는 카카오톡으로 문의하실 수 있어요.</span></p>
         </div>
       </div>
+    </div>
+    <div class="cal-embed">
+      <!-- Cal inline embed code begins -->
+      <div style="width:100%;min-height:520px;overflow:hidden" id="my-cal-inline-private"></div>
+      <script type="text/javascript">
+      (function (C, A, L) {
+        let p = function (a, ar) { a.q.push(ar); };
+        let d = C.document;
+        C.Cal = C.Cal || function () {
+          let cal = C.Cal;
+          let ar = arguments;
+          if (!cal.loaded) {
+            cal.ns = {};
+            cal.q = cal.q || [];
+            d.head.appendChild(d.createElement("script")).src = A;
+            cal.loaded = true;
+          }
+          if (ar[0] === L) {
+            const api = function () { p(api, arguments); };
+            const namespace = ar[1];
+            api.q = api.q || [];
+            if (typeof namespace === "string") {
+              cal.ns[namespace] = cal.ns[namespace] || api;
+              p(cal.ns[namespace], ar);
+              p(cal, ["initNamespace", namespace]);
+            } else p(cal, ar);
+            return;
+          }
+          p(cal, ar);
+        };
+      })(window, "https://app.cal.com/embed/embed.js", "init");
+      Cal("init", "private", { origin: "https://app.cal.com" });
+      Cal.config = Cal.config || {};
+      Cal.config.forwardQueryParams = true;
+      Cal.ns.private("inline", {
+        elementOrSelector: "#my-cal-inline-private",
+        config: { layout: "month_view", useSlotsViewOnSmallScreen: "true", theme: "light" },
+        calLink: "miodemoi/private",
+      });
+      Cal.ns.private("ui", { theme: "light", hideEventTypeDetails: false, layout: "month_view" });
+      </script>
+      <!-- Cal inline embed code ends -->
     </div>
   </div>
   <div class="caution">
