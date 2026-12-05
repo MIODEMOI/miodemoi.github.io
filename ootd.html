@@ -455,10 +455,29 @@ function render(reshuffle){
   [list[idx+1],list[idx-1]].forEach(n=>n&&n.photos&&n.photos.forEach(u=>{const im=new Image();im.referrerPolicy='no-referrer';im.src=u}));
   $('out').querySelectorAll('.tips').forEach(t=>{const b=t.querySelector('.tb'),m=t.querySelector('.more');if(b.scrollHeight>b.clientHeight+4){m.hidden=false;m.onclick=()=>{const o=t.classList.toggle('open');m.textContent=o?'접기 ▴':'더 보기 ▾'}}});
   if($('prev'))$('prev').onclick=()=>go(-1);if($('next'))$('next').onclick=()=>go(1);
+  placeArrows();
   $('out').querySelectorAll('.it').forEach(b=>b.onclick=()=>{keepY();focus=b.dataset.id;render(true);pushView()});
   bindUnf();
 }
 function bindUnf(){if($('unf'))$('unf').onclick=()=>{keepY();focus=null;render(true);pushView()}}
+/* 화살표(‹ ›)는 사진 옆에만 붙어 다닙니다. 화면 가운데가 사진 위에 있으면 가운데에,
+   사진이 위나 아래로 벗어나 있으면 사진의 가까운 끝에 붙어 다른 칩·글자를 가리지 않습니다. */
+let arT=0;
+function placeArrows(){
+  const bw=$('out')&&$('out').querySelector('.bw');if(!bw)return;
+  const L=$('prev'),R=$('next');if(!L||!R)return;
+  const r=bw.getBoundingClientRect(),vh=innerHeight,h=44;
+  const off=r.bottom<40||r.top>vh-40;            /* 사진이 화면 밖으로 완전히 사라지면 화살표도 숨김 */
+  L.style.opacity=off?'0':'';R.style.opacity=off?'0':'';
+  L.style.pointerEvents=off?'none':'';R.style.pointerEvents=off?'none':'';
+  if(off)return;
+  let y=vh/2;
+  if(r.top>y)y=r.top+h/2+6;else if(r.bottom<y)y=r.bottom-h/2-6;
+  const t=Math.max(h/2+2,Math.min(vh-h/2-2,y));
+  L.style.top=t+'px';R.style.top=t+'px';
+}
+addEventListener('scroll',()=>{clearTimeout(arT);arT=setTimeout(placeArrows,60)},{passive:true});
+addEventListener('resize',()=>placeArrows());
 
 /* ---- 기온 · 지금 입을 옷 ----
    스타일링북 페이지의 기온대(wx)와 쇼핑 리스트의 계절(season)로 걸러 봅니다.
