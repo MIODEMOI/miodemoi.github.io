@@ -135,7 +135,7 @@ img{max-width:100%;display:block;height:auto}
 .colorbar .nm{font-size:10px;letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--ink)}
 .colorbar .hx{font-size:10px;letter-spacing:.02em;color:var(--muted)}
 .colorbar .pair{display:inline-block;margin-top:2px;font-size:9.5px;letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--coral-deep)}
-.color-grid{display:grid;grid-template-columns:.94fr 1.06fr;gap:clamp(28px,4.2vw,68px);align-items:start}
+.color-grid{display:grid;grid-template-columns:.94fr 1.06fr;gap:clamp(28px,4.2vw,68px);align-items:center}
 .color-copy .body{margin-top:14px;max-width:31em}
 /* pccs tone system */
 .pccs{margin-top:clamp(32px,3.8vw,54px);border-top:1px solid var(--line);padding-top:clamp(18px,2.2vw,26px)}
@@ -165,6 +165,7 @@ img{max-width:100%;display:block;height:auto}
 .p-col+.p-col{border-left:1px solid var(--line);padding-left:clamp(14px,1.7vw,24px)}
 .p-media{margin-bottom:18px;position:relative;overflow:hidden;background:var(--mist)}
 .p-media img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%}
+.p-media.keep45 img{aspect-ratio:4/5;object-position:50% 50%}
 .p-media.swatch{display:grid;grid-template-rows:repeat(3,1fr);aspect-ratio:4/5}
 .p-media.swatch i{display:block;background:var(--c)}
 .p-no{font-size:9.5px;letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--muted)}
@@ -311,12 +312,13 @@ footer nav a:hover{color:var(--ink)}
   .p-col+.p-col{border-top:1px solid var(--line);margin-top:22px}
   .p-media{margin-bottom:14px}
   .p-media img,.p-media.swatch{aspect-ratio:4/3}
+  .p-media.keep45 img{aspect-ratio:4/5}
   .p-desc{min-height:0}
-  .pccs-grid{grid-template-columns:86px repeat(6,minmax(0,1fr));row-gap:4px}
-  .pccs-name{padding:5px 6px 5px 0}
-  .pccs-name b{font-size:10.5px;letter-spacing:.03em}
+  .pccs-grid{grid-template-columns:98px repeat(6,minmax(0,1fr));row-gap:4px}
+  .pccs-name{padding:5px 9px 5px 0}
+  .pccs-name b{font-size:9.5px;letter-spacing:.02em}
   .pccs-name span{font-size:8.5px}
-  .pccs-sw{height:26px}
+  .pccs-sw{height:24px}
   .pccs-hue{font-size:8px;letter-spacing:.04em}
   .colorbar{grid-template-columns:repeat(5,1fr);gap:6px}
   .colorbar .sw{height:84px}
@@ -410,7 +412,7 @@ sessionStorage.setItem(K,JSON.stringify({utm_source:c(u.get('utm_source')),utm_m
   </div>
   <div class="about-media">
     <figure class="m-main">
-      <img src="assets/landing/studio-work.jpg" alt="스튜디오에서 메이크업을 진행하는 대표" width="800" height="1130" loading="lazy">
+      <img src="assets/landing/about-studio.jpg" alt="미오드모이 스튜디오 입구와 메이크업룸" width="900" height="1125" loading="lazy">
       <figcaption>Studio — 부산 동래, 미오드모이</figcaption>
     </figure>
   </div>
@@ -488,7 +490,7 @@ sessionStorage.setItem(K,JSON.stringify({utm_source:c(u.get('utm_source')),utm_m
   <div class="prog">
 
     <article class="p-col">
-      <div class="p-media swatch" aria-hidden="true"><i style="--c:#E7D6BC"></i><i style="--c:#C59A63"></i><i style="--c:#5B5148"></i></div>
+      <div class="p-media keep45"><img src="assets/landing/p01-color.jpg" alt="퍼스널컬러 드레이핑으로 얼굴에 색을 대보는 수업 장면" width="800" height="1000" loading="lazy"></div>
       <p class="p-no">No.01 / Personal Color</p>
       <h3 class="h3">퍼스널컬러</h3>
       <p class="p-desc">내 피부 · 눈 · 머리색에 맞는 색의 기준을 세웁니다. 화장대와 옷장의 색이 한 번에 정리됩니다.</p>
@@ -512,7 +514,7 @@ sessionStorage.setItem(K,JSON.stringify({utm_source:c(u.get('utm_source')),utm_m
     </article>
 
     <article class="p-col">
-      <div class="p-media"><img src="assets/landing/makeup-chart.jpg" alt="눈썹부터 립까지 번호로 표시된 얼굴 메이크업 도안" width="1500" height="1876" loading="lazy"></div>
+      <div class="p-media keep45"><img src="assets/landing/makeup-chart.jpg" alt="눈썹부터 립까지 번호로 표시된 얼굴 메이크업 도안" width="1500" height="1876" loading="lazy"></div>
       <p class="p-no">No.03 / Makeup Class</p>
       <h3 class="h3">메이크업 클래스</h3>
       <p class="p-desc">내 얼굴형과 이목구비 비율에 맞는 순서를 손에 익히는 1:1 클래스입니다. 수업 후에는 본인 얼굴형에 맞춘 번호별 메이크업 도안과 애프터 자료를 함께 드립니다. 모든 클래스에 퍼스널컬러 진단이 포함됩니다.</p>
@@ -524,7 +526,7 @@ sessionStorage.setItem(K,JSON.stringify({utm_source:c(u.get('utm_source')),utm_m
     </article>
 
     <article class="p-col">
-      <div class="p-media"><img src="assets/landing/look-white-shirt.jpg" alt="화이트 셔츠를 입은 스타일링 컷" width="1080" height="700" style="object-position:50% 22%" loading="lazy"></div>
+      <div class="p-media keep45"><img src="assets/landing/p04-shopper.jpg" alt="매장 피팅룸에서 퍼스널쇼퍼로 핏을 확인하는 모습" width="800" height="1000" loading="lazy"></div>
       <p class="p-no">No.04 / Personal Shopper</p>
       <h3 class="h3">퍼스널쇼퍼</h3>
       <p class="p-desc">체형분석을 먼저 받으신 분만 이용할 수 있습니다. 오프라인 1회는 2시간, 온라인 1회는 1시간이 차감됩니다.</p>
