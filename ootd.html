@@ -90,7 +90,7 @@ h3.nsec small{font-size:12.5px;font-weight:700;color:var(--teal)}
 .it img{display:block;width:100%;aspect-ratio:1;object-fit:contain;background:#fff;border-radius:16px;padding:6px;box-shadow:inset 0 0 0 1px var(--line);border:1px solid var(--line)}
 .it div{padding:8px 2px 2px;font-size:13.5px;font-weight:600;line-height:1.35}
 /* '지금 입을 옷' 옷 타일: 긴 상품명은 두 줄에서 자르고 넘치지 않게 */
-#nbody .it div{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+#nowBody .it div{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 .it em{display:block;font-style:normal;font-weight:400;color:var(--muted);font-size:11.5px;margin-top:1px}
 .badge{position:absolute;top:8px;left:8px;font-size:10px;font-weight:700;padding:3px 7px;border-radius:6px;color:#fff;background:var(--old);z-index:1;letter-spacing:0}
 .badge.new{background:var(--new)}.badge.past{background:#5f9b95}
@@ -165,12 +165,8 @@ html.sec .wrap{padding-top:14px}
  <h2>오늘 어디 가세요?</h2>
  <div class="chips" id="sits"></div>
  <div id="heatBand" hidden><div class="chips band" id="hband"></div></div>
- <div id="nowBody" hidden><div id="nbody"></div></div>
- <div id="heatBody" hidden>
-  <p class="note" id="hnote" style="margin:0 0 10px"></p>
-  <div id="hbody"></div>
- </div>
  <div id="todayMain"><div id="out"><p class="msg">코디를 불러오고 있어요...</p></div></div>
+ <div id="nowBody" hidden></div>
 </section>
 
 <section id="t-closet" hidden>
@@ -266,7 +262,7 @@ const grp=i=>rnd(i)===0?'기존 옷':isNew(i)?'이번 쇼핑':'지난 쇼핑';
 const lab=i=>rnd(i)===0?'기존':isNew(i)?'NEW':rnd(i)+'회차';
 const tile=(id,i)=>`<button class="it" data-id="${esc(id)}"><span class="badge ${isNew(i)?'new':rnd(i)?'past':''}">${lab(i)}</span><img src="${esc(i.img)}" alt="${esc(i.name)}" loading="lazy" decoding="async" referrerpolicy="no-referrer"><div>${esc(i.name)}<em>${esc(i.kind)}</em></div></button>`;
 
-$('navrow').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+$('navrow').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;keepY();
   if(b.dataset.sec)tab('sec',b.dataset.sec);else if(b.dataset.t)tab(b.dataset.t)});
 function navHint(){const r=$('navrow');if(!r)return;
   const max=r.scrollWidth-r.clientWidth;let m='';
@@ -289,16 +285,19 @@ let curTab='today';
 /* 오늘 코디 칩 상태: all(상황별 코디) · now(지금 입어야 하는 옷) · heat(기온)
    위에 따로 바를 두지 않고 '오늘 어디 가세요?' 칩 목록 안에서 고릅니다 (하단 메뉴는 원래 구조 그대로) */
 let ttab='all',HASOUT=false;
+/* 모든 칩이 같은 방식입니다: 고른 칩의 코디가 카드 슬라이더(1/N)로 나오고
+   양옆 ‹ › 화살표·좌우 스와이프로 앞뒤 코디를 넘겨 봅니다. (지금 입어야 하는 옷·기온도 같음) */
 function todayTab(v){
   ttab=v;
-  if($('todayMain'))$('todayMain').hidden=v!=='all';
-  if($('nowBody'))$('nowBody').hidden=v!=='now';
-  if($('heatBody'))$('heatBody').hidden=v!=='heat';
+  if(v==='heat'&&bandSel==null)bandSel=monthBand();
   if($('heatBand'))$('heatBand').hidden=v!=='heat';
+  if($('nowBody'))$('nowBody').hidden=v!=='now';
+  if($('todayMain'))$('todayMain').hidden=false;
   chips();
-  if(v==='now')renderNow();
-  if(v==='heat')renderHeat();
+  if(v==='heat')renderHeat();            /* 기온 칩 한 줄 + 그 기온 코디 슬라이더 */
+  else{render(true);if(v==='now')renderNowShop()}
   try{window.scrollTo({top:0,left:0,behavior:'instant'})}catch(e){window.scrollTo(0,0)}
+  pushView();
 }
 function tab(t,s){
   if(t==='sec')s=s||sec||(SECS[0]&&SECS[0].k);
@@ -318,7 +317,47 @@ function tab(t,s){
   if(t==='sec')showSec(s);
   noti();
   centerNav(active);navHint();
+  pushView();
 }
+
+/* ---- 화면 기록: 칩·탭 전환을 브라우저 히스토리에 남겨, 폰의 뒤로/앞으로(스와이프·버튼)로도 오갑니다 ----
+   뒤로 가면 직전 화면(칩·기온대·스크롤 위치) 그대로, 앞으로 가면 방금 보던 화면 그대로 돌아옵니다 */
+let histOn=false,applying=false,syT=0;
+function focData(f){if(!f)return null;if(f.page)return{k:'page',i:(D&&D.outfits)?D.outfits.indexOf(f.page):-1};return{k:'item',id:f}}
+function focObj(x){if(!x)return null;if(x.k!=='page')return x.id;const o=(D&&D.outfits)?D.outfits[x.i]:null;return o?{page:o}:null}
+function snapState(){return{ootd:1,t:curTab,sec:curTab==='sec'?(sec||''):'',ttab:ttab,sit:sit,band:bandSel,foc:focData(focus),y:Math.round(window.scrollY||0)}}
+const stKey=s=>!s?'':[s.t,s.sec,s.ttab,s.sit,s.band,s.foc?(s.foc.k+':'+(s.foc.k==='page'?s.foc.i:s.foc.id)):''].join('|');
+/* 지금 보고 있는 화면의 스크롤 위치를 지금 기록에 계속 적어 둡니다 (떠나기 직전 위치로 돌아오게) */
+function keepY(){if(!histOn||applying)return;const s=history.state;if(!s||s.ootd!==1)return;
+  const y=Math.round(window.scrollY||0);if(s.y===y)return;try{history.replaceState(Object.assign({},s,{y:y}),'')}catch(e){}}
+function pushView(){
+  if(!D||!histOn||applying)return;
+  const st=snapState(),cur=history.state;
+  if(cur&&cur.ootd===1&&stKey(cur)===stKey(st)){try{history.replaceState(st,'')}catch(e){}return}  /* 같은 화면이면 기록을 늘리지 않음 */
+  try{history.pushState(st,'')}catch(e){}
+}
+function histInit(){if(!D||histOn)return;if(document.documentElement.classList.contains('embed'))return;  /* 리포트 안(iframe)에서는 기록을 건드리지 않음 */
+  try{if('scrollRestoration' in history)history.scrollRestoration='manual';history.replaceState(snapState(),'')}catch(e){}
+  histOn=true}
+function applyState(st){
+  if(!D||!st||st.ootd!==1)return;
+  applying=true;
+  try{
+    focus=focObj(st.foc);
+    if(st.t==='sec'){tab('sec',st.sec||undefined)}
+    else if(st.t&&st.t!=='today'){tab(st.t)}
+    else{
+      sit=st.sit||'전체';bandSel=(st.band==null?null:st.band);
+      todayTab(st.ttab||'all');
+      if(curTab!=='today')tab('today');else render(true);
+    }
+  }catch(e){}
+  applying=false;
+  const y=Math.round(st.y||0);
+  requestAnimationFrame(()=>{try{window.scrollTo({top:y,left:0,behavior:'instant'})}catch(e){window.scrollTo(0,y)}});
+}
+addEventListener('popstate',e=>{if(!D)return;const st=e.state;if(st&&st.ootd===1)applyState(st)});
+addEventListener('scroll',()=>{if(!histOn||applying)return;clearTimeout(syT);syT=setTimeout(keepY,180)},{passive:true});
 
 /* 상단 3개월 정리 안내 (미구입 아이템이 있을 때만, 자동 정리 제외 고객은 숨김) */
 function noti(){
@@ -336,7 +375,7 @@ function noti(){
    +'<p>구입 체크하지 않은 옷은 등록일 기준 <b>3개월 후 코디와 함께 삭제</b>돼요.</p>'
    +'<div class="nrow"><span class="nm">미구입 '+un.length+'개'+(near!=null?' · 첫 정리 '+near+'일 뒤':'')+'</span><button class="nb">쇼핑 확인 →</button></div>';
   el.hidden=false;
-  el.querySelector('.nb').onclick=()=>tab('shop');
+  el.querySelector('.nb').onclick=()=>{keepY();tab('shop')};
   el.querySelector('.nx').onclick=()=>{hide();try{sessionStorage.setItem('mio-noti-x-'+code,'1')}catch(e){}};
 }
 
@@ -350,13 +389,27 @@ function chips(){
     +mode('now','지금 입어야 하는 옷')+mode('heat','기온')
     +(D.situations||[]).filter(s=>used.has(s)).map(s=>`<button class="chip" data-sit="${esc(s)}" aria-pressed="${ttab==='all'&&sit===s}">${esc(s)}</button>`).join('');
   $('sits').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+    keepY();
     if(b.dataset.go)return todayTab(b.dataset.go);
-    sit=b.dataset.sit||'전체';focus=null;todayTab('all');render(true)});
+    sit=b.dataset.sit||'전체';focus=null;todayTab('all')});
 }
 
 function pick(){
   if(focus&&focus.page)return{l:[focus.page],near:false};
   if(focus)return{l:D.outfits.filter(o=>o.items.includes(focus)),near:false};
+  /* 지금 입어야 하는 옷 · 기온: 상황 칩과 똑같은 코디 목록을 만들어 같은 카드 슬라이더로 보여 줍니다 */
+  if(ttab==='now'||ttab==='heat'){
+    if(ttab==='now'){
+      const nowP=covers().filter(x=>x.o.now===true).map(x=>x.o);   /* 대표님이 어드민에서 직접 표기한 코디 */
+      if(nowP.length)return{l:nowP,near:false,note:`지금 입어야 하는 옷 ${nowP.length}개`+(nowP.length>1?' · 화살표로 넘겨 보세요':'')};
+    }
+    const b=ttab==='heat'?(bandSel==null?monthBand():bandSel):monthBand();
+    const R=bandRes(b),L=R.P.map(x=>x.o);
+    let note='';
+    if(L.length)note=R.exact?`${bandName(b)}에 맞춘 코디 ${L.length}개`+(L.length>1?' · 화살표로 넘겨 보세요':'')
+                            :`${bandName(b)} 코디가 아직 없어 가까운 ${bandName(R.nb)} 코디 ${L.length}개를 보여드려요`;
+    return{l:L,near:false,note:note,band:b,exact:R.exact,nb:R.nb};
+  }
   const bySit=D.outfits.filter(o=>sit==='전체'||o.sit.includes(sit));
   if(wxi==null)return{l:bySit,near:false};
   const exact=bySit.filter(o=>!o.wx.length||o.wx.includes(wxi));
@@ -369,7 +422,10 @@ function render(reshuffle){
   const p=pick();
   if(reshuffle||list.length!==p.l.length||list.some((o,i)=>o!==p.l[i])){list=p.l.slice();idx=0}
   const fb=focus?`<div class="focus"><span>${focus.page?'📖 '+esc(focus.page.name||'스타일링북'):'👕 '+esc(D.items[focus].name)+' 코디 '+list.length+'개'}</span><button id="unf">오늘 코디로</button></div>`:'';
-  if(!list.length){$('out').innerHTML=fb+'<div class="card"><p class="msg">조건에 맞는 코디가 아직 없어요.<br>다른 상황을 골라 보시거나 미오드모이에 물어봐 주세요.</p></div>';bindUnf();return}
+  if(!list.length){const msg=ttab==='heat'?`${esc(bandName(p.band))} 코디가 아직 없어요.<br>다른 기온을 눌러 보세요.`
+    :ttab==='now'?'지금 입어야 하는 옷으로 표기된 코디가 아직 없어요.<br>아래 쇼핑 리스트를 확인해 보세요.'
+    :'조건에 맞는 코디가 아직 없어요.<br>다른 상황을 골라 보시거나 미오드모이에 물어봐 주세요.';
+    $('out').innerHTML=fb+'<div class="card"><p class="msg">'+msg+'</p></div>';bindUnf();return}
   const R=[[28,99],[23,27],[17,22],[12,16],[5,11],[-99,4]];
   const temp=o=>{const w=(o.wx||[]).filter(x=>R[x]);if(!w.length)return '<span class="tp">🌡 모든 기온</span>';const lo=Math.min(...w.map(x=>R[x][0])),hi=Math.max(...w.map(x=>R[x][1]));return `<span class="tp">🌡 ${lo<=-99?hi+'° 이하':hi>=99?lo+'° 이상':lo+'~'+hi+'°'}</span>`};
   const {ord,keys}=mkKeys(D.outfits.filter(x=>x.photos),D.shop);
@@ -383,15 +439,26 @@ function render(reshuffle){
   </div>`};
   idx=Math.max(0,Math.min(idx,list.length-1));
   const nav=list.length>1&&!list[idx].photos?`<div class="pager"><button class="pv" id="prev" ${idx===0?'disabled':''}>◀ 이전</button><span><b>${idx+1}</b> / ${list.length}</span><button class="pv" id="next" ${idx===list.length-1?'disabled':''}>다음 ▶</button></div>`:'';
-  $('out').innerHTML=fb+(p.near?'<p class="note" style="margin:0 2px 10px">오늘 기온과 딱 맞는 코디가 없어 가장 가까운 코디를 보여드려요.</p>':'')+(list.length>1?`<p class="note" style="margin:0 2px 10px">오늘 입기 좋은 코디 ${list.length}개 · 사진 양옆 화살표로 넘겨 보세요</p>`:'')+card(list[idx],idx)+nav;
+  let note='';
+  if(ttab==='all'){
+    if(p.near)note+='<p class="note" style="margin:0 2px 10px">오늘 기온과 딱 맞는 코디가 없어 가장 가까운 코디를 보여드려요.</p>';
+    if(list.length>1)note+=`<p class="note" style="margin:0 2px 10px">오늘 입기 좋은 코디 ${list.length}개 · 사진 양옆 화살표로 넘겨 보세요</p>`;
+  }else if(p.note){note+=`<p class="note" style="margin:0 2px 10px">${esc(p.note)}</p>`}
+  $('out').innerHTML=fb+note+card(list[idx],idx)+nav;
   const go=d=>{idx+=d;render()};
+  /* 사진 위를 좌우로 쓸어도 앞뒤 코디로 (세로 스크롤과 헷갈리지 않게 가로 우세일 때만) */
+  const bw=list.length>1?$('out').querySelector('.bw'):null;
+  if(bw){let x0=null,y0=null;
+    bw.addEventListener('touchstart',e=>{const t=e.touches[0];x0=t.clientX;y0=t.clientY},{passive:true});
+    bw.addEventListener('touchend',e=>{if(x0==null)return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;
+      if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.4&&((dx<0&&idx<list.length-1)||(dx>0&&idx>0)))go(dx<0?1:-1)},{passive:true});}
   [list[idx+1],list[idx-1]].forEach(n=>n&&n.photos&&n.photos.forEach(u=>{const im=new Image();im.referrerPolicy='no-referrer';im.src=u}));
   $('out').querySelectorAll('.tips').forEach(t=>{const b=t.querySelector('.tb'),m=t.querySelector('.more');if(b.scrollHeight>b.clientHeight+4){m.hidden=false;m.onclick=()=>{const o=t.classList.toggle('open');m.textContent=o?'접기 ▴':'더 보기 ▾'}}});
   if($('prev'))$('prev').onclick=()=>go(-1);if($('next'))$('next').onclick=()=>go(1);
-  $('out').querySelectorAll('.it').forEach(b=>b.onclick=()=>{focus=b.dataset.id;render(true)});
+  $('out').querySelectorAll('.it').forEach(b=>b.onclick=()=>{keepY();focus=b.dataset.id;render(true);pushView()});
   bindUnf();
 }
-function bindUnf(){if($('unf'))$('unf').onclick=()=>{focus=null;render(true)}}
+function bindUnf(){if($('unf'))$('unf').onclick=()=>{keepY();focus=null;render(true);pushView()}}
 
 /* ---- 기온 · 지금 입을 옷 ----
    스타일링북 페이지의 기온대(wx)와 쇼핑 리스트의 계절(season)로 걸러 봅니다.
@@ -418,57 +485,36 @@ function bandRes(b){
   for(let d=1;d<6;d++)for(const x of [b-d,b+d])if(x>=0&&x<6){const near=P.filter(p=>oWx(p.o).includes(x));if(near.length)return {P:near,exact:false,nb:x}}
   return {P:[],exact:false}}
 const bandShop=b=>(D.shop||[]).filter(x=>{const s=x.season||[];return s.length&&s.some(z=>BSEASON[b].includes(z))});
-function bandCards(L,attr){
-  const bl=o=>{const w=oWx(o);return w.length>2?BANDS[w[0]]+' 외 '+(w.length-1):w.map(x=>BANDS[x]).join(' · ')};
-  return `<div class="grid">${L.map((x,i)=>`<button class="pg" data-${attr}="${i}">${LATEST&&+x.o.round===LATEST?'<span class="badge new">NEW</span>':''}${x.img?`<img src="${esc(x.img)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:''}<div><span class="pgt">${esc(x.nm)}</span>${oWx(x.o).length?`<span class="sz">🌡 ${esc(bl(x.o))}</span>`:''}</div></button>`).join('')}</div>`}
-function bindBandCards(box,attr,L){box.querySelectorAll(`[data-${attr}]`).forEach(b=>b.onclick=()=>{const x=L[+b.getAttribute('data-'+attr)];if(x&&x.o){focus={page:x.o};todayTab('all');tab('today');render(true)}})}
 /* 옷 타일 — 어드민에서 '지금 입어야 하는 옷'으로 표기한 옷에는 지금 배지 */
 function shopTiles(L,attr){
   return `<div class="grid three">${L.map((x,i)=>`<button class="it" data-${attr}="${i}">${x.now?'<span class="badge new">지금</span>':''}<img src="${esc(x.img2||x.img)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><div>${esc(x.name||x.brand||x.cat||'옷')}<em>${esc([x.brand,x.cat].filter(Boolean).join(' · '))}</em></div></button>`).join('')}</div>`}
-function renderNow(){
-  const box=$('nbody');if(!box||!D)return;
+/* '지금 입어야 하는 옷' 슬라이더 아래에 붙는 쇼핑 아이템 타일 (대표님이 지금 표기한 옷 우선) */
+function renderNowShop(){
+  const box=$('nowBody');if(!box||!D)return;
   const b=monthBand();
-  const P=covers();
-  const pick=P.filter(x=>x.o.now===true);                  /* 대표님이 어드민에서 직접 표기한 코디 */
-  const pickShop=(D.shop||[]).filter(x=>x.now===true);     /* 직접 표기한 옷 */
-  const R=bandRes(b), shop=bandShop(b);
+  const nowS=(D.shop||[]).filter(x=>x.now===true);
+  const shop=bandShop(b).filter(x=>x.now!==true);
   let h='';
-  if(pick.length||pickShop.length){
-    if(pick.length)h+=`<h3 class="nsec">지금 입어야 하는 옷 <small>${pick.length}</small></h3>`+bandCards(pick,'np');
-    if(pickShop.length)h+=`<h3 class="nsec">지금 입기 좋은 옷 <small>${pickShop.length}</small></h3>`+shopTiles(pickShop,'nps');
-    const more=R.P.filter(x=>x.o.now!==true);
-    if(more.length)h+=`<h3 class="nsec">${bandName(b)}에 맞는 다른 코디 <small>${more.length}</small></h3>`+(R.exact?'':`<p class="note" style="margin:-4px 0 10px">${bandName(b)} 코디가 아직 없어 가까운 ${bandName(R.nb)} 코디를 보여드려요.</p>`)+bandCards(more,'nb');
-    const moreShop=shop.filter(x=>x.now!==true);
-    if(moreShop.length)h+=`<h3 class="nsec">${bandName(b)}에 맞는 다른 옷 <small>${moreShop.length}</small></h3>`+shopTiles(moreShop,'ns');
-  }else{
-    /* 아직 직접 표기한 게 없으면: 이달 평균 기온대(부산)에 맞는 코디·옷을 바로 보여 줍니다 */
-    if(R.P.length)h+=`<h3 class="nsec">지금 기온대 코디 <small>${R.P.length}</small></h3>`
-      +(R.exact?`<p class="note" style="margin:-4px 0 10px">${monthName()} 평균 ${bandName(b)} 기준이에요.</p>`:`<p class="note" style="margin:-4px 0 10px">${bandName(b)} 코디가 아직 없어 가까운 ${bandName(R.nb)} 코디를 보여드려요.</p>`)
-      +bandCards(R.P,'nb');
-    else h+='<p class="msg">이 기온대에 맞는 코디가 아직 없어요.<br>「기온」을 눌러 다른 기온을 골라 보세요.</p>';
-    if(shop.length)h+=`<h3 class="nsec">지금 입기 좋은 옷 <small>${shop.length}</small></h3>`+shopTiles(shop,'ns');
-  }
-  h+='<button class="btn ghost" style="margin-top:18px" id="goHeat">기온별로 골라 보기 →</button>';
+  if(nowS.length)h+=`<h3 class="nsec">지금 입기 좋은 옷 <small>${nowS.length}</small></h3>`+shopTiles(nowS,'nps');
+  if(shop.length)h+=`<h3 class="nsec">${bandName(b)}에 맞는 다른 옷 <small>${shop.length}</small></h3>`+shopTiles(shop,'ns');
   box.innerHTML=h;
-  bindBandCards(box,'np',pick);bindBandCards(box,'nb',R.P);
   box.querySelectorAll('[data-nps],[data-ns]').forEach(b2=>b2.onclick=()=>tab('shop'));
-  if($('goHeat'))$('goHeat').onclick=()=>todayTab('heat')}
+}
+/* 기온 칩 한 줄을 그려 두고, 고른 기온대 코디는 pick()이 같은 카드 슬라이더로 보여 줍니다 */
 function renderHeat(){
-  const box=$('hbody');if(!box||!D)return;
+  if(!D)return;
   const b=bandSel==null?monthBand():bandSel;bandSel=b;
   const bar=$('hband');
-  bar.innerHTML=BANDS.map((n,i)=>`<button class="chip" data-bn="${i}" aria-pressed="${i===b}">${n}</button>`).join('');
-  bar.querySelectorAll('[data-bn]').forEach(x=>x.onclick=()=>{bandSel=+x.dataset.bn;renderHeat()});
-  const R=bandRes(b);
-  $('hnote').textContent=R.exact?`${bandName(b)}에 맞춘 코디 ${R.P.length}개`:(R.P.length?`${bandName(b)} 코디가 아직 없어 가까운 ${bandName(R.nb)} 코디 ${R.P.length}개를 보여드려요`:`${bandName(b)} 코디가 아직 없어요`);
-  box.innerHTML=R.P.length?bandCards(R.P,'hb'):'<p class="msg">이 기온대 코디가 아직 없어요.<br>다른 기온을 눌러 보세요.</p>';
-  bindBandCards(box,'hb',R.P)}
+  if(bar){bar.innerHTML=BANDS.map((n,i)=>`<button class="chip" data-bn="${i}" aria-pressed="${i===b}">${n}</button>`).join('');
+    bar.querySelectorAll('[data-bn]').forEach(x=>x.onclick=()=>{keepY();bandSel=+x.dataset.bn;renderHeat();render(true);pushView()})}
+  render(true)
+}
 
 function closet(){
   if(D.book){const P=D.outfits.filter(o=>o.photos);const KK=mkKeys(P,D.shop);const CV=coverAssign(P),cover=(o,i)=>CV[i]||KK.ord(o.photos)[0];const n=P.filter(o=>LATEST&&+o.round===LATEST).length;
     document.querySelector('#t-closet h2').firstChild.textContent='스타일링북 ';$('cnt').textContent=`${P.length}페이지${n?' · 이번 쇼핑 '+n:''}`;$('cf').innerHTML='';$('cnote').textContent='페이지를 누르면 크게 볼 수 있어요.';
     $('closet').innerHTML=`<div class="grid">${P.map((o,i)=>{const c=cover(o,i);return `<button class="pg" data-pg="${i}">${LATEST&&+o.round===LATEST?'<span class="badge new">NEW</span>':''}${c?`<img src="${esc(c)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:''}<div><span class="pgt">${esc(KK.NM[c]||KK.keys(o)[0]||o.name||'코디 '+(i+1))}</span>${szTag(o.season)}</div></button>`}).join('')}</div><a class="btn ghost" style="margin-top:16px" href="stylebook.html?c=${encodeURIComponent(code)}" target="_blank" rel="noopener">스타일링북 한 번에 보기 · PDF 저장</a>`;
-    $('closet').querySelectorAll('.pg').forEach(b=>b.onclick=()=>{focus={page:P[+b.dataset.pg]};tab('today');render(true)});return}
+    $('closet').querySelectorAll('.pg').forEach(b=>b.onclick=()=>{keepY();todayTab('all');focus={page:P[+b.dataset.pg]};tab('today');render(true);pushView()});return}
   const ids=Object.keys(D.items);
   const n=ids.filter(id=>isNew(D.items[id])).length;
   $('cnt').textContent=`${ids.length}벌 · 이번 쇼핑 ${n}벌`;
@@ -478,7 +524,7 @@ function closet(){
   const show=ids.filter(id=>cf==='전체'||grp(D.items[id])===cf);
   const kinds=[...KINDS,...new Set(show.map(id=>D.items[id].kind).filter(k=>!KINDS.includes(k)))];
   $('closet').innerHTML=kinds.map(k=>{const g=show.filter(id=>D.items[id].kind===k);return g.length?`<h2>${esc(k)} <small style="color:var(--muted);font-weight:400">${g.length}</small></h2><div class="grid three">${g.map(id=>tile(id,D.items[id])).join('')}</div>`:''}).join('');
-  $('closet').querySelectorAll('.it').forEach(b=>b.onclick=()=>{focus=b.dataset.id;tab('today');render(true)});
+  $('closet').querySelectorAll('.it').forEach(b=>b.onclick=()=>{keepY();todayTab('all');focus=b.dataset.id;tab('today');render(true);pushView()});
 }
 
 /* 쇼핑 리스트 코멘트에 '사이즈 M' 첫 줄로 저장된 값을 사이즈 표시와 코멘트로 나눕니다 */
@@ -517,7 +563,7 @@ function shopList(){
     ${zN.sz?`<span class="sh-sz">사이즈 ${esc(zN.sz)}</span>`:''}
     ${zN.body?`<p class="sh-note">${esc(zN.body)}</p>`:''}
     ${x.url?`<a class="btn ghost sm" href="${esc(x.url)}" target="_blank" rel="noopener">상품 페이지 보기 →</a>`:''}</div>`}).join('')).join('');
-  $('shop').querySelectorAll('.sh-it').forEach(b=>b.onclick=()=>{focus=b.dataset.id;tab('today');render(true)});
+  $('shop').querySelectorAll('.sh-it').forEach(b=>b.onclick=()=>{keepY();todayTab('all');focus=b.dataset.id;tab('today');render(true);pushView()});
   $('shop').querySelectorAll('.buy').forEach(b=>b.onclick=()=>{const k=b.dataset.bk,on=!BOUGHT.has(k);setBought(k,on);shopList()});
 }
 
@@ -628,7 +674,7 @@ function start(){useImg2(D);
   chips();closet();shopList();program();noti();
   if(!(D.shop||[]).length)document.querySelector('nav button[data-t=shop]').hidden=true;
   if(D.title)$('ttl').textContent=D.title;
-  COV=null;render(true);renderNow();renderHeat();
+  COV=null;render(true);renderNowShop();histInit();
 }
 
 (async()=>{
