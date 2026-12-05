@@ -179,7 +179,7 @@ img{max-width:100%;display:block;height:auto}
 .prog-note a{border-bottom:1px solid #CFCEC9;color:var(--ink)}
 
 /* before & after */
-.looks-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.2vw,30px)}
+.looks-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.2vw,30px)}
 .ba{background:var(--paper);border:1px solid var(--line-2);padding:clamp(10px,1.1vw,16px)}
 .ba-head{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1vw,14px);margin-bottom:9px}
 .ba-tag{font-size:9.5px;font-weight:600;letter-spacing:var(--ls-label);text-transform:uppercase;line-height:1}
@@ -190,6 +190,35 @@ img{max-width:100%;display:block;height:auto}
 .ba figcaption{margin-top:11px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:11.5px;color:var(--ink-2);letter-spacing:-.005em}
 .ba .no{font-family:var(--serif);font-size:13px;color:var(--green);letter-spacing:.06em}
 .ba .arrow{color:var(--coral);font-size:11px}
+
+/* client cases */
+.case-lead{display:grid;grid-template-columns:1.04fr .96fr;gap:clamp(24px,3.6vw,56px);align-items:center;padding-bottom:clamp(28px,3.4vw,44px);border-bottom:1px solid var(--line)}
+.case-lead-media{display:grid;gap:9px}
+.case-panes{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.case-lead-media img{width:100%;aspect-ratio:3/5;object-fit:cover;object-position:50% 50%;background:var(--mist);border:1px solid var(--line-2)}
+.case-tags{display:flex;justify-content:space-between;font-size:9px;font-weight:600;letter-spacing:var(--ls-label);text-transform:uppercase;line-height:1}
+.case-tags span:first-child{color:var(--green)}
+.case-tags span:last-child{color:var(--coral)}
+.case-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:9.5px;letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--muted)}
+.case-top .no{font-family:var(--serif);font-size:13px;letter-spacing:.06em;color:var(--green);text-transform:none}
+.case-lead-copy h3{margin-top:12px;font-size:clamp(17px,1.55vw,21px);font-weight:500;line-height:1.45;letter-spacing:-.024em;color:var(--ink)}
+.case-lead-copy .case-body{margin-top:10px;font-size:13.5px;line-height:1.8;letter-spacing:-.005em;color:var(--muted);max-width:25em}
+.case-chat{margin-top:clamp(18px,2.2vw,26px);max-width:25em}
+.case-chat p{display:flex;gap:10px;align-items:baseline;font-size:12.5px;line-height:1.6;color:var(--ink-2);padding-top:10px;border-top:1px solid var(--line-2)}
+.case-chat p+p{margin-top:6px}
+.case-chat .who{flex:none;width:48px;font-size:8.5px;letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--muted)}
+.case-chat .you{color:var(--green)}
+.cases-pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.2vw,30px);margin-top:clamp(26px,3.2vw,42px)}
+.case{display:grid;grid-template-columns:auto 1fr;gap:clamp(12px,1.5vw,20px);align-items:center;background:var(--paper);border:1px solid var(--line-2);padding:clamp(10px,1.1vw,16px)}
+.case-media{width:clamp(112px,10.5vw,148px)}
+.case-media img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 40%;background:var(--mist);border:1px solid var(--line-2)}
+.case h3{margin-top:9px;font-size:14.5px;font-weight:500;line-height:1.5;letter-spacing:-.022em;color:var(--ink)}
+.case .case-body{margin-top:9px;font-size:12.5px;line-height:1.75;letter-spacing:-.005em;color:var(--muted)}
+.case-quote{margin-top:clamp(30px,4vw,54px);padding-top:clamp(24px,3.2vw,40px);border-top:1px solid var(--line);display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(18px,3vw,48px);align-items:end}
+.case-quote .q{font-size:clamp(23px,2.7vw,34px);font-weight:300;line-height:1.34;letter-spacing:.005em;color:var(--ink)}
+.case-quote .by{margin-top:14px;font-size:10px;letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--muted)}
+.case-quote .note{font-size:13px;line-height:1.8;letter-spacing:-.005em;color:var(--ink-2);max-width:27em}
+.case-quote .note b{font-weight:500;color:var(--ink)}
 
 /* benefit */
 .benefit{padding:clamp(46px,6vw,80px) 0;background:var(--mist);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -321,7 +350,9 @@ footer nav a:hover{color:var(--ink)}
   .colorbar .sw{height:84px}
   .colorbar .nm,.colorbar .hx{font-size:8.5px;letter-spacing:.015em}
   .colorbar .pair{display:none}
-  .looks-grid{grid-template-columns:1fr}
+  .looks-grid,.cases-pair{grid-template-columns:1fr}
+  .case-lead{grid-template-columns:1fr;gap:20px}
+  .case-quote{grid-template-columns:1fr;gap:20px;align-items:start}
   section[id],.sec[id]{scroll-margin-top:126px}
   .caution ul{grid-template-columns:1fr}
   .f-mark{font-size:13.6vw;letter-spacing:-.025em}
@@ -567,21 +598,74 @@ sessionStorage.setItem(K,JSON.stringify({utm_source:c(u.get('utm_source')),utm_m
       </div>
       <figcaption><span class="no">03</span>화이트 티 · 블랙 팬츠 <span class="arrow">→</span> 그레이 니트 · 슬랙스</figcaption>
     </figure>
-    <figure class="ba">
-      <div class="ba-head"><span class="ba-tag b">Before</span><span class="ba-tag a">After</span></div>
-      <div class="ba-panes">
-        <img src="assets/landing/ba-04-before.jpg" alt="헤어와 눈썹, 피부를 정돈하기 전" width="640" height="1504" loading="lazy">
-        <img src="assets/landing/ba-04-after.jpg" alt="눈썹과 피부를 정돈한 뒤" width="640" height="1504" loading="lazy">
-      </div>
-      <figcaption><span class="no">04</span>헤어 · 눈썹 · 피부 <span class="arrow">→</span> 정돈 후</figcaption>
-    </figure>
   </div>
 
 </div></section>
 
+<section id="cases" class="sec"><div class="wrap">
+  <div class="sec-head">
+    <div>
+      <p class="sec-index"><span class="idx">05</span>Client Cases</p>
+      <h2 class="h2">입어 보고, 달라진 것들.</h2>
+    </div>
+    <p class="cap" style="max-width:26em">수업과 온라인 퍼스널쇼퍼에서 실제로 나온 장면입니다. 고객님의 이름과 얼굴은 가렸습니다.</p>
+  </div>
+
+  <div class="case-lead">
+    <div class="case-lead-media">
+      <div class="case-tags"><span>Before</span><span>After</span></div>
+      <div class="case-panes">
+        <img src="assets/landing/case-01-before.jpg" alt="카디건 단추를 모두 잠근 모습" width="386" height="638" loading="lazy">
+        <img src="assets/landing/case-01-after.jpg" alt="아래 단추를 하나 열어 허리 선을 살린 모습" width="390" height="638" loading="lazy">
+      </div>
+    </div>
+    <div class="case-lead-copy">
+      <p class="case-top"><span class="no">Case 01</span><span>고객 A · 수업 당일</span></p>
+      <h3>상체가 짧고 힙 볼륨이 있을 땐, 아래 단추 하나를 열어 줍니다</h3>
+      <p class="case-body">다 잠그면 답답해 보이는 체형이라, 아래 여유로 세로선을 살렸습니다.</p>
+      <div class="case-chat">
+        <p><span class="who">Chloe</span>단추 푸니까 허리 더 가늘어 보이죠?</p>
+        <p class="you"><span class="who">고객 A</span>헉 진짜네 ㅋㅋㅋ 아니 진짜 너무 신기해요</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="cases-pair">
+    <article class="case">
+      <div class="case-media">
+        <img src="assets/landing/case-02.jpg" alt="검은 원피스를 입은 고객" width="270" height="515" loading="lazy">
+      </div>
+      <div class="case-copy">
+        <p class="case-top"><span class="no">Case 02</span><span>고객 B</span></p>
+        <h3>퍼스널컬러엔 창백해 보이는 블랙도 소화되는 세 가지 조건</h3>
+        <p class="case-body">넥라인과 얼굴의 거리 · 쇄골 노출 · 스킨 톤 반사. 원래 창백하고 나이 들어 보이는 색도 얼굴과 거리를 두면 편해집니다.</p>
+      </div>
+    </article>
+
+    <article class="case">
+      <div class="case-media">
+        <img src="assets/landing/case-03.jpg" alt="원피스 위에 청바지를 입고 노란 선을 그린 모습" width="240" height="418" loading="lazy">
+      </div>
+      <div class="case-copy">
+        <p class="case-top"><span class="no">Case 03</span><span>같은 고객, 다른 날</span></p>
+        <h3>원피스 위에 청바지, 노란 선 아래 단추 하나만 열어도</h3>
+        <p class="case-body">오늘 입은 옷 기준으로 세 가지만 더하면, 같은 원피스가 새 코디가 됩니다.</p>
+      </div>
+    </article>
+  </div>
+
+  <div class="case-quote">
+    <div>
+      <p class="q serif">“신기하게도 이제는<br>그런 것들이 너무 잘 보이죠?”</p>
+      <p class="by">1년째 온라인 퍼스널쇼퍼를 이용 중인 고객님 · 카톡</p>
+    </div>
+    <p class="note"><b>상세페이지 사진과 실물의 차이를 스스로 걸러낼 수 있게 됩니다.</b> 옷을 고르는 기준이 생기면, 쇼핑이 달라집니다.</p>
+  </div>
+</div></section>
+
 <section class="benefit"><div class="wrap benefit-in">
   <div>
-    <p class="sec-index"><span class="idx">05</span>Members Benefit</p>
+    <p class="sec-index"><span class="idx">06</span>Members Benefit</p>
     <h2 class="h2">한 번 이용하셨다면,<br>다음엔 조금 더 가볍게.</h2>
     <p class="body">미오드모이 프로그램을 이용하신 뒤 다른 프로그램을 이어서 받으시면, 이용일을 기준으로 할인해 드립니다. 퍼스널쇼퍼는 할인 대상에서 제외됩니다.</p>
     <p class="app-line"><b>For our clients —</b> 퍼스널쇼퍼 고객님께는 옷장 코디 앱 ‘오늘 뭐 입지?’를 드립니다. 1회 이용도 포함이에요. <a href="guide.html">앱 화면 보기</a></p>
@@ -594,7 +678,7 @@ sessionStorage.setItem(K,JSON.stringify({utm_source:c(u.get('utm_source')),utm_m
 
 <section id="faq" class="sec"><div class="wrap faq-grid">
   <div class="faq-head">
-    <p class="sec-index"><span class="idx">06</span>Questions</p>
+    <p class="sec-index"><span class="idx">07</span>Questions</p>
     <h2 class="h2">자주 묻는 질문</h2>
     <p class="body">더 자세한 안내는 <a href="guide.html">이용가이드</a>에 있습니다. 예약 전 준비물과 오시는 길은 <a href="visit.html">방문 전 확인</a>에서 먼저 보세요.</p>
   </div>
@@ -612,7 +696,7 @@ sessionStorage.setItem(K,JSON.stringify({utm_source:c(u.get('utm_source')),utm_m
 <section id="book" class="sec sec-tint"><div class="wrap">
   <div class="book-block">
     <div>
-      <p class="sec-index"><span class="idx">07</span>Reservation</p>
+      <p class="sec-index"><span class="idx">08</span>Reservation</p>
       <h2 class="h2">하루 3팀, 1:1 프라이빗.</h2>
       <p class="body">오롯이 한 분께 집중하기 위해 하루 3팀만 예약받습니다. 앞뒤 타임에 지장이 없도록, 예상 시간보다 길어져도 추가 비용 없이 진행합니다.</p>
       <dl class="slots">
