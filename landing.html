@@ -153,7 +153,16 @@ strong{font-weight:700;color:var(--ink)}
 .press-foot .go{font-size:12px;color:var(--ac)}
 .about-media{display:grid;gap:14px}
 .about-media .m-main img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%}
+.about-media .m-field{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1.4vw,14px)}
+.about-media .m-field figure{margin:0}
+.about-media .m-field img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 50%}
 .about-media figcaption{font-size:10px;letter-spacing:var(--ls-label);text-transform:uppercase;color:#9A968E;margin-top:8px}
+/* editorial break — archive */
+.ed-break{padding:0}
+.ed-break .ed-label{color:#9A968E;margin-bottom:clamp(14px,1.8vw,20px)}
+.ed-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.4vw,16px)}
+.ed-grid figure{margin:0}
+.ed-grid img{width:100%;aspect-ratio:3/4;object-fit:cover;background:var(--mist)}
 /* styling book */
 .book{margin-top:clamp(30px,3.6vw,48px);padding-top:clamp(24px,2.8vw,34px);border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:clamp(24px,3.4vw,48px);align-items:stretch}
 .book-copy{display:flex;flex-direction:column}
@@ -593,6 +602,16 @@ sessionStorage.setItem(K,JSON.stringify({utm_source:c(u.get('utm_source')),utm_m
       <img src="assets/landing/about-studio.jpg" alt="미오드모이 스튜디오 입구와 메이크업룸" width="900" height="1125" loading="lazy">
       <figcaption>Studio — 부산 동래, 미오드모이</figcaption>
     </figure>
+    <div class="m-field">
+      <figure>
+        <img src="assets/landing/about-onsite-set.webp" alt="촬영 세트장에서 모니터로 모델 컷을 확인하는 대표" width="720" height="900" loading="lazy">
+        <figcaption>On set — 촬영 디렉팅</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/landing/about-onsite-vmd.webp" alt="매장에서 마네킹 스타일링을 디렉팅하는 대표" width="720" height="960" loading="lazy">
+        <figcaption>VMD — 매장 디스플레이</figcaption>
+      </figure>
+    </div>
   </div>
 </div>
 
@@ -677,6 +696,14 @@ sessionStorage.setItem(K,JSON.stringify({utm_source:c(u.get('utm_source')),utm_m
         <p class="ksc-name"><b>Dark</b><span>다크</span></p><i class="ksc-sw" style="--c:#703432"></i><i class="ksc-sw" style="--c:#705332"></i><i class="ksc-sw" style="--c:#706732"></i><i class="ksc-sw" style="--c:#327047"></i><i class="ksc-sw" style="--c:#323E70"></i><i class="ksc-sw" style="--c:#70326B"></i>
         <p class="ksc-name"><b>Dark Grayish</b><span>다크그레이시</span></p><i class="ksc-sw" style="--c:#5B4242"></i><i class="ksc-sw" style="--c:#5B4F42"></i><i class="ksc-sw" style="--c:#5B5842"></i><i class="ksc-sw" style="--c:#425B4A"></i><i class="ksc-sw" style="--c:#42475B"></i><i class="ksc-sw" style="--c:#5B4259"></i>
     </div>
+  </div>
+</div></section>
+
+<section class="ed-break" aria-label="Archive — directed by Chloe"><div class="wrap">
+  <p class="label ed-label">Archive — Directed by Chloe</p>
+  <div class="ed-grid">
+    <figure><img src="assets/landing/archive-look-01.webp" alt="스카이블루 벽과 올리브그린 문 앞에서 찍은 블루 후디 룩" width="712" height="944" loading="lazy"></figure>
+    <figure><img src="assets/landing/archive-look-02.webp" alt="핑크 팝 배경에서 찍은 레드 선글라스·화이트 티셔츠 룩" width="789" height="1052" loading="lazy"></figure>
   </div>
 </div></section>
 
