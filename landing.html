@@ -148,15 +148,23 @@ img{max-width:100%;display:block;height:auto}
 .about-media .m-main img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%}
 .about-media figcaption{font-size:10px;letter-spacing:var(--ls-label);text-transform:uppercase;color:#9A968E;margin-top:8px}
 /* styling book */
-.book{margin-top:clamp(30px,3.6vw,48px);padding-top:clamp(24px,2.8vw,34px);border-top:1px solid var(--line);display:grid;grid-template-columns:.68fr 1.32fr;gap:clamp(22px,3.4vw,48px);align-items:start}
+.book{margin-top:clamp(30px,3.6vw,48px);padding-top:clamp(24px,2.8vw,34px);border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:clamp(24px,3.4vw,48px);align-items:stretch}
+.book-copy{display:flex;flex-direction:column}
 .book-copy .label{color:var(--ink)}
 .book-copy .body{margin-top:12px;font-size:13.5px;max-width:24em}
-.book-copy .cap{margin-top:10px;max-width:26em}
+.book-copy .body.app{margin-top:14px;padding-top:14px;border-top:1px solid var(--line-2)}
+.book-copy .cap{margin-top:14px;max-width:26em}
 .book-copy .link{margin-top:16px}
-.book-shots{display:grid;grid-template-columns:.74fr 1fr;gap:clamp(10px,1.4vw,16px);align-items:start}
+.book-cover{margin:auto 0 0;max-width:252px}
+.book-cover img{width:100%;height:auto;border:1px solid var(--line);background:#fff}
+.book-cover figcaption{margin:0 0 8px;font-size:9.5px;letter-spacing:var(--ls-label);text-transform:uppercase;color:#9A968E}
+.book-shots{display:grid;gap:clamp(14px,1.8vw,18px)}
 .book-shots figure{margin:0}
-.book-shots img{width:100%;border:1px solid var(--line);background:#fff}
+.book-shots img{width:100%;height:auto;border:1px solid var(--line);background:#fff}
 .book-shots figcaption{margin:0 0 8px;font-size:9.5px;letter-spacing:var(--ls-label);text-transform:uppercase;color:#9A968E}
+.shots-app{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.4vw,14px)}
+.shots-app img{border-radius:12px}
+.shots-book{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.4vw,14px);align-items:start}
 
 /* color & fit */
 .colorbar{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:clamp(26px,3.4vw,42px)}
@@ -352,6 +360,12 @@ footer nav a:hover{color:var(--ink)}
   .faq-head .body{max-width:40em}
   .visit-grid{grid-template-columns:1fr 1fr}
 }
+@media (max-width:920px){
+  .book{grid-template-columns:1fr;gap:26px}
+  .book-copy{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:clamp(18px,3vw,30px);align-items:start;max-width:560px;margin:0 auto;width:100%}
+  .book-cover{margin:0;max-width:none}
+  .book-shots{max-width:560px;margin:0 auto;width:100%}
+}
 @media (max-width:880px){
   .hero-grid{grid-template-columns:1fr;gap:clamp(22px,3.4vw,32px)}
   .hero-fig{max-width:420px;margin:0 auto}
@@ -388,6 +402,11 @@ footer nav a:hover{color:var(--ink)}
   .colorbar .pair{display:none}
   .looks-grid,.cases-pair{grid-template-columns:1fr}
   .book{grid-template-columns:1fr;gap:20px}
+  .book-copy{grid-template-columns:1fr}
+  .book-cover{display:none}
+  .book-shots{max-width:100%}
+  .shots-book{gap:8px}
+  .shots-app{gap:8px}
   .press-grid{grid-template-columns:1fr;gap:9px}
   .press-mast{font-size:15px}
   .case-top{flex-wrap:wrap;row-gap:3px}
@@ -499,13 +518,23 @@ sessionStorage.setItem(K,JSON.stringify({utm_source:c(u.get('utm_source')),utm_m
 
   <div class="book">
     <div class="book-copy">
-      <p class="label">Styling Book — 실제 제공본</p>
-      <p class="body">퍼스널쇼퍼 3회 이상 이용하신 고객님께는 옷장 진단과 TPO별 코디, 쇼핑 리스트를 담은 스타일링북을 드립니다.</p>
-      <p class="cap">실제 고객님께 보내드린 결과물입니다. 이름과 개인정보는 가렸습니다.</p>
+      <div class="book-text">
+        <p class="label">Styling Book — 실제 제공본</p>
+        <p class="body">퍼스널쇼퍼 3회 이상 이용하신 고객님께는 옷장 진단과 TPO별 코디, 쇼핑 리스트를 담은 스타일링북을 드립니다.</p>
+        <p class="body app">퍼스널쇼퍼 고객님께는 개인링크 웹앱을 제공합니다. TPO와 기온에 맞게 오늘 뭐 입을지, 앱만 보면 바로 고를 수 있습니다.</p>
+        <p class="cap">실제 고객님께 보내드린 결과물입니다. 이름과 개인정보는 가렸습니다.</p>
+      </div>
+      <figure class="book-cover"><figcaption>Cover</figcaption><img src="assets/landing/stylebook-cover.jpg" alt="퍼스널쇼퍼 스타일링북 표지 — 고객 이름 가림" width="760" height="1074" loading="lazy"></figure>
     </div>
     <div class="book-shots">
-      <figure><figcaption>Cover</figcaption><img src="assets/landing/stylebook-cover.jpg" alt="퍼스널쇼퍼 스타일링북 표지 — 고객 이름 가림" width="760" height="1074" loading="lazy"></figure>
-      <figure><figcaption>코디 페이지 · TPO별 스타일링</figcaption><img src="assets/landing/stylebook-page.jpg" alt="스타일링북 코디 페이지 — 출근·세련되게, 포인트 아이템과 아이템 사진" width="860" height="1011" loading="lazy"></figure>
+      <div class="shots-app">
+        <figure><figcaption>웹앱 · 오늘 코디 (TPO)</figcaption><img src="assets/landing/app-tpo.jpg" alt="오늘 뭐 입지 웹앱 — ‘오늘 어디 가세요?’ TPO 칩과 출근·세련되게 코디 화면" width="560" height="1212" loading="lazy"></figure>
+        <figure><figcaption>웹앱 · 기온</figcaption><img src="assets/landing/app-temp.jpg" alt="오늘 뭐 입지 웹앱 — 기온 칩으로 쌀쌀 5~11도에 맞춘 코디를 고른 화면" width="560" height="1212" loading="lazy"></figure>
+      </div>
+      <div class="shots-book">
+        <figure><figcaption>여성 고객 · TPO 코디</figcaption><img src="assets/landing/stylebook-page.jpg" alt="여성 고객 스타일링북 코디 페이지 — 출근·세련되게, TPO·기온 표기와 아이템 사진" width="860" height="1011" loading="lazy"></figure>
+        <figure><figcaption>남성 고객 · TPO 코디</figcaption><img src="assets/landing/stylebook-male.jpg" alt="남성 고객 스타일링북 코디 페이지 — 모임·약속·편안하게, 셔츠와 팬츠·패딩·스니커즈" width="860" height="986" loading="lazy"></figure>
+      </div>
     </div>
   </div>
 </div></section>
