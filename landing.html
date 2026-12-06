@@ -310,7 +310,8 @@ details p{font-size:13px;color:var(--muted);padding:0 40px 20px 0;line-height:1.
 .cal-embed>div{border-radius:2px}
 #my-cal-inline-private{min-height:520px;overflow:hidden}
 #my-cal-inline-private cal-inline{display:block!important;height:auto!important;min-height:0!important;align-items:flex-start!important}
-.book-block .cal-embed{grid-column:1/-1;max-width:900px;margin:clamp(24px,3vw,40px) 0 0}
+.book-block>.cal-embed{grid-column:2;grid-row:1/span 2;max-width:none;margin:0}
+.book-block>div:nth-child(2){grid-column:1;grid-row:2;margin-top:clamp(22px,2.8vw,34px)}
 section[id],.sec[id]{scroll-margin-top:84px}
 .visit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.8vw,40px);margin-top:clamp(24px,3vw,36px)}
 .visit-grid h3{font-size:10px;font-weight:600;letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--muted)}
@@ -342,10 +343,43 @@ footer nav a{white-space:nowrap}
 footer nav a:hover{color:var(--ink)}
 .copy{margin-top:22px;font-size:10.5px;line-height:1.85;color:#A9A69F}
 
+/* ---------- reviews ---------- */
+.rev-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.5vw,18px)}
+.rev{background:var(--paper);border:1px solid var(--line);padding:clamp(18px,2.1vw,26px);display:flex;flex-direction:column}
+.rev .rev-t{font-size:9.5px;font-weight:600;letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--green)}
+.rev blockquote{margin:12px 0 0;font-size:13.5px;line-height:1.9;letter-spacing:-.006em;color:var(--ink-2);flex:1}
+.rev figcaption{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-top:16px;padding-top:12px;border-top:1px solid var(--line-2);font-size:10px;letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--muted)}
+.rev figcaption .num{letter-spacing:0}
+.rev-src{margin-top:clamp(16px,2vw,22px);font-size:11px;line-height:1.7;color:var(--muted)}
+
+/* ---------- mini cta ---------- */
+.mini-cta{display:flex;align-items:center;gap:clamp(10px,1.4vw,18px);flex-wrap:wrap;margin-top:clamp(30px,3.8vw,48px);padding:clamp(16px,1.9vw,22px) 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
+.mini-cta .mc-k{font-size:10px;letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.mini-cta b{margin-right:auto;font-size:clamp(14px,1.35vw,17px);font-weight:500;letter-spacing:-.02em;color:var(--ink)}
+.mini-cta .mc-ar{font-size:13px;color:var(--coral);transition:transform .2s}
+.mini-cta:hover .mc-ar{transform:translateX(3px)}
+
+/* ---------- booking proof ---------- */
+.book-proof{display:flex;flex-wrap:wrap;gap:6px 20px;margin-bottom:clamp(20px,2.6vw,30px);padding-bottom:16px;border-bottom:1px solid var(--line)}
+.book-proof span{font-size:11px;letter-spacing:.01em;color:var(--muted)}
+.book-proof b{font-weight:600;color:var(--ink)}
+
+/* ---------- sticky cta (mobile) ---------- */
+.cta-bar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;transform:translateY(115%);transition:transform .28s ease;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:9px var(--gutter) calc(9px + env(safe-area-inset-bottom))}
+.cta-bar.on{transform:none}
+.cta-bar a{display:flex;align-items:center;gap:10px}
+.cta-bar .cb-t{font-size:13.5px;font-weight:600;letter-spacing:-.02em;color:var(--ink)}
+.cta-bar .cb-s{margin-left:auto;font-size:10px;letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.cta-bar .cb-ar{flex:none;width:34px;height:34px;border-radius:999px;background:var(--green-deep);color:#fff;display:grid;place-items:center;font-size:12px}
+
+.cal-alt{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:10px;padding:0 14px 16px}
+footer .f-tel{border-bottom:1px solid #CFCEC9;color:var(--ink-2)}
 /* ---------- responsive ---------- */
 @media (max-width:1080px){
   .about-grid,.color-grid,.book-block{grid-template-columns:1fr;gap:clamp(26px,3.6vw,40px)}
-  .book-block>.cal-embed{order:1;max-width:100%}
+  .book-block>.cal-embed{order:1;grid-column:auto;grid-row:auto;max-width:100%}
+  .book-block>div:nth-child(1){grid-column:auto;grid-row:auto;order:0}
+  .book-block>div:nth-child(2){grid-column:auto;grid-row:auto;order:2;margin-top:0}
   .book-block>div:nth-child(2){order:2}
   .about-media{max-width:620px}
   .color-media{max-width:600px;width:100%}
@@ -400,7 +434,11 @@ footer nav a:hover{color:var(--ink)}
   .colorbar .sw{height:84px}
   .colorbar .nm,.colorbar .hx{font-size:8.5px;letter-spacing:.015em}
   .colorbar .pair{display:none}
-  .looks-grid,.cases-pair{grid-template-columns:1fr}
+  .looks-grid,.cases-pair,.rev-grid{grid-template-columns:1fr}
+  .cta-bar{display:block}
+  body.cta-bar-on{padding-bottom:64px}
+  .cal-alt{justify-content:stretch}
+  .cal-alt .btn-line{width:100%}
   .book{grid-template-columns:1fr;gap:20px}
   .book-copy{grid-template-columns:1fr}
   .book-cover{display:none}
@@ -443,6 +481,7 @@ sessionStorage.setItem(K,JSON.stringify({utm_source:c(u.get('utm_source')),utm_m
     <a href="#color">Color</a>
     <a href="#program">Program</a>
     <a href="#look">Before &amp; After</a>
+    <a href="#reviews">Reviews</a>
     <a href="#faq">FAQ</a>
   </nav>
   <a class="btn" href="#book">예약하기 <span class="ar">↗</span></a>
@@ -539,6 +578,7 @@ sessionStorage.setItem(K,JSON.stringify({utm_source:c(u.get('utm_source')),utm_m
       </div>
     </div>
   </div>
+  <a class="mini-cta" href="#book"><span class="mc-k">하루 3팀 · 1:1 프라이빗</span><b>내 기준 찾고 예약하기</b><span class="mc-ar">→</span></a>
 </div></section>
 
 <section id="color" class="sec sec-tint"><div class="wrap">
@@ -696,6 +736,7 @@ sessionStorage.setItem(K,JSON.stringify({utm_source:c(u.get('utm_source')),utm_m
     </figure>
   </div>
 
+  <a class="mini-cta" href="#book"><span class="mc-k">하루 3팀 · 1:1 프라이빗</span><b>내 기준 찾고 예약하기</b><span class="mc-ar">→</span></a>
 </div></section>
 
 <section id="cases" class="sec"><div class="wrap">
@@ -759,9 +800,47 @@ sessionStorage.setItem(K,JSON.stringify({utm_source:c(u.get('utm_source')),utm_m
   </div>
 </div></section>
 
+
+<section id="reviews" class="sec"><div class="wrap">
+  <div class="sec-head">
+    <div>
+      <p class="sec-index"><span class="idx">6</span>Reviews — 네이버 플레이스 방문자 리뷰 107+</p>
+      <h2 class="h2">다녀가신 분들이 남긴 말.</h2>
+    </div>
+    <a class="link" href="https://m.place.naver.com/place/1456022037/review/visitor">네이버 플레이스 리뷰 전체 보기 <span class="ar">↗</span></a>
+  </div>
+
+  <div class="rev-grid">
+    <figure class="rev">
+      <p class="rev-t">퍼스널컬러 · 체형 · 얼굴형 분석</p>
+      <blockquote>“퍼스널컬러부터 체형, 얼굴형 분석까지 한 번에 받았는데 정말 시간 가는 줄 몰랐어요! 새로 알게 된 퍼스널컬러 결과도 너무 놀라웠고, 상담하면서 저한테 어울리는 컬러랑 옷 핏, 스타일링이 조금 갈피가 잡힌 느낌이라 대만족입니다.”</blockquote>
+      <figcaption><span>네이버 플레이스 방문자 리뷰</span><span class="num">2026.12.03</span></figcaption>
+    </figure>
+
+    <figure class="rev">
+      <p class="rev-t">이유까지 설명하는 체형 · 스타일 컨설팅</p>
+      <blockquote>“그냥 치수만 재거나 스타일 추천만 해주신게 아니라 왜 저랑 추천해주신 스타일이 어울리는지 이유를 하나하나 자세하게 설명해주셔서 제가 스스로 코디하기에도 참고가 될 것 같았어요!”</blockquote>
+      <figcaption><span>네이버 플레이스 방문자 리뷰</span><span class="num">2026.12.02</span></figcaption>
+    </figure>
+
+    <figure class="rev">
+      <p class="rev-t">가지고 있던 화장품으로 배우는 메이크업</p>
+      <blockquote>“기존 알고 있던 퍼컬이 틀려서 전체적인 스타일링이 좀 아쉬웠다는 걸 알게 됐어요. 내가 가지고 있던 화장품으로 어떻게 살려 써야 할지 자세히 알려주시고, 전체 밸런스에 집중한 화장을 배운 것 같아요.”</blockquote>
+      <figcaption><span>네이버 플레이스 방문자 리뷰</span><span class="num">2026.11.19</span></figcaption>
+    </figure>
+
+    <figure class="rev">
+      <p class="rev-t">옷 사기 전 기준을 잡아주는 진단</p>
+      <blockquote>“옷 새로 사기 전에 기준을 잡고 싶어서 방문했는데, 처음부터 기준을 잡아주신다고 하셔서 아 잘 찾아왔구나 싶었어요. 색에 대해 배경 지식이 없는데 쉽게 풀어서 설명해주셔서 시간 가는 줄 모르고 들었습니다.”</blockquote>
+      <figcaption><span>네이버 플레이스 방문자 리뷰</span><span class="num">2026.10.18</span></figcaption>
+    </figure>
+  </div>
+  <p class="rev-src">위 문장은 네이버 플레이스에 남겨주신 방문자 리뷰 원문을 그대로 옮겼습니다. 작성자 표기는 개인정보 보호를 위해 생략했습니다.</p>
+  <a class="mini-cta" href="#book"><span class="mc-k">하루 3팀 · 1:1 프라이빗</span><b>내 기준 찾고 예약하기</b><span class="mc-ar">→</span></a>
+</div></section>
 <section class="benefit"><div class="wrap benefit-in">
   <div>
-    <p class="sec-index"><span class="idx">6</span>Members Benefit</p>
+    <p class="sec-index"><span class="idx">7</span>Members Benefit</p>
     <h2 class="h2">한 번 이용하셨다면,<br>다음엔 조금 더 가볍게.</h2>
     <p class="body">미오드모이 프로그램을 이용하신 뒤 다른 프로그램을 이어서 받으시면, 이용일을 기준으로 할인해 드립니다. 퍼스널쇼퍼는 할인 대상에서 제외됩니다.</p>
     <p class="app-line"><b>For our clients —</b> 퍼스널쇼퍼는 체형분석과 함께 구입하실 때 이용할 수 있고, 모든 퍼스널쇼퍼 고객님께 옷장 코디 앱 ‘오늘 뭐 입지?’를 드립니다(1회 이용 포함). 처음에 3회 이상을 한 번에 결제하시면 스타일링북과 누적 스타일링 관리를 함께 드리고, 이후에는 1회씩 추가로 구입하셔도 이어서 관리해 드립니다. <a href="guide.html">앱 화면 보기</a></p>
@@ -774,7 +853,7 @@ sessionStorage.setItem(K,JSON.stringify({utm_source:c(u.get('utm_source')),utm_m
 
 <section id="faq" class="sec"><div class="wrap faq-grid">
   <div class="faq-head">
-    <p class="sec-index"><span class="idx">7</span>Questions</p>
+    <p class="sec-index"><span class="idx">8</span>Questions</p>
     <h2 class="h2">자주 묻는 질문</h2>
     <p class="body">더 자세한 안내는 <a href="guide.html">이용가이드</a>에 있습니다. 예약 전 준비물과 오시는 길은 <a href="visit.html">방문 전 확인</a>에서 먼저 보세요.</p>
   </div>
@@ -790,9 +869,14 @@ sessionStorage.setItem(K,JSON.stringify({utm_source:c(u.get('utm_source')),utm_m
 </div></section>
 
 <section id="book" class="sec sec-tint"><div class="wrap">
+  <div class="book-proof">
+    <span><b>하루 3팀</b> 1:1 프라이빗</span>
+    <span><b>107+</b> 네이버 플레이스 실제 후기</span>
+    <span><b>예약금 20,000원</b> 입금 확인 후 확정</span>
+  </div>
   <div class="book-block">
     <div>
-      <p class="sec-index"><span class="idx">8</span>Reservation</p>
+      <p class="sec-index"><span class="idx">9</span>Reservation</p>
       <h2 class="h2">하루 3팀, 1:1 프라이빗.</h2>
       <p class="body">오롯이 한 분께 집중하기 위해 하루 3팀만 예약받습니다. 앞뒤 타임에 지장이 없도록, 예상 시간보다 길어져도 추가 비용 없이 진행합니다.</p>
       <dl class="slots">
@@ -820,8 +904,8 @@ sessionStorage.setItem(K,JSON.stringify({utm_source:c(u.get('utm_source')),utm_m
         </div>
         <div>
           <h3>Contact</h3>
-          <a class="tel" href="tel:050713428164">0507-1342-8164</a>
-          <p><span>전화 또는 카카오톡으로 문의하실 수 있어요.</span></p>
+          <a class="tel" href="tel:0507-1342-8164">0507-1342-8164</a>
+          <p><span>수업 중에는 통화가 어려울 수 있어요. 부재 시 문자 남겨 주세요.</span></p>
         </div>
       </div>
     </div>
@@ -866,6 +950,7 @@ sessionStorage.setItem(K,JSON.stringify({utm_source:c(u.get('utm_source')),utm_m
       Cal.ns.private("ui", { theme: "light", hideEventTypeDetails: false, layout: "month_view" });
       </script>
       <!-- Cal inline embed code ends -->
+      <p class="cal-alt"><a class="btn-line" href="https://cal.com/miodemoi/private" target="_blank" rel="noopener">새 창에서 전체 시간표로 예약하기 <span class="ar">↗</span></a></p>
     </div>
   </div>
   <div class="caution">
@@ -893,7 +978,7 @@ sessionStorage.setItem(K,JSON.stringify({utm_source:c(u.get('utm_source')),utm_m
 <footer><div class="wrap">
   <p class="f-mark">MIO DE MOI</p>
   <div class="f-meta">
-    <address>미오드모이 퍼스널패션메이크업컨설팅<br>부산 동래구 반송로 209, 4층 · 충렬사역 1번 출구 도보 30m</address>
+    <address>미오드모이 퍼스널패션메이크업컨설팅<br>부산 동래구 반송로 209, 4층 · 충렬사역 1번 출구 도보 30m<br><a class="f-tel" href="tel:0507-1342-8164">0507-1342-8164</a> · 수업 중 부재 시 문자 남겨 주세요</address>
     <nav>
       <a href="guide.html">이용가이드</a>
       <a href="visit.html">방문 전 확인</a>
@@ -904,4 +989,27 @@ sessionStorage.setItem(K,JSON.stringify({utm_source:c(u.get('utm_source')),utm_m
   <p class="copy">본 페이지의 프로그램 구성, 분석 방식, 문구 및 디자인은 미오드모이의 창작물입니다. 사전 동의 없는 복제·도용·모방·2차 가공을 금합니다.<br>© 2023 MIO DE MOI. All rights reserved.</p>
 </div></footer>
 
+<a class="cta-bar" id="cta-bar" href="#book"><span class="cb-t">1:1 프라이빗 예약하기</span><span class="cb-s">하루 3팀</span><span class="cb-ar">→</span></a>
+<script>
+(function(){
+  var bar=document.getElementById('cta-bar'),book=document.getElementById('book');
+  if(!bar||!book)return;
+  var queued=false;
+  function upd(){
+    queued=false;
+    var y=window.pageYOffset||document.documentElement.scrollTop;
+    var r=book.getBoundingClientRect();
+    var inBook=r.top<window.innerHeight*0.9&&r.bottom>120;
+    var on=y>560&&!inBook;
+    if(on!==bar.classList.contains('on')){
+      bar.classList.toggle('on',on);
+      document.body.classList.toggle('cta-bar-on',on);
+    }
+  }
+  function queue(){if(!queued){queued=true;requestAnimationFrame(upd);}}
+  window.addEventListener('scroll',queue,{passive:true});
+  window.addEventListener('resize',queue);
+  upd();
+})();
+</script>
 </body></html>
