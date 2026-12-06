@@ -167,17 +167,17 @@ img{max-width:100%;display:block;height:auto}
 .colorbar .pair{display:inline-block;margin-top:2px;font-size:9.5px;letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--coral-deep)}
 .color-grid{display:grid;grid-template-columns:.94fr 1.06fr;gap:clamp(28px,4.2vw,68px);align-items:center}
 .color-copy .body{margin-top:14px;max-width:31em}
-/* pccs tone system */
-.pccs{margin-top:clamp(32px,3.8vw,54px);border-top:1px solid var(--line);padding-top:clamp(18px,2.2vw,26px)}
-.pccs-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;margin-bottom:clamp(14px,1.8vw,20px)}
-.pccs-head .cap{max-width:36em}
-.pccs-grid{display:grid;grid-template-columns:minmax(92px,132px) repeat(6,minmax(0,1fr));row-gap:5px;align-items:stretch}
-.pccs-hue{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#A9A69F;text-align:center;padding-bottom:2px}
-.pccs-hue:first-child{text-align:left}
-.pccs-name{display:flex;flex-direction:column;justify-content:center;gap:1px;padding:6px 10px 6px 0;border-top:1px solid var(--line-2)}
-.pccs-name b{font-family:var(--serif);font-size:13.5px;font-weight:400;letter-spacing:.05em;line-height:1.15;text-transform:uppercase;color:var(--ink)}
-.pccs-name span{font-size:10px;letter-spacing:.01em;line-height:1.3;color:var(--muted)}
-.pccs-sw{display:block;height:clamp(30px,3.2vw,42px);background:var(--c);border-top:1px solid var(--line-2);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+/* ksc tone system */
+.ksc{margin-top:clamp(32px,3.8vw,54px);border-top:1px solid var(--line);padding-top:clamp(18px,2.2vw,26px)}
+.ksc-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;margin-bottom:clamp(14px,1.8vw,20px)}
+.ksc-head .cap{max-width:36em}
+.ksc-grid{display:grid;grid-template-columns:minmax(92px,132px) repeat(6,minmax(0,1fr));row-gap:5px;align-items:stretch}
+.ksc-hue{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#A9A69F;text-align:center;padding-bottom:2px}
+.ksc-hue:first-child{text-align:left}
+.ksc-name{display:flex;flex-direction:column;justify-content:center;gap:1px;padding:6px 10px 6px 0;border-top:1px solid var(--line-2)}
+.ksc-name b{font-family:var(--serif);font-size:13.5px;font-weight:400;letter-spacing:.05em;line-height:1.15;text-transform:uppercase;color:var(--ink)}
+.ksc-name span{font-size:10px;letter-spacing:.01em;line-height:1.3;color:var(--muted)}
+.ksc-sw{display:block;height:clamp(30px,3.2vw,42px);background:var(--c);border-top:1px solid var(--line-2);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
 .fit3{margin-top:clamp(22px,2.6vw,30px);display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.5vw,20px)}
 .fit3 li{list-style:none;border-top:1px solid var(--ink);padding-top:11px}
 .fit3 b{display:block;font-size:12.5px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
@@ -376,12 +376,12 @@ footer nav a:hover{color:var(--ink)}
   .p-media img,.p-media.swatch{aspect-ratio:4/3}
   .p-media.keep45 img{aspect-ratio:4/5}
   .p-desc{min-height:0}
-  .pccs-grid{grid-template-columns:98px repeat(6,minmax(0,1fr));row-gap:4px}
-  .pccs-name{padding:5px 9px 5px 0}
-  .pccs-name b{font-size:9.5px;letter-spacing:.02em}
-  .pccs-name span{font-size:8.5px}
-  .pccs-sw{height:24px}
-  .pccs-hue{font-size:8px;letter-spacing:.04em}
+  .ksc-grid{grid-template-columns:98px repeat(6,minmax(0,1fr));row-gap:4px}
+  .ksc-name{padding:5px 9px 5px 0}
+  .ksc-name b{font-size:9.5px;letter-spacing:.02em}
+  .ksc-name span{font-size:8.5px}
+  .ksc-sw{height:24px}
+  .ksc-hue{font-size:8px;letter-spacing:.04em}
   .colorbar{grid-template-columns:repeat(5,1fr);gap:6px}
   .colorbar .sw{height:84px}
   .colorbar .nm,.colorbar .hx{font-size:8.5px;letter-spacing:.015em}
@@ -544,25 +544,25 @@ sessionStorage.setItem(K,JSON.stringify({utm_source:c(u.get('utm_source')),utm_m
     </div>
   </div>
 
-  <div class="pccs">
-    <div class="pccs-head">
-      <p class="label">PCCS Tone System — 12 Tones</p>
+  <div class="ksc">
+    <div class="ksc-head">
+      <p class="label">KS 색체계 — 12 Tones</p>
       <p class="cap">단순히 ‘어울린다·아니다’가 아닙니다. 좋아하는 컬러가 워스트 컬러일 때 어떻게 활용할지 대비감과 얼굴의 선까지 함께 파악합니다.<br>좋아하지도 않는 컬러를 베스트라며 “단순히 흰색과 같이 쓰세요” 같은 말은 하지 않습니다.</p>
     </div>
-    <div class="pccs-grid" aria-label="PCCS 12톤 색상표">
-        <span class="pccs-hue"></span><span class="pccs-hue">R</span><span class="pccs-hue">YR</span><span class="pccs-hue">Y</span><span class="pccs-hue">G</span><span class="pccs-hue">B</span><span class="pccs-hue">P</span>
-        <p class="pccs-name"><b>Whitish</b><span>화이티시</span></p><i class="pccs-sw" style="--c:#F9DCDB"></i><i class="pccs-sw" style="--c:#F9EBDB"></i><i class="pccs-sw" style="--c:#F9F5DB"></i><i class="pccs-sw" style="--c:#DBF9E5"></i><i class="pccs-sw" style="--c:#DBE1F9"></i><i class="pccs-sw" style="--c:#F9DBF7"></i>
-        <p class="pccs-name"><b>Pale</b><span>페일</span></p><i class="pccs-sw" style="--c:#F2B0AE"></i><i class="pccs-sw" style="--c:#F2D2AE"></i><i class="pccs-sw" style="--c:#F2E9AE"></i><i class="pccs-sw" style="--c:#AEF2C5"></i><i class="pccs-sw" style="--c:#AEBBF2"></i><i class="pccs-sw" style="--c:#F2AEEC"></i>
-        <p class="pccs-name"><b>Light</b><span>라이트</span></p><i class="pccs-sw" style="--c:#E5817E"></i><i class="pccs-sw" style="--c:#E5B57E"></i><i class="pccs-sw" style="--c:#E5D77E"></i><i class="pccs-sw" style="--c:#7EE5A0"></i><i class="pccs-sw" style="--c:#7E92E5"></i><i class="pccs-sw" style="--c:#E57EDC"></i>
-        <p class="pccs-name"><b>Bright</b><span>브라이트</span></p><i class="pccs-sw" style="--c:#F7635D"></i><i class="pccs-sw" style="--c:#F7AF5D"></i><i class="pccs-sw" style="--c:#F7E25D"></i><i class="pccs-sw" style="--c:#5DF791"></i><i class="pccs-sw" style="--c:#5D7CF7"></i><i class="pccs-sw" style="--c:#F75DEA"></i>
-        <p class="pccs-name"><b>Vivid</b><span>비비드</span></p><i class="pccs-sw" style="--c:#EA1E17"></i><i class="pccs-sw" style="--c:#EA8817"></i><i class="pccs-sw" style="--c:#EACE17"></i><i class="pccs-sw" style="--c:#17EA5D"></i><i class="pccs-sw" style="--c:#1741EA"></i><i class="pccs-sw" style="--c:#EA17D9"></i>
-        <p class="pccs-name"><b>Light Grayish</b><span>라이트그레이시</span></p><i class="pccs-sw" style="--c:#C69C9B"></i><i class="pccs-sw" style="--c:#C6B29B"></i><i class="pccs-sw" style="--c:#C6C19B"></i><i class="pccs-sw" style="--c:#9BC6A9"></i><i class="pccs-sw" style="--c:#9BA3C6"></i><i class="pccs-sw" style="--c:#C69BC3"></i>
-        <p class="pccs-name"><b>Soft</b><span>소프트</span></p><i class="pccs-sw" style="--c:#CC7370"></i><i class="pccs-sw" style="--c:#CCA170"></i><i class="pccs-sw" style="--c:#CCBF70"></i><i class="pccs-sw" style="--c:#70CC8E"></i><i class="pccs-sw" style="--c:#7082CC"></i><i class="pccs-sw" style="--c:#CC70C4"></i>
-        <p class="pccs-name"><b>Dull</b><span>덜</span></p><i class="pccs-sw" style="--c:#A87270"></i><i class="pccs-sw" style="--c:#A88E70"></i><i class="pccs-sw" style="--c:#A8A070"></i><i class="pccs-sw" style="--c:#70A883"></i><i class="pccs-sw" style="--c:#707BA8"></i><i class="pccs-sw" style="--c:#A870A3"></i>
-        <p class="pccs-name"><b>Strong</b><span>스트롱</span></p><i class="pccs-sw" style="--c:#B72924"></i><i class="pccs-sw" style="--c:#B77324"></i><i class="pccs-sw" style="--c:#B7A424"></i><i class="pccs-sw" style="--c:#24B755"></i><i class="pccs-sw" style="--c:#2442B7"></i><i class="pccs-sw" style="--c:#B724AB"></i>
-        <p class="pccs-name"><b>Deep</b><span>딥</span></p><i class="pccs-sw" style="--c:#84130F"></i><i class="pccs-sw" style="--c:#844E0F"></i><i class="pccs-sw" style="--c:#84750F"></i><i class="pccs-sw" style="--c:#0F8436"></i><i class="pccs-sw" style="--c:#0F2784"></i><i class="pccs-sw" style="--c:#840F7A"></i>
-        <p class="pccs-name"><b>Dark</b><span>다크</span></p><i class="pccs-sw" style="--c:#703432"></i><i class="pccs-sw" style="--c:#705332"></i><i class="pccs-sw" style="--c:#706732"></i><i class="pccs-sw" style="--c:#327047"></i><i class="pccs-sw" style="--c:#323E70"></i><i class="pccs-sw" style="--c:#70326B"></i>
-        <p class="pccs-name"><b>Dark Grayish</b><span>다크그레이시</span></p><i class="pccs-sw" style="--c:#5B4242"></i><i class="pccs-sw" style="--c:#5B4F42"></i><i class="pccs-sw" style="--c:#5B5842"></i><i class="pccs-sw" style="--c:#425B4A"></i><i class="pccs-sw" style="--c:#42475B"></i><i class="pccs-sw" style="--c:#5B4259"></i>
+    <div class="ksc-grid" aria-label="KS 색체계 12톤 색상표">
+        <span class="ksc-hue"></span><span class="ksc-hue">R</span><span class="ksc-hue">YR</span><span class="ksc-hue">Y</span><span class="ksc-hue">G</span><span class="ksc-hue">B</span><span class="ksc-hue">P</span>
+        <p class="ksc-name"><b>Whitish</b><span>화이티시</span></p><i class="ksc-sw" style="--c:#F9DCDB"></i><i class="ksc-sw" style="--c:#F9EBDB"></i><i class="ksc-sw" style="--c:#F9F5DB"></i><i class="ksc-sw" style="--c:#DBF9E5"></i><i class="ksc-sw" style="--c:#DBE1F9"></i><i class="ksc-sw" style="--c:#F9DBF7"></i>
+        <p class="ksc-name"><b>Pale</b><span>페일</span></p><i class="ksc-sw" style="--c:#F2B0AE"></i><i class="ksc-sw" style="--c:#F2D2AE"></i><i class="ksc-sw" style="--c:#F2E9AE"></i><i class="ksc-sw" style="--c:#AEF2C5"></i><i class="ksc-sw" style="--c:#AEBBF2"></i><i class="ksc-sw" style="--c:#F2AEEC"></i>
+        <p class="ksc-name"><b>Light</b><span>라이트</span></p><i class="ksc-sw" style="--c:#E5817E"></i><i class="ksc-sw" style="--c:#E5B57E"></i><i class="ksc-sw" style="--c:#E5D77E"></i><i class="ksc-sw" style="--c:#7EE5A0"></i><i class="ksc-sw" style="--c:#7E92E5"></i><i class="ksc-sw" style="--c:#E57EDC"></i>
+        <p class="ksc-name"><b>Bright</b><span>브라이트</span></p><i class="ksc-sw" style="--c:#F7635D"></i><i class="ksc-sw" style="--c:#F7AF5D"></i><i class="ksc-sw" style="--c:#F7E25D"></i><i class="ksc-sw" style="--c:#5DF791"></i><i class="ksc-sw" style="--c:#5D7CF7"></i><i class="ksc-sw" style="--c:#F75DEA"></i>
+        <p class="ksc-name"><b>Vivid</b><span>비비드</span></p><i class="ksc-sw" style="--c:#EA1E17"></i><i class="ksc-sw" style="--c:#EA8817"></i><i class="ksc-sw" style="--c:#EACE17"></i><i class="ksc-sw" style="--c:#17EA5D"></i><i class="ksc-sw" style="--c:#1741EA"></i><i class="ksc-sw" style="--c:#EA17D9"></i>
+        <p class="ksc-name"><b>Light Grayish</b><span>라이트그레이시</span></p><i class="ksc-sw" style="--c:#C69C9B"></i><i class="ksc-sw" style="--c:#C6B29B"></i><i class="ksc-sw" style="--c:#C6C19B"></i><i class="ksc-sw" style="--c:#9BC6A9"></i><i class="ksc-sw" style="--c:#9BA3C6"></i><i class="ksc-sw" style="--c:#C69BC3"></i>
+        <p class="ksc-name"><b>Soft</b><span>소프트</span></p><i class="ksc-sw" style="--c:#CC7370"></i><i class="ksc-sw" style="--c:#CCA170"></i><i class="ksc-sw" style="--c:#CCBF70"></i><i class="ksc-sw" style="--c:#70CC8E"></i><i class="ksc-sw" style="--c:#7082CC"></i><i class="ksc-sw" style="--c:#CC70C4"></i>
+        <p class="ksc-name"><b>Dull</b><span>덜</span></p><i class="ksc-sw" style="--c:#A87270"></i><i class="ksc-sw" style="--c:#A88E70"></i><i class="ksc-sw" style="--c:#A8A070"></i><i class="ksc-sw" style="--c:#70A883"></i><i class="ksc-sw" style="--c:#707BA8"></i><i class="ksc-sw" style="--c:#A870A3"></i>
+        <p class="ksc-name"><b>Strong</b><span>스트롱</span></p><i class="ksc-sw" style="--c:#B72924"></i><i class="ksc-sw" style="--c:#B77324"></i><i class="ksc-sw" style="--c:#B7A424"></i><i class="ksc-sw" style="--c:#24B755"></i><i class="ksc-sw" style="--c:#2442B7"></i><i class="ksc-sw" style="--c:#B724AB"></i>
+        <p class="ksc-name"><b>Deep</b><span>딥</span></p><i class="ksc-sw" style="--c:#84130F"></i><i class="ksc-sw" style="--c:#844E0F"></i><i class="ksc-sw" style="--c:#84750F"></i><i class="ksc-sw" style="--c:#0F8436"></i><i class="ksc-sw" style="--c:#0F2784"></i><i class="ksc-sw" style="--c:#840F7A"></i>
+        <p class="ksc-name"><b>Dark</b><span>다크</span></p><i class="ksc-sw" style="--c:#703432"></i><i class="ksc-sw" style="--c:#705332"></i><i class="ksc-sw" style="--c:#706732"></i><i class="ksc-sw" style="--c:#327047"></i><i class="ksc-sw" style="--c:#323E70"></i><i class="ksc-sw" style="--c:#70326B"></i>
+        <p class="ksc-name"><b>Dark Grayish</b><span>다크그레이시</span></p><i class="ksc-sw" style="--c:#5B4242"></i><i class="ksc-sw" style="--c:#5B4F42"></i><i class="ksc-sw" style="--c:#5B5842"></i><i class="ksc-sw" style="--c:#425B4A"></i><i class="ksc-sw" style="--c:#42475B"></i><i class="ksc-sw" style="--c:#5B4259"></i>
     </div>
   </div>
 </div></section>
