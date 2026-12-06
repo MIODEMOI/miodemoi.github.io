@@ -103,18 +103,18 @@ strong{font-weight:700;color:var(--ink)}
 .hero-fig{position:relative;width:100%;max-width:584px;margin:0 auto;align-self:center}
 .hero-plate{position:relative;aspect-ratio:5/4;background:linear-gradient(180deg,#B7D3E2 0%,#BCD4E0 30%,#D6D6CE 56%,#E9DFCD 72%,#EFE2CE 80%);overflow:hidden;container-type:inline-size;isolation:isolate}
 .plate-sky{display:none}
-.plate-cut{position:absolute;bottom:18%;right:1.6%;z-index:2;height:82%;width:auto;-webkit-mask-image:linear-gradient(180deg,#000 90%,rgba(0,0,0,.55) 95.5%,rgba(0,0,0,0) 100%);mask-image:linear-gradient(180deg,#000 90%,rgba(0,0,0,.55) 95.5%,rgba(0,0,0,0) 100%)}
-.plate-mark{position:absolute;left:6%;right:6%;bottom:9%;z-index:1;margin:0;font-family:var(--mark);font-weight:900;font-size:13.4cqw;line-height:.8;letter-spacing:-.03em;text-transform:uppercase;color:var(--ink);white-space:nowrap}
+.plate-cut{position:absolute;bottom:20.5%;right:1.6%;z-index:2;height:79.5%;width:auto;-webkit-mask-image:linear-gradient(180deg,#000 0 97%,rgba(0,0,0,.5) 99.3%,rgba(0,0,0,0) 100%);mask-image:linear-gradient(180deg,#000 0 97%,rgba(0,0,0,.5) 99.3%,rgba(0,0,0,0) 100%)}
+.plate-mark{position:absolute;left:6%;right:6%;bottom:9%;z-index:3;margin:0;font-family:var(--mark);font-weight:900;font-size:13.4cqw;line-height:.8;letter-spacing:-.03em;text-transform:uppercase;color:var(--ink);white-space:nowrap}
 .plate-cap{position:absolute;left:6.4%;bottom:3.2%;z-index:3;margin:0;font-size:8.4px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:rgba(20,20,19,.5)}
 .plate-tag{position:absolute;left:5.6%;top:5.6%;z-index:3;font-size:9.2px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:rgba(20,20,19,.55)}
 .hero-fig figcaption{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-size:10px;letter-spacing:var(--ls-label);text-transform:uppercase;color:#9A968E}
 
 /* ---------- stats ---------- */
 .stats{border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
-.stats-grid{display:grid;grid-template-columns:repeat(3,1fr)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr)}
 .stats-grid>div{padding:clamp(22px,2.6vw,34px) clamp(12px,1.8vw,28px);border-left:1px solid var(--line)}
-.stats-grid>div:nth-child(3n+1){border-left:0;padding-left:0}
-.stats-grid>div:nth-child(n+4){border-top:1px solid var(--line)}
+.stats-grid>div:nth-child(4n+1){border-left:0;padding-left:0}
+.stats-grid>div:nth-child(n+5){border-top:1px solid var(--line)}
 .stats-grid dt{font-size:clamp(32px,3.8vw,52px);line-height:1;color:var(--ink);letter-spacing:-.01em}
 .stats-grid dt .u{font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:.06em;margin-left:5px;color:var(--muted);vertical-align:3px}
 .stats-grid dd{margin-top:10px;font-size:12px;line-height:1.6;color:var(--muted)}
@@ -428,6 +428,11 @@ footer .f-tel{border-bottom:1px solid #CFCEC9;color:var(--ink-2)}
   .hero-grid{grid-template-columns:1fr;gap:clamp(22px,3.4vw,32px)}
   .hero-fig{max-width:420px;margin:0 auto}
   .hero-fig figcaption{flex-direction:column;align-items:center;gap:5px}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .stats-grid>div,.stats-grid>div:nth-child(4n+1){padding:22px 16px 22px 0;border-left:0}
+  .stats-grid>div:nth-child(even){border-left:1px solid var(--line);padding-left:18px}
+  .stats-grid>div:nth-child(n+3){border-top:1px solid var(--line)}
+  .stats-grid>div:nth-child(-n+2){border-top:0}
 }
 @media (max-width:720px){
   .top{position:static}
@@ -439,7 +444,7 @@ footer .f-tel{border-bottom:1px solid #CFCEC9;color:var(--ink-2)}
   .hero-fig{width:auto;max-width:none;margin:0 calc(-1 * var(--gutter))}
   .hero-fig figcaption{padding:0 var(--gutter);font-size:9px}
   .stats-grid{grid-template-columns:1fr 1fr}
-  .stats-grid>div,.stats-grid>div:nth-child(3n+1){padding:20px 14px 20px 0;border-left:0}
+  .stats-grid>div,.stats-grid>div:nth-child(4n+1){padding:20px 14px 20px 0;border-left:0}
   .stats-grid>div:nth-child(even){border-left:1px solid var(--line);padding-left:16px}
   .stats-grid>div:nth-child(n+3){border-top:1px solid var(--line)}
   .stats-grid>div:nth-child(-n+2){border-top:0}
@@ -550,11 +555,9 @@ sessionStorage.setItem(K,JSON.stringify({utm_source:c(u.get('utm_source')),utm_m
 
 <section class="stats"><div class="wrap"><dl class="stats-grid">
   <div><dt class="serif num">18<span class="u">년</span></dt><dd>VMD · 하이엔드 스타일링 경력</dd></div>
-  <div><dt class="serif num">3<span class="u">년</span></dt><dd>고객님들을 부산에서 만난 시간</dd></div>
-  <div><dt class="serif num">2,500<span class="u">+</span></dt><dd>부산에서 만난 고객</dd></div>
-  <div><dt class="serif num">1:1</dt><dd>프라이빗 단독 진행</dd></div>
-  <div><dt class="serif num">3<span class="u">팀</span></dt><dd>하루 예약하는 인원</dd></div>
-  <div><dt class="serif num">5<span class="u">곳</span></dt><dd>만날 수 있는 예약 플랫폼</dd></div>
+  <div><dt class="serif num">3<span class="u">년</span></dt><dd>해외 커리어로 연 미오드모이</dd></div>
+  <div><dt class="serif num">2,500<span class="u">+</span></dt><dd>스튜디오를 다녀간 고객</dd></div>
+  <div><dt class="serif num">1:1</dt><dd>하루 3팀 · 한 분께만 온전히</dd></div>
 </dl></div></section>
 
 <section id="about" class="sec"><div class="wrap">
