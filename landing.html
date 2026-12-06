@@ -47,6 +47,7 @@ window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{font-family:var(--sans);color:var(--ink);background:var(--paper);font-size:16px;line-height:1.7;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
 h1,h2,h3,p,li,dd,dt,figcaption,summary{text-wrap:pretty}
+.hero-line,.hero-lead,.body,.p-desc,.cap,.case-body,.prog-note,.p2-note,blockquote,.about-rule,.book-text p,.app-line,.faq p,.p-meta dd{text-wrap:balance}
 a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block;height:auto}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
@@ -61,6 +62,10 @@ img{max-width:100%;display:block;height:auto}
 .muted{color:var(--muted)}
 .label{font-size:10.5px;font-weight:500;letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--muted)}
 .cap{font-size:11px;line-height:1.6;color:var(--muted);letter-spacing:.01em}
+strong{font-weight:700;color:var(--ink)}
+.body strong,.p-desc strong,.case-body strong,.faq p strong,.book-text strong{font-weight:700;color:var(--ink)}
+.m-br{display:none}
+.d-br{display:block}
 .sec-index{display:flex;align-items:center;gap:10px;font-size:10.5px;font-weight:500;letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--muted)}
 .sec-index .idx{font-family:var(--serif);font-size:13px;font-weight:400;letter-spacing:.06em;color:var(--green)}
 .link{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--ink);border-bottom:1px solid #CFCEC9;padding-bottom:3px;transition:border-color .2s,color .2s}
@@ -96,19 +101,20 @@ img{max-width:100%;display:block;height:auto}
 .hero-cta{display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin-top:clamp(22px,2.8vw,32px)}
 .hero-fine{margin-top:16px;font-size:11.5px;letter-spacing:.01em;color:#9A968E}
 .hero-fig{position:relative;width:100%;max-width:584px;margin:0 auto;align-self:center}
-.hero-plate{position:relative;aspect-ratio:5/4;background:#EFE2CE;overflow:hidden;container-type:inline-size;isolation:isolate}
-.plate-sky{position:absolute;left:0;right:0;top:0;height:72%;background:var(--sky)}
-.plate-cut{position:absolute;bottom:28%;right:1.2%;z-index:2;height:72%;width:auto}
-.plate-mark{position:absolute;left:2.4%;bottom:13.4%;z-index:1;margin:0;font-family:var(--mark);font-weight:900;font-size:15.9cqw;line-height:.8;letter-spacing:-.045em;text-transform:uppercase;color:var(--ink);white-space:nowrap}
-.plate-cap{position:absolute;left:2.7%;bottom:4.6%;z-index:3;margin:0;font-size:8.4px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:rgba(20,20,19,.5)}
+.hero-plate{position:relative;aspect-ratio:5/4;background:linear-gradient(180deg,#B7D3E2 0%,#BCD4E0 30%,#D6D6CE 56%,#E9DFCD 72%,#EFE2CE 80%);overflow:hidden;container-type:inline-size;isolation:isolate}
+.plate-sky{display:none}
+.plate-cut{position:absolute;bottom:18%;right:1.6%;z-index:2;height:82%;width:auto;-webkit-mask-image:linear-gradient(180deg,#000 90%,rgba(0,0,0,.55) 95.5%,rgba(0,0,0,0) 100%);mask-image:linear-gradient(180deg,#000 90%,rgba(0,0,0,.55) 95.5%,rgba(0,0,0,0) 100%)}
+.plate-mark{position:absolute;left:6%;right:6%;bottom:9%;z-index:1;margin:0;font-family:var(--mark);font-weight:900;font-size:13.4cqw;line-height:.8;letter-spacing:-.03em;text-transform:uppercase;color:var(--ink);white-space:nowrap}
+.plate-cap{position:absolute;left:6.4%;bottom:3.2%;z-index:3;margin:0;font-size:8.4px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:rgba(20,20,19,.5)}
 .plate-tag{position:absolute;left:5.6%;top:5.6%;z-index:3;font-size:9.2px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:rgba(20,20,19,.55)}
 .hero-fig figcaption{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-size:10px;letter-spacing:var(--ls-label);text-transform:uppercase;color:#9A968E}
 
 /* ---------- stats ---------- */
 .stats{border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
-.stats-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr)}
 .stats-grid>div{padding:clamp(22px,2.6vw,34px) clamp(12px,1.8vw,28px);border-left:1px solid var(--line)}
-.stats-grid>div:first-child{border-left:0;padding-left:0}
+.stats-grid>div:nth-child(3n+1){border-left:0;padding-left:0}
+.stats-grid>div:nth-child(n+4){border-top:1px solid var(--line)}
 .stats-grid dt{font-size:clamp(32px,3.8vw,52px);line-height:1;color:var(--ink);letter-spacing:-.01em}
 .stats-grid dt .u{font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:.06em;margin-left:5px;color:var(--muted);vertical-align:3px}
 .stats-grid dd{margin-top:10px;font-size:12px;line-height:1.6;color:var(--muted)}
@@ -195,9 +201,9 @@ img{max-width:100%;display:block;height:auto}
 .color-media .drape img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 40%}
 
 /* programs */
-.prog{display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(22px,3vw,36px);border-top:1px solid var(--ink)}
-.p-col{padding:clamp(20px,2.2vw,28px) clamp(14px,1.7vw,24px) 0 0;display:flex;flex-direction:column}
-.p-col+.p-col{border-left:1px solid var(--line);padding-left:clamp(14px,1.7vw,24px)}
+.prog{display:grid;grid-template-columns:repeat(5,1fr);margin-top:clamp(22px,3vw,36px);border-top:1px solid var(--ink)}
+.p-col{padding:clamp(20px,2.2vw,28px) clamp(12px,1.4vw,20px) 0 0;display:flex;flex-direction:column}
+.p-col+.p-col{border-left:1px solid var(--line);padding-left:clamp(12px,1.4vw,20px)}
 .p-media{margin-bottom:18px;position:relative;overflow:hidden;background:var(--mist)}
 @media (min-width:1081px){
   .p-media{height:clamp(280px,23vw,320px)}
@@ -209,8 +215,10 @@ img{max-width:100%;display:block;height:auto}
 .p-media.swatch i{display:block;background:var(--c)}
 .p-no{font-size:9.5px;letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--muted)}
 .p-col h3{margin-top:7px}
-.p-desc{margin-top:9px;font-size:12.5px;line-height:1.72;color:var(--muted);min-height:10.4em}
+.p-desc{margin-top:9px;font-size:12.5px;line-height:1.72;color:var(--muted);min-height:8.6em}
 .p-desc .p-lead{display:block;margin-bottom:5px;font-weight:600;color:var(--ink);letter-spacing:-.01em}
+.p-desc strong{font-weight:700;color:var(--ink)}
+.p-extra{margin-top:6px;font-size:11px;line-height:1.6;color:#9A968E}
 .p-no b{font-family:var(--serif);font-weight:400;font-size:12.5px;letter-spacing:.02em;color:var(--coral);text-transform:none}
 .p-meta{margin-top:auto;border-top:1px solid var(--line-2)}
 .p-meta div{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line-2)}
@@ -221,6 +229,16 @@ img{max-width:100%;display:block;height:auto}
 .p-link span{color:var(--coral)}
 .prog-note{margin-top:clamp(22px,2.8vw,32px);padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);line-height:1.8}
 .prog-note a{border-bottom:1px solid #CFCEC9;color:var(--ink)}
+/* No.2 실제 자료 */
+.p2{margin-top:clamp(26px,3.2vw,40px);padding-top:clamp(16px,2vw,22px);border-top:1px solid var(--line)}
+.p2-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px 18px;flex-wrap:wrap;margin-bottom:clamp(12px,1.6vw,18px)}
+.p2-head .label{color:var(--green)}
+.p2-note{font-size:11.5px;line-height:1.7;color:var(--muted);max-width:min(38em,100%);letter-spacing:-.005em}
+.p2-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.3vw,18px)}
+.p2-grid figure{margin:0;min-width:0}
+.p2-grid img{width:100%;aspect-ratio:3/5;object-fit:cover;object-position:50% 0;border:1px solid var(--line);background:#F6F3EE}
+.p2-grid figcaption{margin-top:8px;font-size:10.5px;line-height:1.5;color:var(--muted);letter-spacing:.005em}
+.p2-grid figcaption b{display:block;font-size:11.5px;font-weight:600;color:var(--ink);margin-bottom:1px;letter-spacing:-.01em}
 
 /* before & after */
 .looks-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.2vw,30px)}
@@ -387,9 +405,12 @@ footer .f-tel{border-bottom:1px solid #CFCEC9;color:var(--ink-2)}
   .about-media{max-width:620px}
   .color-media{max-width:600px;width:100%}
   .prog{grid-template-columns:1fr 1fr}
-  .p-col{padding:24px 22px 24px 0}
-  .p-col:nth-child(3){border-left:0;padding-left:0;border-top:1px solid var(--line);margin-top:24px}
-  .p-col:nth-child(4){border-top:1px solid var(--line);margin-top:24px}
+  .p-col{padding:24px 22px 24px 0;border-top:0;margin-top:0;padding-top:24px}
+  .p-col:nth-child(2n+1){border-left:0;padding-left:0}
+  .p-col:nth-child(2n){border-left:1px solid var(--line);padding-left:22px}
+  .p-col:nth-child(n+3){border-top:1px solid var(--line);margin-top:24px}
+  .p-col:nth-child(5){grid-column:1/-1;border-left:0;padding-left:0}
+  .p-col:nth-child(5) .p-media img{aspect-ratio:16/9;object-position:50% 40%}
   .p-desc{min-height:7em}
   .benefit-in{grid-template-columns:1fr;gap:24px}
   .rates{justify-content:flex-start}
@@ -418,16 +439,26 @@ footer .f-tel{border-bottom:1px solid #CFCEC9;color:var(--ink-2)}
   .hero-fig{width:auto;max-width:none;margin:0 calc(-1 * var(--gutter))}
   .hero-fig figcaption{padding:0 var(--gutter);font-size:9px}
   .stats-grid{grid-template-columns:1fr 1fr}
-  .stats-grid>div{padding:20px 14px 20px 0;border-left:0}
+  .stats-grid>div,.stats-grid>div:nth-child(3n+1){padding:20px 14px 20px 0;border-left:0}
   .stats-grid>div:nth-child(even){border-left:1px solid var(--line);padding-left:16px}
   .stats-grid>div:nth-child(n+3){border-top:1px solid var(--line)}
+  .stats-grid>div:nth-child(-n+2){border-top:0}
   .prog{grid-template-columns:1fr}
+  .sec-head{flex-direction:column;align-items:flex-start;gap:14px}
+  .sec-head .cap{max-width:none!important}
   .p-col,.p-col+.p-col{border-left:0;padding:22px 0 0}
-  .p-col+.p-col{border-top:1px solid var(--line);margin-top:22px}
+  .p-col:nth-child(n+2){border-top:1px solid var(--line);margin-top:22px;padding-top:22px}
+  .p-col:nth-child(5){grid-column:auto}
+  .p-col:nth-child(5) .p-media img{aspect-ratio:4/5;object-position:50% 30%}
   .p-media{margin-bottom:14px}
   .p-media img,.p-media.swatch{aspect-ratio:4/3}
   .p-media.keep45 img{aspect-ratio:4/5}
   .p-desc{min-height:0}
+  .p2-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .p2-grid figcaption{font-size:10px}
+  .p2-grid figcaption b{font-size:11px}
+  .m-br{display:block}
+  .d-br{display:none}
   .ksc-grid{grid-template-columns:98px repeat(6,minmax(0,1fr));row-gap:4px}
   .ksc-name{padding:5px 9px 5px 0}
   .ksc-name b{font-size:9.5px;letter-spacing:.02em}
@@ -496,8 +527,8 @@ sessionStorage.setItem(K,JSON.stringify({utm_source:c(u.get('utm_source')),utm_m
   <h1 class="wordmark">MIO DE MOI</h1>
   <div class="hero-grid">
     <div class="hero-copy">
-      <p class="hero-line">나에 대한 기준, 취향을 알게 되면<br>트렌드에 휘둘릴 일이 없어요.</p>
-      <p class="hero-lead">체형 · 얼굴형 · 퍼스널컬러를 활용한 메이크업까지<br>한 번에 분석합니다.<br>해외 하이엔드 브랜드까지 폭넓은 패션 현장에서<br>스타일링 디렉팅해 온 대표가, AI가 아닌 ‘직접’ 분석합니다.</p>
+      <p class="hero-line">나에 대한 기준, 취향을 알게 되면 <br class="d-br"><strong>트렌드에 휘둘릴 일이 없어요.</strong></p>
+      <p class="hero-lead">체형 · 얼굴형 · 퍼스널컬러를 활용한 메이크업까지 한 번에 분석합니다. 해외 하이엔드 브랜드에서 스타일링을 디렉팅해 온 대표가 <strong>AI가 아닌 ‘직접’</strong> 봅니다.</p>
       <div class="hero-cta">
         <a class="btn" href="bodycheck.html">무료 체형 확인하기 <span class="ar">→</span></a>
         <a class="btn-line" href="https://m.booking.naver.com/booking/13/bizes/1050893">네이버 예약 <span class="ar">↗</span></a>
@@ -519,9 +550,11 @@ sessionStorage.setItem(K,JSON.stringify({utm_source:c(u.get('utm_source')),utm_m
 
 <section class="stats"><div class="wrap"><dl class="stats-grid">
   <div><dt class="serif num">18<span class="u">년</span></dt><dd>VMD · 하이엔드 스타일링 경력</dd></div>
-  <div><dt class="serif num">3<span class="u">년</span></dt><dd>부산 동래 스튜디오 운영</dd></div>
-  <div><dt class="serif num">1:1</dt><dd>프라이빗 단독 진단</dd></div>
+  <div><dt class="serif num">3<span class="u">년</span></dt><dd>고객님들을 부산에서 만난 시간</dd></div>
+  <div><dt class="serif num">3,000<span class="u">+</span></dt><dd>부산에서 만난 고객</dd></div>
+  <div><dt class="serif num">1:1</dt><dd>프라이빗 단독 진행</dd></div>
   <div><dt class="serif num">3<span class="u">팀</span></dt><dd>하루 예약하는 인원</dd></div>
+  <div><dt class="serif num">5<span class="u">곳</span></dt><dd>만날 수 있는 예약 플랫폼</dd></div>
 </dl></div></section>
 
 <section id="about" class="sec"><div class="wrap">
@@ -529,10 +562,10 @@ sessionStorage.setItem(K,JSON.stringify({utm_source:c(u.get('utm_source')),utm_m
   <div class="about-copy">
     <p class="sec-index"><span class="idx">1</span>About Chloe</p>
     <h2 class="h2">18년 동안 패션 현장에서<br>사람과 옷을 직접 마주해 왔습니다.</h2>
-    <p class="body">하이엔드 컨템포러리 브랜드 해외지사에서 VMD 실장을 지냈습니다. 매장과 화보 현장에서 옷이 어떻게 몸에 얹히고, 어디서 어색해지는지를 눈으로 익혀 온 시간입니다.</p>
-    <p class="body">그래서 진단의 언어도 현장에서 왔습니다. 컬러 · 얼굴형 · 체형을 따로 떼어 보지 않고, 하나의 기준으로 이어갑니다.</p>
-    <p class="body">분석에서 끝나지 않습니다. 옷장에 있는 옷, 출근룩, 그리고 다음에 살 옷까지 이어서 정리합니다.</p>
-    <p class="about-rule">단순한 기계적 진단을 넘어,<br>옷장 진단부터 전문가가 TPO에 맞는 스타일링 북까지.</p>
+    <p class="body">하이엔드 컨템포러리 브랜드 해외지사에서 <strong>VMD 실장</strong>을 지냈습니다. 매장과 화보 현장에서 옷이 어떻게 몸에 얹히고, 어디서 어색해지는지를 눈으로 익혀 온 시간입니다.</p>
+    <p class="body">그래서 <strong>진단의 언어도 현장에서 왔습니다.</strong> 컬러 · 얼굴형 · 체형을 따로 떼어 보지 않고, 하나의 기준으로 이어갑니다.</p>
+    <p class="body">분석에서 끝나지 않습니다. <strong>옷장에 있는 옷, 출근룩, 그리고 다음에 살 옷</strong>까지 이어서 정리합니다.</p>
+    <p class="about-rule">단순한 기계적 진단을 넘어,<br>옷장 진단부터 전문가가 <strong>TPO에 맞는 스타일링 북</strong>까지.</p>
     <div class="press">
       <div class="press-head"><span class="pl"><i></i>Press &amp; Feature</span><span class="pn">2</span></div>
       <div class="press-grid">
@@ -563,10 +596,10 @@ sessionStorage.setItem(K,JSON.stringify({utm_source:c(u.get('utm_source')),utm_m
     <div class="book-copy">
       <div class="book-text">
         <p class="label">Styling Book — 실제 제공본</p>
-        <p class="body">퍼스널쇼퍼는 <b>체형분석과 함께</b> 구입하실 때 이용할 수 있습니다.</p>
-        <p class="body"><b>1회 이용 시</b> — 개인링크 웹앱을 드립니다. TPO와 기온에 맞게 오늘 뭐 입을지, 앱만 보면 바로 고를 수 있습니다. 다만 1회씩 따로 구입하시면 이전 아이템과 이어지는 누적 스타일링 관리는 어렵습니다.</p>
-        <p class="body app"><b>3회 이상 한 번에 결제 시</b> — 스타일링북을 드립니다. 옷장 진단·TPO별 코디·쇼핑 리스트를 담고, 기존 쇼핑 아이템까지 함께 스타일링 관리해 중복된 아이템 구입을 막아드립니다. 이후에는 1회씩 따로 구입하셔도 계속 관리해 드립니다.</p>
-        <p class="body">한 번에 많은 회차를 구입하실수록 할인율이 높아집니다.</p>
+        <p class="body">퍼스널쇼퍼는 <strong>체형분석과 함께</strong> 구입하실 때 이용할 수 있습니다.</p>
+        <p class="body"><strong>1회 이용 시</strong> — 개인링크 웹앱을 드립니다. TPO와 기온에 맞게 오늘 뭐 입을지, 앱만 보면 바로 고를 수 있습니다. 다만 1회씩 따로 구입하시면 <strong>이전 아이템과 이어지는 누적 스타일링 관리</strong>는 어렵습니다.</p>
+        <p class="body app"><strong>3회 이상 한 번에 결제 시</strong> — 스타일링북을 드립니다. 옷장 진단·TPO별 코디·쇼핑 리스트를 담고, 기존 쇼핑 아이템까지 함께 스타일링 관리해 <strong>중복된 아이템 구입을 막아드립니다.</strong> 이후에는 1회씩 따로 구입하셔도 계속 관리해 드립니다.</p>
+        <p class="body">한 번에 많은 회차를 구입하실수록 <strong>할인율이 높아집니다.</strong></p>
         <p class="cap">실제 고객님께 보내드린 결과물입니다. 이름과 개인정보는 가렸습니다.</p>
       </div>
       <figure class="book-cover"><figcaption>Cover</figcaption><img src="assets/landing/stylebook-cover.jpg" alt="퍼스널쇼퍼 스타일링북 표지 — 고객 이름 가림" width="760" height="1074" loading="lazy"></figure>
@@ -604,7 +637,7 @@ sessionStorage.setItem(K,JSON.stringify({utm_source:c(u.get('utm_source')),utm_m
 
   <div class="color-grid">
     <div class="color-copy">
-      <p class="body">피부 · 눈 · 머리색에서 출발한 컬러의 기준과, 골격 · 비율에서 나온 실루엣의 기준을 함께 세웁니다. 기준이 서면 어떤 옷을 입어도 덜 흔들립니다.</p>
+      <p class="body">피부 · 눈 · 머리색에서 출발한 <strong>컬러의 기준</strong>과, 골격 · 비율에서 나온 <strong>실루엣의 기준</strong>을 함께 세웁니다. 기준이 서면 어떤 옷을 입어도 덜 흔들립니다.</p>
       <ul class="fit3">
         <li><b>실루엣</b><p>어깨선과 허리 위치, 기장이 어디서 어색해지는지 짚습니다.</p></li>
         <li><b>네크라인</b><p>얼굴형과 목 길이에 맞는 네크라인을 제시합니다.</p></li>
@@ -622,7 +655,8 @@ sessionStorage.setItem(K,JSON.stringify({utm_source:c(u.get('utm_source')),utm_m
   <div class="ksc">
     <div class="ksc-head">
       <p class="label">KS 색체계 — 12 Tones</p>
-      <p class="cap">단순히 ‘어울린다·아니다’가 아닙니다. 좋아하는 컬러가 워스트 컬러일 때 어떻게 활용할지 대비감과 얼굴의 선까지 함께 파악합니다.<br>좋아하지도 않는 컬러를 베스트라며 “단순히 흰색과 같이 쓰세요” 같은 말은 하지 않습니다.</p>
+      <p class="cap">단순히 ‘어울린다·아니다’가 아닙니다. 좋아하는 컬러가 <strong>워스트 컬러일 때 어떻게 활용할지</strong>, 대비감과 얼굴의 선까지 함께 봅니다.</p>
+      <p class="cap">좋아하지도 않는 컬러를 베스트라며 “단순히 흰색과 같이 쓰세요” 같은 말은 하지 않습니다.</p>
     </div>
     <div class="ksc-grid" aria-label="KS 색체계 12톤 색상표">
         <span class="ksc-hue"></span><span class="ksc-hue">R</span><span class="ksc-hue">YR</span><span class="ksc-hue">Y</span><span class="ksc-hue">G</span><span class="ksc-hue">B</span><span class="ksc-hue">P</span>
@@ -646,7 +680,7 @@ sessionStorage.setItem(K,JSON.stringify({utm_source:c(u.get('utm_source')),utm_m
   <div class="sec-head">
     <div>
       <p class="sec-index"><span class="idx">3</span>Programs</p>
-      <h2 class="h2">네 가지 프로그램,<br>모두 예약자 본인 1:1 대면입니다.</h2>
+      <h2 class="h2">다섯 가지 프로그램,<br>모두 예약자 본인 1:1 대면입니다.</h2>
     </div>
     <a class="link" href="guide.html">이용가이드 전체 보기 <span class="ar">→</span></a>
   </div>
@@ -656,7 +690,7 @@ sessionStorage.setItem(K,JSON.stringify({utm_source:c(u.get('utm_source')),utm_m
       <div class="p-media keep45"><img src="assets/landing/p01-color.jpg" alt="퍼스널컬러 드레이핑으로 얼굴에 색을 대보는 수업 장면" width="800" height="1000" loading="lazy"></div>
       <p class="p-no"><b>No.1</b> / Personal Color</p>
       <h3 class="h3">퍼스널컬러</h3>
-      <p class="p-desc">컬러 공부를 안 해본 사람은 모르는, 나에게 잘 맞는 컬러를 쉽게 찾는 미오드모이만의 팁을 드립니다.</p>
+      <p class="p-desc">컬러 공부를 안 해본 사람은 모르는, 나에게 잘 맞는 컬러를 쉽게 찾는 <strong>미오드모이만의 팁</strong>을 드립니다.</p>
       <dl class="p-meta">
         <div><dt>소요</dt><dd>50분</dd></div>
         <div><dt>가격</dt><dd><b>70,000</b>원</dd></div>
@@ -668,9 +702,9 @@ sessionStorage.setItem(K,JSON.stringify({utm_source:c(u.get('utm_source')),utm_m
       <div class="p-media"><img src="assets/landing/measure.jpg" alt="스튜디오에서 줄자로 허리둘레를 실측하는 모습" width="1106" height="830" loading="lazy" style="object-position:52% 50%"></div>
       <p class="p-no"><b>No.2</b> / Body &amp; Face</p>
       <h3 class="h3">체형 · 얼굴형 분석</h3>
-      <p class="p-desc"><b class="p-lead">내 몸을, 숫자와 육안으로 짚습니다.</b>육안으로 본 체형과 숫자로 본 체형이 다른 이유를 짚어드리고, 장점을 부각하고 단점도 완벽히 커버하는 스타일링을 제시합니다.<br>부산 외 지역은 미오드모이의 비대면 체형분석 키트로 비대면으로도 진행합니다.</p>
+      <p class="p-desc"><b class="p-lead">내 몸을, 숫자와 육안으로 짚습니다.</b>육안으로 본 체형과 숫자로 본 체형이 다른 이유를 짚고, 장점은 살리고 단점은 <strong>커버하는 스타일링</strong>을 제시합니다.<br class="d-br">부산 외 지역은 미오드모이 키트로 <strong>비대면</strong> 진행도 됩니다.</p>
       <dl class="p-meta">
-        <div><dt>대면</dt><dd>퍼스널컬러와 함께 <b>150,000</b>원</dd></div>
+        <div><dt>대면</dt><dd>컬러와 함께 <b>150,000</b>원</dd></div>
         <div><dt>비대면</dt><dd><b>120,000</b>원</dd></div>
       </dl>
       <a class="p-link" href="bodycheck.html">무료로 먼저 확인 <span>→</span></a>
@@ -680,7 +714,7 @@ sessionStorage.setItem(K,JSON.stringify({utm_source:c(u.get('utm_source')),utm_m
       <div class="p-media keep45"><img src="assets/landing/makeup-chart.jpg" alt="눈썹부터 립까지 번호로 표시된 얼굴 메이크업 도안" width="1500" height="1876" loading="lazy"></div>
       <p class="p-no"><b>No.3</b> / Makeup Class</p>
       <h3 class="h3">메이크업 클래스</h3>
-      <p class="p-desc">내 얼굴형과 이목구비 비율에 맞는 순서를 손에 익히는 1:1 클래스입니다. 수업 후에는 본인 얼굴형에 맞춘 번호별 메이크업 도안과 애프터 자료를 함께 드립니다. 모든 클래스에 퍼스널컬러 진단이 포함됩니다.</p>
+      <p class="p-desc">내 얼굴형과 이목구비 비율에 맞는 순서를 손에 익히는 1:1 클래스입니다. 수업 후 <strong>번호별 메이크업 도안</strong>과 애프터 자료를 드리고, 모든 클래스에 <strong>퍼스널컬러 진단</strong>이 포함됩니다.</p>
       <dl class="p-meta">
         <div><dt>원데이</dt><dd>2시간 <b>150,000</b>원</dd></div>
         <div><dt>투데이</dt><dd><b>270,000</b>원</dd></div>
@@ -689,10 +723,22 @@ sessionStorage.setItem(K,JSON.stringify({utm_source:c(u.get('utm_source')),utm_m
     </article>
 
     <article class="p-col">
+      <div class="p-media keep45"><img src="assets/landing/studio-work.jpg" alt="스튜디오에서 옷장과 코디를 함께 정리하는 상담 장면" width="800" height="1130" loading="lazy" style="object-position:50% 38%"></div>
+      <p class="p-no"><b>No.4</b> / Styling Consulting</p>
+      <h3 class="h3">패션스타일링</h3>
+      <p class="p-desc">컬러 · 얼굴형 · 체형 분석을 바탕으로 <strong>코디법과 옷장 점검</strong>을 2~3시간에 걸쳐 정리합니다. 어울리는 브랜드와 아이템을 <strong>가이드북 링크</strong>로 남겨 드립니다.</p>
+      <dl class="p-meta">
+        <div><dt>소요</dt><dd>2~3시간</dd></div>
+        <div><dt>가격</dt><dd><b>280,000</b>원</dd></div>
+      </dl>
+      <a class="p-link" href="https://m.booking.naver.com/booking/13/bizes/1050893">예약하기 <span>↗</span></a>
+    </article>
+
+    <article class="p-col">
       <div class="p-media keep45"><img src="assets/landing/p04-shopper.jpg" alt="매장 피팅룸에서 퍼스널쇼퍼로 핏을 확인하는 모습" width="800" height="1000" loading="lazy"></div>
-      <p class="p-no"><b>No.4</b> / Personal Shopper</p>
+      <p class="p-no"><b>No.5</b> / Personal Shopper</p>
       <h3 class="h3">퍼스널쇼퍼</h3>
-      <p class="p-desc">퍼스널쇼퍼는 체형분석과 함께 구입하실 때만 이용할 수 있습니다. 오프라인 1회는 2시간, 온라인 1회는 1시간이 차감되고, 여러 회차를 한 번에 구입하시면 할인됩니다.</p>
+      <p class="p-desc"><strong>체형분석과 함께</strong> 구입하실 때만 이용할 수 있습니다. 오프라인 1회는 2시간, 온라인 1회는 1시간이 차감되고, 여러 회차를 한 번에 구입하시면 <strong>할인</strong>됩니다.</p>
       <dl class="p-meta">
         <div><dt>기준</dt><dd>1시간 <b>120,000</b>원</dd></div>
         <div><dt>최소</dt><dd>2시간부터</dd></div>
@@ -701,7 +747,20 @@ sessionStorage.setItem(K,JSON.stringify({utm_source:c(u.get('utm_source')),utm_m
     </article>
 
   </div>
-  <p class="prog-note">그 밖에 패션스타일링 컨설팅(2~3시간, 280,000원)과 메이크업 + 체형분석 + 퍼스널쇼퍼 패키지도 있습니다. 구성과 순서는 <a href="guide.html">이용가이드</a>에서 한 번에 보실 수 있어요.</p>
+
+  <div class="p2">
+    <div class="p2-head">
+      <p class="label">No.2 — 실제 고객님 분석 자료</p>
+      <p class="p2-note">실제 고객님께 제공되는 분석 자료입니다. 개인정보와 세부 내용은 가렸습니다.</p>
+    </div>
+    <div class="p2-grid">
+      <figure><img src="assets/landing/body-report.jpg" alt="체형 분석 결과와 실측 수치, 분석 코멘트가 담긴 리포트 화면 — 내용은 블러 처리" width="780" height="1300" loading="lazy"><figcaption><b>체형분석 실제 자료</b>실측 수치와 육안 분석</figcaption></figure>
+      <figure><img src="assets/landing/body-ref.jpg" alt="추천 네크라인 레퍼런스 사진 카드가 담긴 리포트 화면 — 사진과 설명은 블러 처리" width="780" height="1300" loading="lazy"><figcaption><b>체형 레퍼런스</b>네크라인·핏 추천 컷</figcaption></figure>
+      <figure><img src="assets/landing/face-report.jpg" alt="얼굴 비율 분석 결과 화면 — 수치와 진단 문구는 블러 처리" width="780" height="1300" loading="lazy"><figcaption><b>얼굴형 분석 자료</b>상·중·하안부 비율</figcaption></figure>
+      <figure><img src="assets/landing/hair-ref.jpg" alt="추천 헤어스타일 사진 모음 화면 — 사진과 문구는 블러 처리" width="780" height="1300" loading="lazy"><figcaption><b>헤어스타일 추천</b>얼굴형에 맞춘 헤어 컷</figcaption></figure>
+    </div>
+  </div>
+  <p class="prog-note">그 밖에 <b>메이크업 + 체형분석 + 퍼스널쇼퍼 패키지</b>(504,000원 · 정가 570,000원)도 있습니다. 구성과 순서는 <a href="guide.html">이용가이드</a>에서 한 번에 보실 수 있어요.</p>
 </div></section>
 
 <section id="look" class="sec sec-tint"><div class="wrap">
@@ -763,7 +822,7 @@ sessionStorage.setItem(K,JSON.stringify({utm_source:c(u.get('utm_source')),utm_m
     <div class="case-lead-copy">
       <p class="case-top"><span class="no">Case 1</span><span>고객 A · 온라인 퍼스널쇼퍼 구매 후 착용 피드백</span></p>
       <h3>허리가 슬림하고 힙 볼륨이 있는 경우, 단추 하나로 핏이 결정됩니다</h3>
-      <p class="case-body">아래 단추 하나를 열어 답답해 보이는 실루엣을 자연스럽게 해소했습니다.</p>
+      <p class="case-body"><strong>아래 단추 하나</strong>를 열어 답답해 보이는 실루엣을 자연스럽게 해소했습니다.</p>
       <div class="case-chat">
         <p><span class="who">Chloe</span>단추 푸니까 허리 더 가늘어 보이죠?</p>
         <p class="you"><span class="who">고객 A</span>헉 진짜네 ㅋㅋㅋ 아니 진짜 너무 신기해요</p>
@@ -779,7 +838,7 @@ sessionStorage.setItem(K,JSON.stringify({utm_source:c(u.get('utm_source')),utm_m
       <div class="case-copy">
         <p class="case-top"><span class="no">Case 2</span><span>고객 B · 온라인 퍼스널쇼퍼</span></p>
         <h3>퍼스널컬러엔 창백해 보이는 블랙도 소화되는 세 가지 조건</h3>
-        <p class="case-body">넥라인과 얼굴의 거리 · 쇄골 노출 · 스킨&nbsp;톤 반사. 이 세 가지를 맞추면, 퍼스널컬러에 맞지 않는 컬러도 얼굴을 해치지 않습니다.</p>
+        <p class="case-body">넥라인과 얼굴의 거리 · 쇄골 노출 · 스킨&nbsp;톤 반사. 이 <strong>세 가지를 맞추면</strong>, 퍼스널컬러에 맞지 않는 컬러도 얼굴을 해치지 않습니다.</p>
       </div>
     </article>
 
@@ -790,7 +849,7 @@ sessionStorage.setItem(K,JSON.stringify({utm_source:c(u.get('utm_source')),utm_m
       <div class="case-copy">
         <p class="case-top"><span class="no">Case 3</span><span>고객 A · 온라인 퍼스널쇼퍼</span></p>
         <h3>원피스 위에 청바지, 노란 선 아래 단추 하나만 열어도</h3>
-        <p class="case-body">입은 원피스를 스타일리시한 기준으로 피드백을 드립니다.</p>
+        <p class="case-body">입은 원피스를 <strong>스타일리시한 기준</strong>으로 피드백을 드립니다.</p>
       </div>
     </article>
   </div>
@@ -846,8 +905,8 @@ sessionStorage.setItem(K,JSON.stringify({utm_source:c(u.get('utm_source')),utm_m
   <div>
     <p class="sec-index"><span class="idx">7</span>Members Benefit</p>
     <h2 class="h2">한 번 이용하셨다면,<br>다음엔 조금 더 가볍게.</h2>
-    <p class="body">미오드모이 프로그램을 이용하신 뒤 다른 프로그램을 이어서 받으시면, 이용일을 기준으로 할인해 드립니다. 퍼스널쇼퍼는 할인 대상에서 제외됩니다.</p>
-    <p class="app-line"><b>For our clients —</b> 퍼스널쇼퍼는 체형분석과 함께 구입하실 때 이용할 수 있고, 모든 퍼스널쇼퍼 고객님께 옷장 코디 앱 ‘오늘 뭐 입지?’를 드립니다(1회 이용 포함). 처음에 3회 이상을 한 번에 결제하시면 스타일링북과 누적 스타일링 관리를 함께 드리고, 이후에는 1회씩 추가로 구입하셔도 이어서 관리해 드립니다. <a href="guide.html">앱 화면 보기</a></p>
+    <p class="body">미오드모이 프로그램을 이용하신 뒤 다른 프로그램을 이어서 받으시면, <strong>이용일을 기준으로</strong> 할인해 드립니다. 퍼스널쇼퍼는 할인 대상에서 제외됩니다.</p>
+    <p class="app-line"><b>For our clients —</b> 퍼스널쇼퍼는 <strong>체형분석과 함께</strong> 구입하실 때 이용할 수 있고, 모든 퍼스널쇼퍼 고객님께 옷장 코디 앱 ‘오늘 뭐 입지?’를 드립니다(<strong>1회 이용 포함</strong>). 처음에 <strong>3회 이상을 한 번에 결제</strong>하시면 스타일링북과 누적 스타일링 관리를 함께 드리고, 이후에는 1회씩 추가로 구입하셔도 이어서 관리해 드립니다. <a href="guide.html">앱 화면 보기</a></p>
   </div>
   <div class="rates">
     <div class="rate r1"><b class="num">20<em>%</em></b><span>1개월 이내</span></div>
@@ -862,13 +921,13 @@ sessionStorage.setItem(K,JSON.stringify({utm_source:c(u.get('utm_source')),utm_m
     <p class="body">더 자세한 안내는 <a href="guide.html">이용가이드</a>에 있습니다. 예약 전 준비물과 오시는 길은 <a href="visit.html">방문 전 확인</a>에서 먼저 보세요.</p>
   </div>
   <div class="faq">
-    <details><summary>부산에 비슷한 곳이 많은데, 뭐가 다른가요?</summary><p>해외에서 모델의 헤어부터 스타일링까지 오래 디렉팅해 온, 18년 패션 현장 경력의 대표가 AI 없이 직접 분석해요. 컬러 · 얼굴형(헤어·메이크업) · 체형(옷)을 한 번에 보는, 나무가 아닌 숲을 보는 컨설팅입니다.</p></details>
-    <details><summary>예약 시간은 어떻게 되나요?</summary><p>하루 3팀만 받습니다. 월~목은 10:00 · 14:00 · 19:00, 금~일은 11:00 · 15:00 · 19:00이에요. 지정 시간 외 예약은 문의하실 때 조율해 드립니다.</p></details>
-    <details><summary>퍼스널쇼퍼만 따로 이용할 수 있나요?</summary><p>아니요. 퍼스널쇼퍼는 체형분석과 함께 구입하실 때만 이용할 수 있습니다. 체형을 모른 채 쇼핑하면 결과가 완벽하지 않고, 나중에 혼자 쇼핑할 때 원래의 나로 돌아가기 쉬워요.</p></details>
-    <details><summary>부산 밖에 살아도 분석을 받을 수 있나요?</summary><p>네. 비대면 체형 · 얼굴형 분석(120,000원)으로 진행합니다. 줄자와 측정 가이드를 택배로 받아 측정값과 사진을 보내 주시면, 7~10일 뒤 결과 링크로 받아보실 수 있어요.</p></details>
-    <details><summary>메이크업 클래스에 퍼스널컬러 진단도 포함되나요?</summary><p>네. 원데이 · 투데이 · 남자 메이크업 클래스 모두 포함돼요. 투데이는 1일차 베이스, 2일차 실습과 피드백으로 진행합니다.</p></details>
-    <details><summary>이용하고 나서 다시 오면 할인이 되나요?</summary><p>네. 프로그램 이용 후 1개월 이내 다른 프로그램을 받으시면 20%, 1~3개월 이내에는 10% 할인됩니다. 퍼스널쇼퍼는 할인 대상에서 제외됩니다.</p></details>
-    <details><summary>예약과 결제는 어떻게 하나요?</summary><p>네이버 예약으로 받고, 프로그램은 전부 1:1 대면으로 진행합니다. 예약 시 결제하신 금액은 예약금이고, 차액은 현장에서 카드 · 동백전 · 계좌이체 · 카카오페이 · 삼성페이 · 애플페이로 결제하실 수 있어요.</p></details>
+    <details><summary>부산에 비슷한 곳이 많은데, 뭐가 다른가요?</summary><p>해외에서 모델의 헤어부터 스타일링까지 오래 디렉팅해 온, <strong>18년 패션 현장 경력</strong>의 대표가 <strong>AI 없이 직접</strong> 분석해요. 컬러 · 얼굴형(헤어·메이크업) · 체형(옷)을 한 번에 보는, 나무가 아닌 숲을 보는 컨설팅입니다.</p></details>
+    <details><summary>예약 시간은 어떻게 되나요?</summary><p><strong>하루 3팀만</strong> 받습니다. 월~목은 10:00 · 14:00 · 19:00, 금~일은 11:00 · 15:00 · 19:00이에요. 지정 시간 외 예약은 문의하실 때 조율해 드립니다.</p></details>
+    <details><summary>퍼스널쇼퍼만 따로 이용할 수 있나요?</summary><p>아니요. 퍼스널쇼퍼는 <strong>체형분석과 함께 구입하실 때만</strong> 이용할 수 있습니다. 체형을 모른 채 쇼핑하면 결과가 완벽하지 않고, 나중에 혼자 쇼핑할 때 원래의 나로 돌아가기 쉬워요.</p></details>
+    <details><summary>부산 밖에 살아도 분석을 받을 수 있나요?</summary><p>네. 비대면 체형 · 얼굴형 분석(<strong>120,000원</strong>)으로 진행합니다. 줄자와 측정 가이드를 택배로 받아 측정값과 사진을 보내 주시면, <strong>7~10일 뒤 결과 링크</strong>로 받아보실 수 있어요.</p></details>
+    <details><summary>메이크업 클래스에 퍼스널컬러 진단도 포함되나요?</summary><p>네. 원데이 · 투데이 · 남자 메이크업 클래스 <strong>모두 포함</strong>돼요. 투데이는 1일차 베이스, 2일차 실습과 피드백으로 진행합니다.</p></details>
+    <details><summary>이용하고 나서 다시 오면 할인이 되나요?</summary><p>네. 프로그램 이용 후 <strong>1개월 이내 20%</strong>, <strong>1~3개월 이내 10%</strong> 할인됩니다. 퍼스널쇼퍼는 할인 대상에서 제외됩니다.</p></details>
+    <details><summary>예약과 결제는 어떻게 하나요?</summary><p>네이버 예약으로 받고, 프로그램은 전부 <strong>1:1 대면</strong>으로 진행합니다. 예약 시 결제하신 금액은 <strong>예약금</strong>이고, 차액은 현장에서 카드 · 동백전 · 계좌이체 · 카카오페이 · 삼성페이 · 애플페이로 결제하실 수 있어요.</p></details>
   </div>
 </div></section>
 
@@ -883,7 +942,7 @@ sessionStorage.setItem(K,JSON.stringify({utm_source:c(u.get('utm_source')),utm_m
     <div>
       <p class="sec-index"><span class="idx">9</span>Reservation</p>
       <h2 class="h2">하루 3팀, 1:1 프라이빗.</h2>
-      <p class="body">오롯이 한 분께 집중하기 위해 하루 3팀만 예약받습니다. 앞뒤 타임에 지장이 없도록, 예상 시간보다 길어져도 추가 비용 없이 진행합니다.</p>
+      <p class="body">오롯이 한 분께 집중하기 위해 <strong>하루 3팀만</strong> 예약받습니다. 앞뒤 타임에 지장이 없도록, 예상 시간보다 길어져도 <strong>추가 비용 없이</strong> 진행합니다.</p>
       <dl class="slots">
         <div><dt>월 — 목</dt><dd>10:00<span class="sep">·</span>14:00<span class="sep">·</span>19:00</dd></div>
         <div><dt>금 — 일</dt><dd>11:00<span class="sep">·</span>15:00<span class="sep">·</span>19:00</dd></div>
@@ -975,7 +1034,7 @@ sessionStorage.setItem(K,JSON.stringify({utm_source:c(u.get('utm_source')),utm_m
   <p class="sec-index">Start here</p>
   <p class="final-en">From ordinary to unique,<br>your style defines you.</p>
   <h2>나를 찾는 여정을 시작하세요.</h2>
-  <p class="final-ko">줄자 하나면 1분, 무료 체형 확인으로 먼저 시작해 보세요.</p>
+  <p class="final-ko"><strong>줄자 하나면 1분</strong>, 무료 체형 확인으로 먼저 시작해 보세요.</p>
   <div class="cta">
     <a class="btn" href="bodycheck.html">무료 체형 확인하기 <span class="ar">→</span></a>
     <a class="btn-line" href="https://m.booking.naver.com/booking/13/bizes/1050893">네이버로 예약하기 <span class="ar">↗</span></a>
