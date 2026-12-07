@@ -95,7 +95,7 @@ function track(n){try{if(window.gtag)gtag('event',n)}catch(e){}}
 document.addEventListener('click',e=>{const t=e.target.closest('a,button');if(!t)return;
 const h=t.getAttribute('href')||'';
 if(t.id==='go')track('click_result');else if(t.id==='copy')track('click_copy');else if(t.id==='share')track('click_kakao_send');
-else if(h.includes('smartstore.naver.com'))track('click_pay');else if(h.includes('naver.me'))track('click_offline_booking');else if(h.includes('map.naver'))track('click_map');else if(h.includes('kakao'))track('click_kakao');else if(h.startsWith('tel:'))track('click_call');
+else if(h.includes('smartstore.naver.com'))track('click_pay');else if(h.includes('naver.me'))track('click_naver_booking');else if(h.includes('map.naver'))track('click_map');else if(h.includes('kakao'))track('click_kakao');else if(h.startsWith('tel:'))track('click_call');
 else if(h==='./'||h==='.'||h==='/'||h.endsWith('/index.html'))track('click_home');});
 </script>
 </body></html>

@@ -294,7 +294,7 @@ function track(n){try{if(window.gtag)gtag('event',n)}catch(e){}}
 document.addEventListener('click',e=>{const t=e.target.closest('a,button');if(!t)return;
 const h=t.getAttribute('href')||'';
 if(t.id==='go')track('click_result');else if(t.id==='copy')track('click_copy');else if(t.id==='jumpPay')track('click_jump_pay');else if(t.id==='share')track('click_kakao_send');
-else if(h.includes('smartstore.naver.com'))track('click_pay');else if(h.includes('naver.me'))track('click_offline_booking');});
+else if(h.includes('smartstore.naver.com'))track('click_pay');else if(h.includes('naver.me'))track('click_naver_booking');});
 </script>
 <script>
 // 스마트스토어 상품 링크가 생기면 아래 따옴표 안에 붙여 넣으세요.

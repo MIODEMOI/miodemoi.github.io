@@ -1116,4 +1116,24 @@ sessionStorage.setItem(K,JSON.stringify({utm_source:c(u.get('utm_source')),utm_m
   upd();
 })();
 </script>
+<script>
+/* GA4 클릭 이벤트: 예약·전화·문의 버튼 (2026-12-07) */
+(function(){
+  function send(n){try{if(window.gtag)gtag('event',n);}catch(e){}}
+  document.addEventListener('click',function(e){
+    var t=e.target,a=t&&t.closest?t.closest('a'):null;
+    if(!a)return;
+    var h=a.getAttribute('href')||'';
+    if(!h)return;
+    if(h.charAt(0)==='#'){if(h==='#book')send('click_book');return;}
+    if(h.indexOf('tel:')===0){send('click_call');return;}
+    if(h.indexOf('booking.naver.com')>-1||h.indexOf('naver.me')>-1){send('click_naver_booking');return;}
+    if(h.indexOf('cal.com')>-1){send('click_cal_booking');return;}
+    if(h.indexOf('kakao.com')>-1){send('click_kakao');return;}
+    if(h.indexOf('instagram.com')>-1){send('click_instagram');return;}
+    if(h.indexOf('smartstore.naver.com')>-1){send('click_pay');return;}
+    if(h.indexOf('map.naver.com')>-1){send('click_map');}
+  },true);
+})();
+</script>
 </body></html>
