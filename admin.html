@@ -761,7 +761,7 @@ async function mkFill(auto){
   const m=await masterFind(S.values['퍼스널컬러 메인'],sex());
   if(!m)return false;
   let replace=!S.products.length;
-  if(S.products.length&&!auto)replace=!confirm('지금 있는 제품 '+S.products.length+'개를 마스터('+m.tone+') 제품 '+m.pr.length+'개로 바꿀까요?\n취소하면 제품은 그대로 두고 빈 톤인톤·톤온톤만 채워요');
+  if(S.products.length&&!auto)replace=confirm('지금 있는 제품 '+S.products.length+'개를 마스터('+m.tone+') 제품 '+m.pr.length+'개로 바꿀까요?\n취소하면 제품은 그대로 두고 빈 톤인톤·톤온톤만 채워요');
   if(replace&&m.pr.length){S.products=m.pr.map(p=>Object.assign({},p));dirty=true;renderProds()}
   const got=[];
   [['톤인톤 컬러','톤인톤'],['톤온톤 컬러','톤온톤']].forEach(([k,l])=>{const v=(m.d.values||{})[k];if(v&&!String(S.values[k]||'').trim()){S.values[k]=v;const el=document.querySelector('[data-k="'+k+'"]');if(el)el.value=v;got.push(l)}});
