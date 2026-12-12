@@ -614,7 +614,8 @@ function start(){
   if(D){start();return}
   if(!code){$('app').innerHTML='<p class="msg">미오드모이에서 받은 전용 링크로 들어와 주세요.</p>';return}
   try{const [rt,ot]=await Promise.all([sbGet(code,'report'),EMB?'':sbGet(code,'ootd').catch(()=>'')]);const j=JSON.parse(rt);
-    try{const o=JSON.parse(ot);if(o&&!o.error&&(o.draft||(o.outfits||[]).length||(o.shop||[]).length||(o.book||[]).length))MY=o}catch(e){}
+    /* 퍼스널쇼퍼를 구입한 고객이면 아직 스타일링북·쇼핑 리스트가 비어 있어도 '나의 퍼스널쇼퍼'(내 앱)로 보여 줍니다 — 산 고객에게 견본·가격 안내가 나가지 않게 */
+    try{const o=JSON.parse(ot);if(o&&!o.error&&(o.draft||(o.outfits||[]).length||(o.shop||[]).length||(o.book||[]).length||(o.program&&o.program.name)))MY=o}catch(e){}
     if(j.error){$('app').innerHTML='<p class="msg">링크가 올바르지 않아요.<br>미오드모이에서 받은 링크를 다시 눌러 주세요.</p>';return}
     D=j;start()}catch(e){$('app').innerHTML='<p class="msg">리포트를 불러오지 못했어요. 잠시 후 다시 열어 주세요.</p>'}
 })();
