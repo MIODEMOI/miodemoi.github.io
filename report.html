@@ -307,12 +307,16 @@ function colorTab(){
   return colorRes()+colorGuide({lock:LKC})+gallery(D.styles,s=>/퍼스널컬러/.test(s.sec))+prodSec();
 }
 
+const PROD_ORDER={여:['스킨케어','선케어','베이스','아이','브로우','블러셔','립','클렌징'],남:['클렌징','스킨케어','선케어','베이스','립케어','헤어']};
 function prodSec(){
   const P=D.products||[];if(!P.length)return '';
   const fem=/^여/.test(D.sex||'');
-  const cats=[...new Set(P.map(p=>p.cat).filter(Boolean))];
+  const ord=PROD_ORDER[fem?'여':'남'];
+  const ci=c=>{const i=ord.indexOf(c);return i>=0?i:999};
+  const cats=[...new Set(P.map(p=>p.cat).filter(Boolean))].sort((a,b)=>ci(a)-ci(b)||a.localeCompare(b));
   const many=P.length>6&&cats.length>1;
-  const list=P.filter(p=>!many||PC==='전체'||p.cat===PC);
+  const list=P.filter(p=>!many||PC==='전체'||p.cat===PC)
+    .slice().sort((a,b)=>ci(a.cat)-ci(b.cat)||String(a.cat||'').localeCompare(String(b.cat||'')));
   const card=p=>`<div class="card prod">${p.img?`<img src="${esc(p.img)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:'<div class="ph">'+(fem?'💄':'🧴')+'</div>'}<div>${p.cat?`<span class="tag">${esc(p.cat)}</span>`:''}<b>${esc(p.name)}</b>${p.brand?`<em>${esc(p.brand)}</em>`:''}${p.shade?`<span class="shade">${esc(p.shade)}</span>`:''}${p.how?`<p>${esc(p.how)}</p>`:''}${p.url?`<a class="shop" href="${esc(p.url)}" target="_blank" rel="noopener" style="font-size:12px;color:var(--accent)">구매 링크 →</a>`:''}</div></div>`;
   return head('',fem?'MAKEUP & SKIN':'SKIN & BASE',fem?'메이크업 · 스킨케어 추천':'스킨케어 · 베이스 추천')+
    (fem&&D.color&&D.color.main?`<p class="desc" style="margin:-4px 2px 10px;color:var(--muted)">${esc(D.color.main)}에 맞춰 고른 제품이에요.</p>`:'')+
