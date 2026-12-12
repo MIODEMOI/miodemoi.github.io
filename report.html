@@ -378,7 +378,8 @@ function faceTab(){
     <div class="fbars">${f.map((x,i)=>`<div class="r"><b>${nm[i]}</b> ${pc[i].toFixed(1)}% <span style="color:var(--muted);font-size:12px">(${(pc[i]-33.3>=0?'+':'')+(pc[i]-33.3).toFixed(1)}%p)</span>${long[i]?' <span class="tag" style="margin:0 0 0 4px">긴 편</span>':''}<div class="bar"><i style="width:${Math.min(100,pc[i]*2)}%"></i><u style="left:66.6%"></u></div></div>`).join('')}
     <p style="font-size:11px;color:var(--muted);margin:6px 0 0">세로선은 이상 비율 33.3%예요.</p></div></div>
     <p class="desc" style="margin-top:12px">${bal?'세 부위가 고르게 균형 잡힌 얼굴이에요.':esc(nm.filter((_,i)=>long[i]).join(' · '))+'가 가장 짧은 부위보다 1cm 이상 길어요.'}</p>`}
-  const S=F.shop||{},mu=muData(F);
+  /* 메이크업 도안은 여성 전용 — 남성 리포트는 헤어·안경 문구만 보여 주고 도안(여성 얼굴 그림)은 넣지 않는다 */
+  const S=F.shop||{},mu=/^여/.test(D.sex||'')?muData(F):null;
   /* 도안에 들어간 문장은 아래 카드에서 빼고, 나머지 문장은 그대로 보여 준다 */
   const rest=a=>mu?L(a).map(l=>muSents(l).filter(s=>!mu.used.has(s)).join(' ').trim()).filter(Boolean):L(a);
   const bal=rest(F.balance),nts=rest(F.notes);
