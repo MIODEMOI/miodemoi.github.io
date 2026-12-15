@@ -1253,19 +1253,24 @@ const MOODS=['단정하게','세련되게','고급스럽게','편안하게','캐
 /* 쇼핑 리스트 '사야 할 사이즈' — 값은 note 한 칸에 '사이즈 M' 첫 줄 + 코멘트로 저장해 DB 는 그대로 둔다 */
 const SIZES=['XS','S','M','L','XL','2XL','64','67','70','26','27','28','29','30','31','32','33','34','35','36','37','38'];
 const szStd=v=>SIZES.find(s=>s===String(v||'').toUpperCase().replace(/\s/g,''))||'';
-const szFree=v=>/^[A-Za-z0-9.+]{1,8}$/.test(String(v||''));
+/* '사이즈 ' 첫 줄에 오는 값 — 한글·공백도 사이즈로 본다 (기모그레이 M, beige S, FREE, 240, 66).
+   문장처럼 긴 줄('XL,2XL 편한 사이즈로 구입하세요')은 사이즈가 아니라 코멘트로 남긴다. */
+const szVal=v=>String(v==null?'':v).replace(/\s+/g,' ').trim();
+const szFree=v=>{const s=szVal(v);return !!s&&s.length<=24&&!/사이즈/.test(s)&&!/[()!?~]/.test(s)&&s.split(' ').length<=3};
 function szParse(note){
   const t=String(note==null?'':note);
-  const m=t.match(/^\s*사이즈[\s:：]+([^\n]{1,14})\n?([\s\S]*)$/);
-  if(m){const tok=m[1].trim(),s=szStd(tok),rest=(m[2]||'').replace(/^\n+/,'');
+  const m=t.match(/^\s*사이즈[\s:：]+([^\n]*)(?:\n([\s\S]*))?$/);
+  if(m){const raw=szVal(m[1]),rest=String(m[2]==null?'':m[2]).replace(/^\s+/,'');
+    if(!raw)return {std:'',custom:'',text:rest};
+    const s=szStd(raw);
     if(s)return {std:s,custom:'',text:rest};
-    if(szFree(tok))return {std:'',custom:tok,text:rest};
-    return {std:'',custom:'',text:t}}
+    if(szFree(raw))return {std:'',custom:raw,text:rest};
+    return {std:'',custom:'',text:t}}              /* 사이즈가 아니라 코멘트 첫 줄이면 통째로 코멘트 */
   const p=t.match(/^\s*(?:구입\s*)?사이즈\s*[:：]?\s*([A-Za-z0-9.+]{1,8})\s*$/);   // 예전 '구입사이즈 : XS' 처럼 사이즈만 적어 둔 값
   if(p){const s=szStd(p[1]);return s?{std:s,custom:'',text:''}:{std:'',custom:p[1],text:''}}
-  return {std:'',custom:'',text:t};
+  return {std:'',custom:'',text:t}
 }
-function szNote(std,custom,text){const head=std?'사이즈 '+std:(custom?'사이즈 '+custom:'');const body=String(text||'').replace(/^\n+/,'');return [head,body].filter(Boolean).join('\n')}
+function szNote(std,custom,text){const c=szVal(custom);const head=std?'사이즈 '+szVal(std):(c?'사이즈 '+c:'');const body=String(text||'').replace(/^\s+/,'');return [head,body].filter(Boolean).join('\n')}
 const lst=v=>String(v||'').split(/[,，\/]/).map(x=>x.trim()).filter(Boolean);
 const wxFix=v=>lst(v).map(w=>WX.find(x=>x.startsWith(w.split(' ')[0]))||w);
 function shopInit(d){const sp=d.shopper||{};BANDF=-1;S.shopOn=!!d.shopper;S.pub=d.shopper?sp.pub!==false:false;$('shopPub').checked=S.pub;
@@ -1321,7 +1326,7 @@ function renderShop(){
    <div class="mini"><b style="font-size:12.5px;color:var(--sub);align-self:center;margin-right:2px">입는 계절</b>${SEASONS.map(z=>`<button type="button" class="chip ${x.season.includes(z)?'on':''}" data-sse="${i}">${z}</button>`).join('')}${(x.season||[]).some(z=>BANDSEA[nowB].includes(z))?'<span class="nowb">지금 기온</span>':''}</div>
    <div class="szb" data-szbox="${i}"><div class="h"><b>사야 할 사이즈</b><span class="v">${esc(sz.std||sz.custom||'')}</span></div>
     <div class="szg">${SIZES.map(s=>`<button type="button" class="szc${sz.std===s?' on':''}" data-sz="${i}" data-sv="${s}">${s}</button>`).join('')}</div>
-    <input type="text" class="szi" placeholder="목록에 없으면 직접 입력 (예: FREE, 240, 66)" value="${esc(sz.custom)}" data-szx="${i}">
+    <input type="text" class="szi" maxlength="24" placeholder="목록에 없으면 직접 입력 (예: FREE, 240, 66, 기모그레이 M)" value="${esc(sz.custom)}" data-szx="${i}">
     <p class="hint" style="margin:6px 0 0">한 번 더 누르면 해제돼요.</p></div>
    <textarea placeholder="코멘트 (입는 법 · 컬러 등)" style="margin-top:8px;min-height:56px" data-sf="note" data-si2="${i}">${esc(sz.text)}</textarea></div>`}).join('')+
    `<label class="badd shopadd" style="min-height:96px;margin-top:10px">＋ 상품 사진 붙여넣어 추가<br><small style="font-weight:400;color:#8a8e9c">여기에 마우스를 올리고 Ctrl+V · 끌어다 놓기도 돼요<br>사진 여러 장이면 상품 여러 개로 추가돼요</small><input type="file" accept="image/*" multiple data-shadd="1"></label>`;
@@ -1334,7 +1339,7 @@ document.addEventListener('input',e=>{const t=e.target;if(!S||!S.sp)return;
   if(t.dataset.p!=null){S.sp.prog[+t.dataset.p]=t.value;dirty=true}
   if(t.dataset.bi2!=null&&t.tagName!=='SELECT'){S.sp.book[+t.dataset.bi2][t.dataset.bf2]=t.value;dirty=true}
   if(t.dataset.si2!=null&&t.tagName!=='SELECT'){const it=S.sp.shop[+t.dataset.si2];if(t.dataset.sf==='note'){const z=szParse(it.note);it.note=szNote(z.std,z.custom,t.value)}else it[t.dataset.sf]=t.value;dirty=true}
-  if(t.dataset.szx!=null){const i=+t.dataset.szx,it=S.sp.shop[i],z=szParse(it.note),v=t.value.trim(),s=szStd(v);
+  if(t.dataset.szx!=null){const i=+t.dataset.szx,it=S.sp.shop[i],z=szParse(it.note),v=szVal(t.value),s=szStd(v);
     it.note=szNote(s||'',s?'':v,z.text);dirty=true;
     const box=document.querySelector('[data-szbox="'+i+'"]');if(box){box.querySelectorAll('.szc').forEach(b=>b.classList.remove('on'));const vv=box.querySelector('.v');if(vv)vv.textContent=s||v||''}}});
 $('shopCard').addEventListener('change',async e=>{const t=e.target;
