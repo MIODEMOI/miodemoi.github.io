@@ -49,6 +49,20 @@ input:focus,textarea:focus{outline:none;border-color:var(--navy)}
 .list .row:first-child{border-top:0}
 .list .row b{font-size:15.5px}.list .row small{color:var(--muted);font-size:12.5px;display:block}
 .list .row .go{margin-left:auto;color:var(--navy);font-weight:700;font-size:13px;white-space:nowrap;flex:0 0 auto}
+.lbar{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.lbar input#q{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;font-size:14px;background:#fff;color:var(--ink)}
+.lbar input#q:focus{border-color:var(--navy);outline:none}
+.lbar .chips{gap:6px}
+.lbar .chip{padding:6px 11px;font-size:13px}
+@media(min-width:560px){.lbar{flex-direction:row;align-items:center}.lbar input#q{flex:1 1 200px;width:auto;min-width:0}}
+.mgrp{border-top:1px solid var(--line)}
+.mgrp:first-child{border-top:0}
+.mgrp>summary{list-style:none;display:flex;align-items:center;gap:8px;padding:12px 2px 8px;cursor:pointer;user-select:none;-webkit-user-select:none}
+.mgrp>summary::-webkit-details-marker{display:none}
+.mgrp>summary b{font-size:13px;font-weight:800;color:var(--sub)}
+.mgrp>summary .cnt{font-weight:600;color:var(--muted);font-size:11.5px;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:1px 8px}
+.mgrp>summary .ch{margin:0 4px 0 auto;flex:none;width:8px;height:8px;box-sizing:border-box;border-right:1.8px solid #b9bcc6;border-bottom:1.8px solid #b9bcc6;transform:rotate(45deg);transition:transform .15s}
+.mgrp[open]>summary .ch{transform:rotate(-135deg)}
 .item{border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px;background:var(--soft)}
 .item .top{display:flex;gap:12px;align-items:flex-start}
 .ph{width:84px;height:84px;border-radius:12px;background:#fff;border:1.5px dashed #c9c6be;display:grid;place-items:center;flex:none;position:relative;overflow:hidden;cursor:pointer;font-size:12px;color:var(--muted);text-align:center}
@@ -223,6 +237,10 @@ h4.sh{margin:22px 0 8px;font-size:15px;border-top:1px solid var(--line);padding-
 <section id="vList" hidden>
  <h2>체형분석 리포트</h2>
  <button class="btn full" id="new">＋ 새 고객 리포트 만들기</button>
+ <div class="lbar">
+  <input type="search" id="q" placeholder="이름 또는 코드 검색..." autocomplete="off" enterkeyhint="search">
+  <div class="chips" id="sortBar"><button type="button" class="chip on" data-sort="date">최신 진단일순</button><button type="button" class="chip" data-sort="name">가나다순</button></div>
+ </div>
  <div class="card list" id="list" style="margin-top:12px"><p class="hint">불러오는 중...</p></div>
 
  <h2>메이크업 마스터</h2>
@@ -468,9 +486,8 @@ $('mkAdd').onclick=()=>{
 
 async function loadList(){view('vList');$('list').innerHTML='<p class="hint">불러오는 중...</p>';$('masterList').innerHTML='<p class="hint">불러오는 중...</p>';$('refMasterList').innerHTML='<p class="hint">불러오는 중...</p>';$('wardList').innerHTML='<p class="hint">불러오는 중...</p>';
   try{const j=await api({action:'list'});CLIENTS=j.list.slice();
-    const normal=j.list.filter(c=>!isTpl(c.name)),masters=j.list.filter(c=>isMaster(c.name));
-    $('list').innerHTML=normal.length?normal.map(c=>`<div class="row" data-c="${esc(c.code)}"><div><b>${esc(c.name||'(이름 없음)')}</b><small>${esc([c.kind,c.shop&&c.kind!=='퍼스널쇼퍼만'?'퍼스널쇼퍼':'',c.sex,c.type,c.date,c.code].filter(Boolean).join(' · '))}</small></div><span class="go">열기 ›</span></div>`).join(''):'<p class="hint">아직 고객이 없어요. 위 버튼으로 만들어 주세요.</p>';
-    $('list').querySelectorAll('.row').forEach(r=>r.onclick=()=>openRow(r.dataset.c));
+    const masters=j.list.filter(c=>isMaster(c.name));
+    renderClients();
     $('masterList').innerHTML=masters.length?masters.map(m=>`<div class="row" data-c="${esc(m.code)}"><div><b>${esc(masterTone(m.name)||'(톤 이름 없음)')}</b><small class="mkc" data-c="${esc(m.code)}">${esc((m.sex||'여')+' · '+m.code)}</small></div><span class="go">열기 ›</span></div>`).join(''):'<p class="hint">아직 마스터가 없어요. 아래에서 톤 이름을 적고 만들어 주세요.</p>';
     $('masterList').querySelectorAll('.row').forEach(r=>r.onclick=()=>openRow(r.dataset.c));
     masters.forEach(async m=>{try{const d=await api({action:'get',code:m.code});const n=(d.products||[]).filter(x=>!isB(x)).length;const el=$('masterList').querySelector('.mkc[data-c="'+m.code+'"]');if(el)el.textContent=(m.sex||'여')+' · 제품 '+n+'개 · '+m.code}catch(e){}});
@@ -489,6 +506,46 @@ async function loadList(){view('vList');$('list').innerHTML='<p class="hint">불
     $('dlTone').innerHTML=tones.map(t=>`<option value="${esc(t)}">`).join('');
   }catch(e){$('list').innerHTML='<p class="hint">'+esc(e.message)+'</p>'}}
 async function openRow(code){toast('불러오는 중...');try{openEdit(await api({action:'get',code}))}catch(e){toast(e.message)}}
+
+/* ---------- 고객 목록: 검색 · 정렬 · 월별 접기 ---------- */
+let SORT='date',Q='';
+/* 진단일은 "2026. 12. 12" · "2026.12.02" · "2026년 12월 3일" 처럼 제각각이라 숫자만 뽑아 쓴다. 못 읽으면 0 */
+function dkey(s){
+  const m=String(s||'').match(/(\d{4})\D{0,2}(\d{1,2})(?:\D{0,2}(\d{1,2}))?/);if(!m)return 0;
+  const y=+m[1],mo=+m[2],d=+(m[3]||1);
+  if(!(mo>=1&&mo<=12)||!(d>=1&&d<=31))return 0;
+  return y*10000+mo*100+d;
+}
+function renderClients(){
+  const box=$('list');if(!box)return;
+  const all=(CLIENTS||[]).filter(c=>!isTpl(c.name));
+  const rowHtml=c=>`<div class="row" data-c="${esc(c.code)}"><div><b>${esc(c.name||'(이름 없음)')}</b><small>${esc([c.kind,c.shop&&c.kind!=='퍼스널쇼퍼만'?'퍼스널쇼퍼':'',c.sex,c.type,c.date,c.code].filter(Boolean).join(' · '))}</small></div><span class="go">열기 ›</span></div>`;
+  const q=String(Q||'').trim().toLowerCase();
+  const rows=all.filter(c=>!q||String(c.name||'').toLowerCase().includes(q)||String(c.code||'').toLowerCase().includes(q));
+  let html='';
+  if(!all.length){
+    html='<p class="hint" style="margin:0">아직 고객이 없어요. 위 버튼으로 만들어 주세요.</p>';
+  }else if(!rows.length){
+    html=`<p class="hint" style="margin:0">‘${esc(String(Q||'').trim())}’ 검색 결과가 없어요.</p>`;
+  }else if(SORT==='name'){
+    const L=rows.slice().sort((a,b)=>String(a.name||'').localeCompare(String(b.name||''),'ko'));
+    html=(q?`<p class="hint" style="margin:0 0 2px">검색 결과 ${L.length}명</p>`:'')+L.map(rowHtml).join('');
+  }else{
+    const groups=new Map();
+    rows.forEach(c=>{const k=dkey(c.date),g=k?Math.floor(k/100):0;if(!groups.has(g))groups.set(g,[]);groups.get(g).push(c)});
+    const ids=[...groups.keys()].sort((a,b)=>a===0?1:b===0?-1:b-a);
+    if(q)html=`<p class="hint" style="margin:0 0 2px">검색 결과 ${rows.length}명</p>`;
+    ids.forEach((g,i)=>{
+      const L=groups.get(g).slice().sort((a,b)=>(dkey(b.date)-dkey(a.date))||String(a.name||'').localeCompare(String(b.name||''),'ko'));
+      const label=g?`${Math.floor(g/100)}년 ${g%100}월`:'진단일 미입력';
+      html+=`<details class="mgrp"${i===0||q?' open':''}><summary><b>${label}</b><span class="cnt">${L.length}명</span><span class="ch"></span></summary>${L.map(rowHtml).join('')}</details>`;
+    });
+  }
+  box.innerHTML=html;
+  box.querySelectorAll('.row').forEach(r=>r.onclick=()=>openRow(r.dataset.c));
+}
+$('q').addEventListener('input',e=>{Q=e.target.value;renderClients()});
+$('sortBar').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;SORT=b.dataset.sort||'date';[...$('sortBar').children].forEach(x=>x.classList.toggle('on',x===b));renderClients()});
 
 /* ---------- editor ---------- */
 function openEdit(d){
