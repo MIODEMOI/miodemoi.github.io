@@ -274,7 +274,7 @@ h4.sh{margin:22px 0 8px;font-size:15px;border-top:1px solid var(--line);padding-
    <label class="f"><span>앱 표시 이름 <small>(고객 화면에 "○○ 님"으로 나와요 · 자동 입력)</small></span><input type="text" data-k="앱 표시 이름"></label>
   </div>
   <div class="f"><span>리포트 종류</span><div class="chips" data-one="리포트 종류"><button class="chip">종합</button><button class="chip">퍼스널컬러</button><button class="chip">패션컨설팅</button><button class="chip">체형+퍼스널쇼퍼</button><button class="chip">퍼스널쇼퍼만</button></div></div>
-  <p class="hint" style="margin:4px 0 0">종합 = 퍼스널컬러+얼굴형+체형 · 퍼스널컬러 = 퍼스널컬러만 (치수·얼굴형·체형 칸 숨김) · 패션컨설팅 = 종합 + 추천 브랜드 · 체형+퍼스널쇼퍼 = 퍼스널컬러 없이 얼굴형·체형 + '오늘 뭐 입지' (온라인 체형분석 고객, 메이크업 제품 칸 숨김) · 퍼스널쇼퍼만 = 리포트 없이 '오늘 뭐 입지' 앱만</p>
+  <p class="hint" style="margin:4px 0 0">종합 = 퍼스널컬러+얼굴형+체형 · 퍼스널컬러 = 퍼스널컬러만 (치수·얼굴형·체형 칸 숨김) · 패션컨설팅 = 종합 + 추천 브랜드 · 체형+퍼스널쇼퍼 = 퍼스널컬러 없이 얼굴형·체형 + '오늘 뭐 입지' (온라인 체형분석 고객 · 퍼스널컬러·제품 칸도 열려 있어요) · 퍼스널쇼퍼만 = 리포트 없이 '오늘 뭐 입지' 앱만</p>
   <div class="f"><span>성별</span><div class="chips" data-one="성별"><button class="chip">여</button><button class="chip">남</button></div></div>
   <div class="f"><span>측정 방식</span><div class="chips" data-one="측정 방식"><button class="chip">대면</button><button class="chip">온라인</button></div></div>
   <label class="f"><span>진단일</span><input type="text" data-k="진단일" placeholder="예) 2026. 11. 15"></label>
@@ -1700,7 +1700,7 @@ function cardHidden(i){
   if(S&&isWardM(S.name))return !/^(1|S)$/.test(lb);
   if(lb==='2')return pc||so;
   if(lb==='3')return so;
-  if(lb==='4')return bs||so;
+  if(lb==='4')return so;
   if(lb==='5')return pc||so;
   if(lb==='6')return pc||so;
   if(lb==='7')return so;
