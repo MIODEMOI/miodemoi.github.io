@@ -36,6 +36,7 @@ window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);
   --serif:"Noto Serif KR","Apple SD Gothic Neo",serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font:16px/1.65 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.02em;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
 .wrap{max-width:640px;margin:0 auto;padding:0 16px 44px}
@@ -87,6 +88,20 @@ h2{font-family:var(--serif);font-size:22px;line-height:1.4;font-weight:600;lette
 .zone .more{display:inline-block;margin-top:6px;font-size:12px;font-weight:700;color:var(--muted);text-decoration:underline;text-decoration-color:#D8CEBD;text-decoration-thickness:1px;text-underline-offset:3px}
 .zone .more:hover{color:var(--accent);text-decoration-color:var(--accent)}
 .zone .more .ar{display:inline-block;font-style:normal;margin-left:2px;text-decoration:none}
+
+/* ── 수업 사용 제품 (?c=코드 · 원장님이 연 고객만) ── */
+.plist{list-style:none;margin-top:4px}
+.pitem{display:flex;gap:12px;padding:14px 0;border-top:1px solid var(--hair)}
+.pitem:first-child{border-top:0;padding-top:4px}
+.pthumb{flex:none;width:64px;height:64px;border-radius:12px;border:1px solid var(--line);background:#FBF7EF;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.pthumb img{display:block;width:100%;height:100%;object-fit:cover}
+.pthumb .ph{font-size:10px;font-weight:800;letter-spacing:.1em;color:var(--muted)}
+.pbody{flex:1;min-width:0}
+.pcat{font-size:10.5px;font-weight:800;letter-spacing:.14em;color:var(--accent);margin-bottom:2px}
+.pname{font-size:15.5px;line-height:1.45;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.pshade{margin-top:3px;font-size:13px;line-height:1.55;color:var(--sub)}
+.pbuy{display:inline-flex;align-items:center;gap:4px;margin-top:8px;border:1.4px solid #DCD3C4;background:#FFFDF8;border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:800;color:var(--gold);text-decoration:none}
+@media (min-width:600px){.pitem{gap:14px}.pthumb{width:76px;height:76px}.pname{font-size:16px}}
 
 /* ── AI 정리 ────────────────────────────── */
 .intro{margin-top:10px;font-size:14px;line-height:1.75;color:var(--sub)}
@@ -219,12 +234,21 @@ figure img{display:block;width:100%;height:auto}
 </header>
 
 <nav class="jump" aria-label="바로가기">
+  <a href="#products" id="jumpProducts" hidden>수업 제품</a>
   <a href="#chart">도안 보기</a>
   <a href="#ai">AI 정리</a>
   <a href="#eye">부위별</a>
   <a class="cp" href="#coupon">쿠폰 20%</a>
   <a href="#review">후기</a>
 </nav>
+
+<!-- 수업 사용 제품 — ?c=코드 로 열고, 원장님이 어드민에서 켠 고객만 보여요 -->
+<section class="card" id="products" hidden>
+  <p class="k">CLASS PRODUCTS</p>
+  <h2 id="prodH">수업 사용 제품</h2>
+  <p class="cap2" id="prodSub">수업에서 함께 쓴 제품이에요. 제품 아래 버튼을 누르면 구매 페이지로 열려요.</p>
+  <ul class="plist" id="plist"></ul>
+</section>
 
 <!-- 도안 -->
 <section class="card tight" id="chart">
@@ -533,6 +557,40 @@ figure img{display:block;width:100%;height:auto}
 <script>
 (function(){
   var ev=function(n){try{if(window.gtag)gtag('event',n)}catch(e){}};
+  /* ?c=코드 — 이 고객의 '수업 사용 제품'. 없거나 꺼져 있으면 아무것도 하지 않고 공통 복습 가이드만 보입니다. */
+  var code='';try{code=(new URLSearchParams(location.search)).get('c')||''}catch(e){}
+  if(code){
+    var SB='https://faewczlsnpsrfitptmmr.supabase.co';
+    var SBKEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZhZXdjemxzbnBzcmZpdHB0bW1yIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUwNjIzNTYsImV4cCI6MjExMDYzODM1Nn0.q1-A-oWbYziiRZbM9K-KkaOQ66o7zIkipk08oTAHFlQ';
+    fetch(SB+'/rest/v1/rpc/public_makeup?p_code='+encodeURIComponent(code),{headers:{apikey:SBKEY,authorization:'Bearer '+SBKEY}})
+    .then(function(r){return r.json()})
+    .then(function(d){
+      if(!d||d.ok!==true||!d.products||!d.products.length)return;
+      var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+      var web=function(u){return /^https?:\/\//i.test(String(u||''))?String(u):''};
+      var nm=String(d.name||'').trim();
+      document.getElementById('plist').innerHTML=d.products.map(function(p){
+        var cat=String(p.cat||'').trim(),name=String(p.name||'').trim(),shade=String(p.shade||'').trim();
+        var img=web(p.img),u=web(p.url);
+        return '<li class="pitem"><span class="pthumb">'+(img?'<img src="'+esc(img)+'" alt="" loading="lazy">':'<span class="ph">제품</span>')+'</span><div class="pbody">'
+          +(cat?'<p class="pcat">'+esc(cat)+'</p>':'')
+          +'<p class="pname">'+esc(name)+'</p>'
+          +(shade?'<p class="pshade">'+esc(shade)+'</p>':'')
+          +(u?'<a class="pbuy" href="'+esc(u)+'" target="_blank" rel="noopener" data-ev="click_class_product">구매 링크 열기 →</a>':'')
+          +'</div></li>';
+      }).join('');
+      /* 사진 주소가 죽었으면 빈 칸 대신 '제품' 글자로 */
+      Array.prototype.forEach.call(document.querySelectorAll('#plist img'),function(im){
+        im.addEventListener('error',function(){var w=im.parentNode;if(w)w.innerHTML='<span class="ph">제품</span>'});
+      });
+      document.getElementById('prodH').textContent=(nm?nm+'님 ':'')+'수업 사용 제품';
+      var dt=String(d.date||'').trim();
+      document.getElementById('prodSub').textContent=(dt?dt+' 수업 · ':'')+'수업에서 함께 쓴 제품이에요. 제품 아래 버튼을 누르면 구매 페이지로 열려요.';
+      document.getElementById('products').hidden=false;
+      document.getElementById('jumpProducts').hidden=false;
+      ev('view_class_products');
+    }).catch(function(){});
+  }
   document.addEventListener('click',function(e){
     var t=e.target.closest('[data-ev]');if(t)ev(t.getAttribute('data-ev'));
   });
