@@ -572,7 +572,7 @@ figure img{display:block;width:100%;height:auto}
       if(!d||d.ok!==true||!d.products||!d.products.length)return;
       var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
       var web=function(u){return /^https?:\/\//i.test(String(u||''))?String(u):''};
-      var nm=String(d.name||'').trim();
+      var nm=String(d.name||'').trim().replace(/\s*님$/,'');   /* 저장된 이름 끝 '님' 은 떼고 화면에서 한 번만 붙인다 (stylebook.html 과 같은 규칙) */
       document.getElementById('plist').innerHTML=d.products.map(function(p){
         var cat=String(p.cat||'').trim(),brand=String(p.brand||'').trim(),name=String(p.name||'').trim();
         var shade=String(p.shade||'').trim(),how=String(p.how||'').trim();
