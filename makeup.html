@@ -97,10 +97,14 @@ h2{font-family:var(--serif);font-size:22px;line-height:1.4;font-weight:600;lette
 .pthumb img{display:block;width:100%;height:100%;object-fit:cover}
 .pthumb .ph{font-size:10px;font-weight:800;letter-spacing:.1em;color:var(--muted)}
 .pbody{flex:1;min-width:0}
-.pcat{font-size:10.5px;font-weight:800;letter-spacing:.14em;color:var(--accent);margin-bottom:2px}
+.phead{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.45em;row-gap:1px;margin-bottom:2px}
+.pcat{font-size:10.5px;font-weight:800;letter-spacing:.14em;color:var(--accent)}
+.pbrand{font-size:11px;font-weight:800;letter-spacing:-.01em;color:var(--sub)}
+.pcat + .pbrand::before{content:"·";margin-right:.4em;color:#C0B49E;font-weight:700}
 .pname{font-size:15.5px;line-height:1.45;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
 .pshade{margin-top:3px;font-size:13px;line-height:1.55;color:var(--sub)}
-.pbuy{display:inline-flex;align-items:center;gap:4px;margin-top:8px;border:1.4px solid #DCD3C4;background:#FFFDF8;border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:800;color:var(--gold);text-decoration:none}
+.phow{margin-top:7px;white-space:pre-line;background:#FBF6EC;border-left:2.5px solid #E7D6BD;border-radius:0 9px 9px 0;padding:8px 11px;font-size:13px;line-height:1.7;letter-spacing:-.01em;color:#574F41}
+.pbuy{display:inline-flex;align-items:center;gap:4px;margin-top:10px;border:1.4px solid #DCD3C4;background:#FFFDF8;border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:800;color:var(--gold);text-decoration:none}
 @media (min-width:600px){.pitem{gap:14px}.pthumb{width:76px;height:76px}.pname{font-size:16px}}
 
 /* ── AI 정리 ────────────────────────────── */
@@ -570,12 +574,15 @@ figure img{display:block;width:100%;height:auto}
       var web=function(u){return /^https?:\/\//i.test(String(u||''))?String(u):''};
       var nm=String(d.name||'').trim();
       document.getElementById('plist').innerHTML=d.products.map(function(p){
-        var cat=String(p.cat||'').trim(),name=String(p.name||'').trim(),shade=String(p.shade||'').trim();
+        var cat=String(p.cat||'').trim(),brand=String(p.brand||'').trim(),name=String(p.name||'').trim();
+        var shade=String(p.shade||'').trim(),how=String(p.how||'').trim();
         var img=web(p.img),u=web(p.url);
+        var head=(cat||brand)?'<p class="phead">'+(cat?'<span class="pcat">'+esc(cat)+'</span>':'')+(brand?'<span class="pbrand">'+esc(brand)+'</span>':'')+'</p>':'';
         return '<li class="pitem"><span class="pthumb">'+(img?'<img src="'+esc(img)+'" alt="" loading="lazy">':'<span class="ph">제품</span>')+'</span><div class="pbody">'
-          +(cat?'<p class="pcat">'+esc(cat)+'</p>':'')
+          +head
           +'<p class="pname">'+esc(name)+'</p>'
           +(shade?'<p class="pshade">'+esc(shade)+'</p>':'')
+          +(how?'<p class="phow">'+esc(how)+'</p>':'')
           +(u?'<a class="pbuy" href="'+esc(u)+'" target="_blank" rel="noopener" data-ev="click_class_product">구매 링크 열기 →</a>':'')
           +'</div></li>';
       }).join('');
