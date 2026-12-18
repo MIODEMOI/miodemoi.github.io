@@ -414,6 +414,12 @@ footer nav a:hover{color:var(--ink)}
 
 .cal-alt{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:10px;padding:14px 2px 0}
 footer .f-tel{border-bottom:1px solid #CFCEC9;color:var(--ink-2)}
+.f-biz{display:grid;gap:3px 20px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line-2);font-size:11px;line-height:1.8;letter-spacing:.005em;color:var(--muted)}
+.f-biz>div{display:flex;gap:8px}
+.f-biz dt{flex:none;min-width:7.4em;color:#9A968E}
+.f-biz dd{margin:0}
+.f-biz a{border-bottom:1px solid #DEDCD6}
+.f-biz a:hover{color:var(--ink);border-color:#9A968E}
 /* ---------- responsive ---------- */
 @media (max-width:1080px){
   .about-grid,.color-grid,.book-block{grid-template-columns:1fr;gap:clamp(26px,3.6vw,40px)}
@@ -517,6 +523,11 @@ footer .f-tel{border-bottom:1px solid #CFCEC9;color:var(--ink-2)}
   .f-mark{font-size:13.6vw;letter-spacing:-.025em}
   .f-meta{gap:18px;flex-direction:column}
   footer nav{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:8px 16px}
+  .f-biz{gap:9px}
+  .f-biz>div{display:grid;gap:1px}
+  .f-biz dt{min-width:0;font-size:10px;letter-spacing:.02em}
+  /* 하단 고정 예약 바가 푸터 마지막 줄을 가리지 않도록 */
+  footer{padding-bottom:calc(clamp(26px,3vw,36px) + 58px)}
 }
 @media (max-width:520px){
   .hero-rule{align-items:flex-start}
@@ -1105,14 +1116,24 @@ sessionStorage.setItem(K,JSON.stringify({utm_source:c(u.get('utm_source')),utm_m
 <footer><div class="wrap">
   <p class="f-mark">MIO DE MOI</p>
   <div class="f-meta">
-    <address>미오드모이 퍼스널패션메이크업컨설팅<br>부산 동래구 반송로 209, 4층 · 충렬사역 1번 출구 도보 30m<br><a class="f-tel" href="tel:0507-1342-8164">0507-1342-8164</a> · 수업 중 부재 시 문자 남겨 주세요</address>
+    <address><a class="f-tel" href="tel:0507-1342-8164">0507-1342-8164</a> · 수업 중 부재 시 문자 남겨 주세요<br>월~목 마지막 예약 19:00 · 금~일 마지막 예약 20:00 (예약제)</address>
     <nav>
+      <a href="terms.html">이용약관·환불규정</a>
+      <a href="privacy.html">개인정보처리방침</a>
       <a href="guide.html">이용가이드</a>
       <a href="visit.html">방문 전 확인</a>
       <a href="class-guide.html">수업 안내</a>
       <a href="https://www.instagram.com/miodemoi_official">인스타그램</a>
     </nav>
   </div>
+  <dl class="f-biz">
+    <div><dt>상호</dt><dd>미오드 모이 퍼스널패션스타일리스트 (MIO DE MOI)</dd></div>
+    <div><dt>대표</dt><dd>곽채경</dd></div>
+    <div><dt>사업자등록번호</dt><dd>373-07-02899</dd></div>
+    <div><dt>사업장 소재지</dt><dd>부산광역시 동래구 쇠미로 37, 103동 604호</dd></div>
+    <div><dt>스튜디오</dt><dd>부산광역시 동래구 반송로 209, 4층 · 충렬사역 1번 출구 도보 30m</dd></div>
+    <div><dt>고객센터</dt><dd><a href="tel:0507-1342-8164">0507-1342-8164</a> · <a href="mailto:cocochanel8164@gmail.com">cocochanel8164@gmail.com</a></dd></div>
+  </dl>
   <p class="copy">본 페이지의 프로그램 구성, 분석 방식, 문구 및 디자인은 미오드모이의 창작물입니다. 사전 동의 없는 복제·도용·모방·2차 가공을 금합니다.<br>© 2023 MIO DE MOI. All rights reserved.</p>
 </div></footer>
 
