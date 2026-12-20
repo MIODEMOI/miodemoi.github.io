@@ -341,6 +341,7 @@ details p{font-size:13px;color:var(--muted);padding:0 40px 20px 0;line-height:1.
 .slots dd{font-size:13.5px;color:var(--ink);letter-spacing:-.005em;font-variant-numeric:lining-nums}
 .slots dd .sep{color:var(--coral);margin:0 6px}
 .book-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(22px,2.8vw,32px)}
+.book-cta .btn,.book-cta .btn-line{white-space:nowrap}
 .book-note{margin-top:14px;font-size:11.5px;line-height:1.7;color:var(--muted)}
 .book-note b{font-weight:600;color:var(--ink-2)}
 .book-card{background:var(--paper);border:1px solid var(--line);padding:clamp(24px,3vw,38px);display:flex;flex-direction:column;align-items:flex-start;scroll-margin-top:110px}
@@ -536,6 +537,11 @@ footer .f-tel{border-bottom:1px solid #CFCEC9;color:var(--ink-2)}
   .hero-rule .txt{line-height:1.6}
   .hero-rule .sep-d{display:none}
   .hero-rule .kb-br{display:block}
+}
+@media (max-width:600px){
+  .book-cta{gap:10px}
+  .book-cta .btn{width:100%}
+  .book-cta .btn-line{flex:1 1 0;padding-left:12px;padding-right:12px}
 }
 @media (max-width:420px){
   .wrap{padding:0 20px}
@@ -1023,7 +1029,8 @@ sessionStorage.setItem(K,JSON.stringify({utm_source:c(u.get('utm_source')),utm_m
         <div><dt>그 외</dt><dd>지정 시간 외 예약은 문의 시 조율합니다</dd></div>
       </dl>
       <div class="book-cta">
-        <a class="btn" href="https://m.booking.naver.com/booking/13/bizes/1050893">네이버 예약 <span class="ar">↗</span></a>
+        <a class="btn" href="book.html">미오드모이 예약하기 <span class="ar">→</span></a>
+        <a class="btn-line" href="https://m.booking.naver.com/booking/13/bizes/1050893">네이버 예약 <span class="ar">↗</span></a>
         <a class="btn-line" href="https://open.kakao.com/o/scwBObIi">카카오톡 문의 <span class="ar">↗</span></a>
       </div>
       <p class="book-note"><b>예약 페이지에서 바로 예약하실 수 있습니다.</b> 예약금 <b>20,000원</b>은 노쇼 방지 차원에서 받고 있으며, 입금이 확인되면 예약이 확정되고 <b>차액만 현장에서 결제</b>하시면 됩니다. 타 사이트 우선 예약으로 실제 예약 가능한 시간과 다를 수 있고, 예약금 입금을 위해 순차적으로 연락드려 고객님이 원하는 시간대를 조율해 드립니다.</p>
