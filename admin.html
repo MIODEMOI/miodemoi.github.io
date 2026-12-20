@@ -224,10 +224,52 @@ h4.sh{margin:22px 0 8px;font-size:15px;border-top:1px solid var(--line);padding-
 .jbrow .jtx b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .jbrow .jtx small{display:block;color:var(--muted);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .jbrow .jbw{flex:none;font-size:11px;font-weight:700;color:#a0602a}
+/* 예약 관리 (2026-12-20) */
+header button.on{background:#fff;color:var(--navy);font-weight:800}
+.bk-sum{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 0}
+.bk-pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;color:var(--sub)}
+.bk-pill b{color:var(--ink)}
+.bk-filter{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 2px}
+.bk-filter .chip{padding:6px 11px;font-size:13px}
+.bk-card{border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:10px;background:#fff}
+.bk-card.canceled{opacity:.64;background:var(--soft)}
+.bk-card.past{opacity:.72}
+.bk-top{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.bk-when{font-size:16.5px;font-weight:800;letter-spacing:-.02em;line-height:1.35}
+.bk-when b{font-weight:800;font-variant-numeric:lining-nums}
+.bk-when small{display:block;font-size:12.5px;font-weight:600;color:var(--muted);letter-spacing:-.01em;margin-top:2px}
+.bk-badge{margin-left:auto;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:800;white-space:nowrap;flex:none}
+.bk-badge.pending{background:#fff5e3;color:#a5620d;border:1px solid #f0d9ab}
+.bk-badge.confirmed{background:#e9f6f3;color:#176e62;border:1px solid #bfe6df}
+.bk-badge.canceled{background:#f3f2ef;color:#7c7972;border:1px solid #dedcd6}
+.bk-info{margin:8px 0 0;display:grid;gap:4px;font-size:13.5px;line-height:1.6}
+.bk-info>div{display:grid;grid-template-columns:5.4em minmax(0,1fr);gap:8px}
+.bk-info dt{font-size:12px;color:var(--muted);padding-top:1px}
+.bk-info dd{margin:0;min-width:0;word-break:break-word;overflow-wrap:anywhere;color:var(--ink)}
+.bk-info dd a{color:var(--navy);font-weight:700;text-decoration:none}
+.bk-notes{white-space:pre-line;background:var(--soft);border-radius:10px;padding:8px 10px}
+.bk-acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:11px}
+.bk-acts .btn{flex:1 1 auto}
+.bk-empty{color:var(--muted);font-size:13px;padding:10px 2px}
+.bk-datebar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.bk-datebar input[type=date]{flex:1 1 170px;min-width:0;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;font-size:15px;background:#fff;color:var(--ink)}
+.bk-dayslots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+@media (min-width:560px){.bk-dayslots{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.bk-slot{border:1.5px solid var(--line);border-radius:12px;background:#fff;padding:10px 8px;font:inherit;font-size:13.5px;font-weight:800;color:var(--sub);cursor:pointer;line-height:1.3;text-align:center}
+.bk-slot b{display:block;font-size:15px;color:var(--ink);font-variant-numeric:lining-nums}
+.bk-slot small{display:block;font-size:11px;font-weight:700;color:var(--muted);margin-top:2px}
+.bk-slot.blocked{background:#fdf1ee;border-color:#f0c4b8;color:var(--red)}
+.bk-slot.blocked b,.bk-slot.blocked small{color:var(--red)}
+.bk-slot.booked{background:#eef0fa;border-color:#c9cfe9;color:var(--navy)}
+.bk-slot.booked small{color:var(--navy)}
+.bk-slot.open small{color:var(--teal)}
+.bk-blocklist{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.bk-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid #f0c4b8;background:#fdf1ee;color:var(--red);border-radius:999px;padding:5px 6px 5px 11px;font-size:12.5px;font-weight:700}
+.bk-chip button{border:0;background:#fff;color:var(--red);border-radius:50%;width:20px;height:20px;line-height:18px;font-size:12px;cursor:pointer;padding:0}
 </style>
 </head>
 <body>
-<header><div><b>MIO DE MOI</b> <small>리포트 입력</small></div><span class="sp"></span><button id="toList" hidden>고객 목록</button><button id="logout" hidden>로그아웃</button></header>
+<header><div><b>MIO DE MOI</b> <small>리포트 입력</small></div><span class="sp"></span><button id="tabList" hidden>고객 관리</button><button id="tabBook" hidden>📅 예약 관리</button><button id="toList" hidden>← 고객 목록</button><button id="logout" hidden>로그아웃</button></header>
 <div class="wrap">
 
 <section id="vLogin">
@@ -278,6 +320,33 @@ h4.sh{margin:22px 0 8px;font-size:15px;border-top:1px solid var(--line);padding-
    <button class="btn sm" id="wardM">남성 옷장</button>
    <small class="hint" style="margin:0;flex:1 1 100%">없으면 새로 만들고, 있으면 열어요.</small>
   </div>
+ </div>
+</section>
+
+<section id="vBookings" hidden>
+ <h2>📅 예약 관리</h2>
+ <p class="hint" style="margin-top:0">book.html 로 접수된 예약이에요. 입금이 확인되면 <b>입금 확인(확정)</b>을 눌러 주세요. 같은 날짜·시간에 활성 예약이 있거나 마감한 시간은 예약 페이지에서 회색 <b>마감</b>으로 보여요.</p>
+ <div class="bk-sum" id="bkSum"></div>
+ <div class="card" style="margin-top:12px">
+  <div class="bk-filter" id="bkFilter">
+   <button type="button" class="chip on" data-f="all">전체</button>
+   <button type="button" class="chip" data-f="pending">입금대기</button>
+   <button type="button" class="chip" data-f="confirmed">확정</button>
+   <button type="button" class="chip" data-f="canceled">취소</button>
+  </div>
+  <div id="bkList"><p class="hint">불러오는 중...</p></div>
+ </div>
+ <h2>날짜 · 시간 마감 관리</h2>
+ <div class="card">
+  <p class="hint" style="margin-top:0">마감할 날짜를 고르고, 시간을 누르면 <b>마감 ⇄ 해제</b>가 바뀌어요. <b>종일</b>은 그 날 세 시간을 모두 마감해요.</p>
+  <div class="bk-datebar">
+   <input type="date" id="bkDate">
+   <button class="btn sm ghost" id="bkToday" type="button">오늘</button>
+  </div>
+  <p class="hint" id="bkDateHint"></p>
+  <div class="bk-dayslots" id="bkSlots"></div>
+  <h4 class="sh" style="margin-top:16px">마감된 날짜 <small id="bkBlockCnt"></small></h4>
+  <div class="bk-blocklist" id="bkBlockList"></div>
  </div>
 </section>
 
@@ -475,12 +544,15 @@ try{PW=localStorage.getItem('mio-admin-pw')||''}catch(e){}
 
 function toast(t){$('toast').textContent=t;$('toast').classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').classList.remove('on'),2200)}
 async function api(o){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({pw:PW},o))});const j=await r.json();if(j.error==='pw'){logout();throw new Error('비밀번호가 맞지 않아요')}if(j.error)throw new Error(j.error);return j}
-function view(v){['vLogin','vList','vEdit'].forEach(x=>$(x).hidden=x!==v);$('bar').hidden=v!=='vEdit';$('toList').hidden=v!=='vEdit';$('logout').hidden=v==='vLogin';window.scrollTo(0,0)}
+function view(v){['vLogin','vList','vEdit','vBookings'].forEach(x=>$(x).hidden=x!==v);$('bar').hidden=v!=='vEdit';$('toList').hidden=v!=='vEdit';$('tabList').hidden=!(v==='vList'||v==='vBookings');$('tabBook').hidden=!(v==='vList'||v==='vBookings');$('logout').hidden=v==='vLogin';$('tabList').classList.toggle('on',v==='vList');$('tabBook').classList.toggle('on',v==='vBookings');window.scrollTo(0,0)}
 function logout(){PW='';try{localStorage.removeItem('mio-admin-pw')}catch(e){}view('vLogin')}
 
 $('login').onclick=async()=>{PW=$('pw').value.trim();$('loginMsg').textContent='확인 중...';try{await api({action:'ping'});try{localStorage.setItem('mio-admin-pw',PW)}catch(e){}loadList()}catch(e){$('loginMsg').textContent=e.message}};
 $('logout').onclick=logout;
 $('toList').onclick=()=>{if(dirty&&!confirm('저장하지 않은 내용이 있어요. 목록으로 갈까요?'))return;loadList()};
+$('tabList').onclick=()=>{if(vIsEdit()&&dirty&&!confirm('저장하지 않은 내용이 있어요. 목록으로 갈까요?'))return;loadList()};
+$('tabBook').onclick=()=>{if(vIsEdit()&&dirty&&!confirm('저장하지 않은 내용이 있어요. 예약 관리로 갈까요?'))return;openBookings()};
+function vIsEdit(){return !$('vEdit').hidden}
 $('new').onclick=()=>openEdit({code:'',name:'',values:{'측정 방식':'대면','리포트 종류':'종합'},products:[],photos:[]});
 $('mkAdd').onclick=()=>{
   const tone=$('mkTone').value.trim();if(!tone)return toast('톤 이름을 적어 주세요');
@@ -1851,6 +1923,108 @@ document.addEventListener('dragleave',e=>{const z=e.target.closest('.drop');if(z
 document.addEventListener('drop',e=>{const z=e.target.closest('#secs .item, #prods .ph');if(!z)return;e.preventDefault();z.classList.remove('drop');
   const files=[...e.dataTransfer.files].filter(f=>/^image\//.test(f.type));if(!files.length)return;
   const inp=z.querySelector('input[type=file]');if(!inp)return;const dt=new DataTransfer();(inp.multiple?files:files.slice(0,1)).forEach(f=>dt.items.add(f));inp.files=dt.files;inp.dispatchEvent(new Event('change',{bubbles:true}))});
+
+/* ---------- 예약 관리 (2026-12-20) ----------------------------------------
+   book.html → Edge Function `book` → public.bookings / public.blocked_slots
+   admin Edge Function action: bookings_list · booking_status · slot_block_toggle */
+let BK=null,BKF='all';
+const BK_WK=['10:00','14:00','19:00'],BK_WE=['11:00','15:00','19:00'];
+const BK_ST={pending:'입금대기',confirmed:'확정',canceled:'취소'};
+function bkPark(k){const p=String(k||'').split('-').map(Number);return p.length===3?new Date(p[0],p[1]-1,p[2]):null}
+function bkDateLabel(k){const p=String(k||'').split('-').map(Number);if(p.length!==3)return String(k||'');const d=bkPark(k);return p[1]+'월 '+p[2]+'일 ('+'일월화수목금토'[d.getDay()]+')'}
+function bkSlotsFor(k){const d=bkPark(k);if(!d)return BK_WE;const w=d.getDay();return (w>=1&&w<=4)?BK_WK:BK_WE}
+function todayKey(){const d=new Date(),p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())}
+function fmtTS(iso){if(!iso)return '-';const d=new Date(iso);if(isNaN(d))return esc(String(iso));const p=n=>String(n).padStart(2,'0');return (d.getMonth()+1)+'월 '+d.getDate()+'일 '+p(d.getHours())+':'+p(d.getMinutes())}
+async function openBookings(){
+  view('vBookings');BK=null;$('bkList').innerHTML='<p class="hint">불러오는 중...</p>';$('bkSum').innerHTML='';$('bkSlots').innerHTML='';$('bkBlockList').innerHTML='';
+  if(!$('bkDate').value)$('bkDate').value=todayKey();
+  try{BK=await api({action:'bookings_list'});renderBookings()}catch(e){$('bkList').innerHTML='<p class="hint">'+esc(e.message)+'</p>'}
+}
+function renderBookings(){
+  if(!BK)return;
+  const today=todayKey(),B=(BK.bookings||[]).slice();
+  const cnt={all:B.length,pending:0,confirmed:0,canceled:0};
+  B.forEach(b=>{if(cnt[b.status]!==undefined)cnt[b.status]++});
+  $('bkSum').innerHTML=`<span class="bk-pill">입금대기 <b>${cnt.pending}</b></span><span class="bk-pill">확정 <b>${cnt.confirmed}</b></span><span class="bk-pill">취소 <b>${cnt.canceled}</b></span><span class="bk-pill">전체 <b>${cnt.all}</b></span>`;
+  const list=B.filter(b=>BKF==='all'||b.status===BKF);
+  const up=list.filter(b=>b.booking_date>=today).sort((a,b)=>(a.booking_date+' '+a.booking_time).localeCompare(b.booking_date+' '+b.booking_time));
+  const past=list.filter(b=>b.booking_date<today).sort((a,b)=>(b.booking_date+' '+b.booking_time).localeCompare(a.booking_date+' '+a.booking_time));
+  const card=b=>{
+    const isPast=b.booking_date<today;
+    const acts=[];
+    if(b.status==='pending')acts.push(`<button class="btn sm" data-bk-act="confirm" data-id="${esc(b.id)}">입금 확인(확정)</button>`);
+    if(b.status==='pending'||b.status==='confirmed')acts.push(`<button class="btn sm del" data-bk-act="cancel" data-id="${esc(b.id)}">취소</button>`);
+    if(b.status!=='pending')acts.push(`<button class="btn sm ghost" data-bk-act="pending" data-id="${esc(b.id)}">입금대기로 되돌리기</button>`);
+    const notesRow=b.notes?`<div><dt>요청사항</dt><dd class="bk-notes">${esc(b.notes)}</dd></div>`:'';
+    return `<div class="bk-card ${esc(b.status)}${isPast?' past':''}">
+      <div class="bk-top"><div class="bk-when">${esc(bkDateLabel(b.booking_date))} <b>${esc(b.booking_time)}</b><small>${isPast?'지난 날짜 · ':''}${esc(b.program_label||b.program_key)}${b.sub_option?' · '+esc(b.sub_option):''}</small></div><span class="bk-badge ${esc(b.status)}">${BK_ST[b.status]||esc(b.status)}</span></div>
+      <dl class="bk-info">
+        <div><dt>프로그램</dt><dd>${esc(b.program_label||b.program_key)}</dd></div>
+        <div><dt>예약자</dt><dd><b>${esc(b.customer_name)}</b> · <a href="tel:${esc(String(b.customer_phone||'').replace(/[^\d+]/g,''))}">${esc(b.customer_phone)}</a></dd></div>
+        <div><dt>연락처 복사</dt><dd><button type="button" class="btn sm ghost" data-bk-copy="${esc(b.customer_phone)}" style="padding:4px 10px;font-size:12px">번호 복사</button></dd></div>
+        <div><dt>예상 금액</dt><dd>${esc(b.estimated_price||'-')}${b.deposit_paid?' <span class="bk-badge confirmed" style="margin-left:4px">입금 확인</span>':''}</dd></div>
+        <div><dt>접수 시각</dt><dd>${esc(fmtTS(b.created_at))}</dd></div>
+        ${notesRow}
+      </dl>
+      <div class="bk-acts">${acts.join('')}</div>
+    </div>`;
+  };
+  let html=`<p class="hint" style="margin:8px 0 0">다가오는 예약 ${up.length}건</p>`;
+  html+=up.length?up.map(card).join(''):'<div class="bk-empty">다가오는 예약이 없어요.</div>';
+  if(past.length)html+=`<p class="hint" style="margin:18px 0 0">지난 예약 ${past.length}건</p>`+past.map(card).join('');
+  $('bkList').innerHTML=html;
+  $('bkList').querySelectorAll('[data-bk-act]').forEach(btn=>btn.onclick=()=>bkAct(btn.dataset.id,btn.dataset.bkAct));
+  $('bkList').querySelectorAll('[data-bk-copy]').forEach(btn=>btn.onclick=()=>copy(btn.dataset.bkCopy));
+  renderBlock();
+}
+async function bkAct(id,act){
+  const b=(BK&&BK.bookings||[]).find(x=>x.id===id);if(!b)return;
+  let payload={action:'booking_status',id};
+  if(act==='confirm'){if(!confirm(b.customer_name+' 님 '+bkDateLabel(b.booking_date)+' '+b.booking_time+' 예약을 입금 확인(확정)으로 바꿀까요?'))return;payload.status='confirmed';payload.deposit_paid=true}
+  else if(act==='cancel'){if(!confirm(b.customer_name+' 님 '+bkDateLabel(b.booking_date)+' '+b.booking_time+' 예약을 취소할까요? 취소하면 그 시간은 다시 예약받을 수 있어요.'))return;payload.status='canceled';payload.deposit_paid=false}
+  else if(act==='pending'){if(!confirm(b.customer_name+' 님 예약을 입금대기로 되돌릴까요?'))return;payload.status='pending';payload.deposit_paid=false}
+  else return;
+  try{toast('변경 중...');const j=await api(payload);b.status=j.booking.status;b.deposit_paid=j.booking.deposit_paid;renderBookings();toast(act==='confirm'?'입금 확인(확정)으로 바꿨어요':act==='cancel'?'취소했어요':'입금대기로 되돌렸어요')}
+  catch(e){toast(e.message==='slot_conflict'?'같은 날짜·시간에 이미 활성 예약이 있어요':(e.message||'변경하지 못했어요'))}
+}
+function renderBlock(){
+  const date=$('bkDate').value||'',box=$('bkSlots'),hint=$('bkDateHint');
+  const bl=(BK&&BK.blocked)||[];
+  if(!date){hint.textContent='날짜를 선택해 주세요.';box.innerHTML=''}
+  else{
+    const times=bkSlotsFor(date),isAll=bl.some(x=>x.block_date===date&&x.block_time==='ALL');
+    const bookedSet={};(BK&&BK.bookings||[]).forEach(b=>{if(b.booking_date===date&&(b.status==='pending'||b.status==='confirmed'))bookedSet[b.booking_time]=1});
+    hint.textContent=bkDateLabel(date)+' · '+times.join(' · ')+' (월~목 10·14·19 / 금~일 11·15·19)';
+    let html='';
+    times.forEach(t=>{const blocked=isAll||bl.some(x=>x.block_date===date&&x.block_time===t),booked=!!bookedSet[t];const cls=blocked?'blocked':(booked?'booked':'open');const label=blocked?'마감':(booked?'예약 있음':'예약 가능');html+=`<button type="button" class="bk-slot ${cls}" data-t="${t}"><b>${t}</b><small>${label}</small></button>`});
+    html+=`<button type="button" class="bk-slot ${isAll?'blocked':'open'}" data-t="ALL"><b>종일</b><small>${isAll?'종일 마감됨':'종일 마감하기'}</small></button>`;
+    box.innerHTML=html;
+    box.querySelectorAll('.bk-slot').forEach(btn=>btn.onclick=()=>bkToggle(date,btn.dataset.t));
+  }
+  $('bkBlockCnt').textContent=bl.length?'('+bl.length+'건)':'';
+  $('bkBlockList').innerHTML=bl.length?bl.map(x=>`<span class="bk-chip">${esc(bkDateLabel(x.block_date))} ${x.block_time==='ALL'?'종일':esc(x.block_time)}<button type="button" data-un="${esc(x.block_date)}|${esc(x.block_time)}" aria-label="마감 해제">×</button></span>`).join(''):'<span class="hint" style="margin:0">마감된 날짜·시간이 없어요.</span>';
+  $('bkBlockList').querySelectorAll('[data-un]').forEach(btn=>btn.onclick=()=>{const p=btn.dataset.un.split('|');bkToggle(p[0],p[1])});
+}
+async function bkToggle(date,time){
+  if(!date||!time||!BK)return;
+  const bl=BK.blocked||[];
+  const allBlocked=bl.some(x=>x.block_date===date&&x.block_time==='ALL');
+  if(time!=='ALL'&&allBlocked){toast('종일 마감된 날짜예요. 종일 마감을 먼저 풀어 주세요.');return}
+  if(time!=='ALL'){
+    const booked=(BK.bookings||[]).some(b=>b.booking_date===date&&b.booking_time===time&&(b.status==='pending'||b.status==='confirmed'));
+    const blocked=bl.some(x=>x.block_date===date&&x.block_time===time);
+    if(booked&&!blocked){toast('예약이 있는 시간이에요. 예약을 취소한 뒤 마감할 수 있어요.');return}
+  }
+  try{
+    const j=await api({action:'slot_block_toggle',block_date:date,block_time:time});
+    if(j.blocked){if(!bl.some(x=>x.block_date===date&&x.block_time===time))bl.push(j.slot||{id:'',block_date:date,block_time:time});toast('마감했어요')}
+    else{BK.blocked=bl.filter(x=>!(x.block_date===date&&x.block_time===time));toast('마감을 풀었어요')}
+    renderBookings();
+  }catch(e){toast(e.message||'변경하지 못했어요')}
+}
+$('bkFilter').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;BKF=b.dataset.f||'all';[...$('bkFilter').children].forEach(x=>x.classList.toggle('on',x===b));renderBookings()});
+$('bkDate').addEventListener('change',renderBlock);
+$('bkToday').onclick=()=>{$('bkDate').value=todayKey();renderBlock()};
 
 if(PW){api({action:'ping'}).then(loadList).catch(()=>view('vLogin'))}else view('vLogin');
 

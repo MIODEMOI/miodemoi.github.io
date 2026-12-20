@@ -220,6 +220,18 @@ textarea.inp{height:auto;min-height:96px;padding:12px 14px;line-height:1.7;resiz
 .done-title{margin-top:9px;font-size:clamp(22px,2.8vw,32px);font-weight:500;letter-spacing:-.03em;line-height:1.35;color:var(--ink);text-wrap:balance}
 .done-lead{margin-top:10px;font-size:14px;line-height:1.85;color:var(--ink-2);max-width:34em;text-wrap:balance}
 .preview-tag{display:inline-block;margin-top:14px;padding:5px 11px;border:1px solid var(--sand);background:var(--ivory);font-size:11px;font-weight:500;letter-spacing:-.01em;line-height:1.5;color:#8A6A3E}
+.pay-box{margin-top:16px;padding:17px 17px 16px;border:1px solid var(--sand);background:var(--ivory);min-width:0;scroll-margin-top:88px}
+.pay-box .ib-k{color:#8A6A3E}
+.acct{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:12px}
+.acct-dl{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline}
+.acct-dl>div{display:flex;gap:8px;align-items:baseline}
+.acct-dl dt{font-size:11.5px;color:var(--muted);letter-spacing:-.01em}
+.acct-dl dd{font-size:14px;font-weight:500;color:var(--ink);letter-spacing:-.01em}
+.acct-dl dd.acct-no{font-size:clamp(19px,2.2vw,23px);font-weight:600;letter-spacing:.01em;font-variant-numeric:tabular-nums;line-height:1.3}
+.acct-copy{margin-left:auto;padding:11px 18px;font-size:12.5px;background:#fff;border-color:var(--sand);flex:none}
+.acct-copy:hover{border-color:var(--green);color:var(--green-deep);background:#fff}
+.acct-copy.done{background:var(--green);border-color:var(--green);color:#fff}
+.pay-note{margin-top:12px;font-size:12.5px;line-height:1.8;color:var(--ink-2);letter-spacing:-.005em;text-wrap:pretty}
 .done-card{margin-top:20px;padding:16px 18px 14px;background:var(--mist);border-top:1px solid var(--ink)}
 .dc-t{font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .done-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px;align-items:start}
@@ -272,6 +284,10 @@ footer .f-tel{border-bottom:1px solid #CFCEC9;color:var(--ink-2)}
   .cal-wrap{grid-template-columns:1fr}
   .times{padding-top:4px}
   .done-grid{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  .acct{flex-direction:column;align-items:stretch;gap:12px}
+  .acct-copy{margin-left:0;width:100%}
 }
 @media (max-width:720px){
   .top{position:static}
@@ -410,7 +426,6 @@ footer .f-tel{border-bottom:1px solid #CFCEC9;color:var(--ink-2)}
       <div class="step-head">
         <p class="step-kicker"><span class="step-no">02</span>Date &amp; Time</p>
         <h2 class="step-title" id="s2t">날짜와 시간을 선택해 주세요</h2>
-        <p class="step-note">예약은 하루 3팀, 1:1 프라이빗으로 진행합니다. <span class="nw">월~목요일 10:00 · 14:00 · 19:00</span>, <span class="nw">금~일요일 11:00 · 15:00 · 19:00</span>입니다.</p>
       </div>
 
       <div class="cal-wrap">
@@ -468,11 +483,6 @@ footer .f-tel{border-bottom:1px solid #CFCEC9;color:var(--ink-2)}
           <input class="inp" id="fPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" maxlength="13">
           <p class="f-err" id="errPhone"></p>
         </div>
-        <div class="field field-full" id="fldEmail">
-          <label class="f-label" for="fEmail">이메일 <em>필수</em></label>
-          <input class="inp" id="fEmail" name="email" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com" maxlength="80">
-          <p class="f-err" id="errEmail"></p>
-        </div>
         <div class="field field-full" id="fldReq">
           <label class="f-label" for="fReq">추가 요청사항 <em class="opt">선택</em></label>
           <textarea class="inp" id="fReq" name="req" rows="3" placeholder="궁금한 점이나 요청하실 내용이 있으면 적어 주세요." maxlength="300"></textarea>
@@ -491,18 +501,33 @@ footer .f-tel{border-bottom:1px solid #CFCEC9;color:var(--ink-2)}
         <p class="err" id="errConsent" hidden>개인정보 처리방침과 이용약관에 모두 동의해 주세요.</p>
       </div>
 
-      <p class="submit-note">제출하시면 접수만 된 상태이며, <b>예약금 20,000원 입금이 확인되면 예약이 확정</b>됩니다. 차액은 방문 당일 현장에서 결제하시면 됩니다.</p>
+      <p class="err" id="errSubmit" hidden></p>
+      <p class="submit-note">제출하시면 예약이 접수되며, <b>접수 후 안내되는 계좌로 예약금 20,000원을 입금하시면 확인 후 예약이 확정</b>됩니다. 차액은 방문 당일 현장에서 결제하시면 됩니다.</p>
       <button class="btn submit-btn" type="submit">예약 접수하기 <span class="ar">→</span></button>
     </section>
 
   </form>
 
-  <!-- 04 접수 완료 프리뷰 -->
+  <!-- 04 접수 완료 -->
   <section class="done" id="done" hidden aria-labelledby="doneT">
     <p class="step-kicker"><span class="step-no">04</span>Complete</p>
     <h2 class="done-title" id="doneT">예약이 접수되었습니다.</h2>
     <p class="done-lead">예약금 20,000원 입금이 확인되면 예약이 확정됩니다. 아래 내용을 확인해 주세요.</p>
-    <p class="preview-tag">시안 미리보기 · 실제 저장과 결제는 진행되지 않았습니다.</p>
+    <p class="preview-tag">예약 접수 완료 · 아래 계좌로 예약금 20,000원을 입금해 주세요.</p>
+
+    <div class="pay-box" aria-labelledby="payT">
+      <p class="ib-k">Deposit account</p>
+      <h3 class="ib-t" id="payT">예약금 20,000원 입금 계좌</h3>
+      <div class="acct">
+        <dl class="acct-dl">
+          <div><dt>은행</dt><dd>국민은행</dd></div>
+          <div><dt>계좌번호</dt><dd class="acct-no" id="acctNo">569201-01-436276</dd></div>
+          <div><dt>예금주</dt><dd>미오드모이</dd></div>
+        </dl>
+        <button class="btn-line acct-copy" type="button" id="copyAcct">계좌번호 복사</button>
+      </div>
+      <p class="pay-note">위 계좌로 예약금 20,000원을 입금해 주시면 확인 후 예약 확정 문자를 보내드립니다. 나머지 차액은 방문 당일 현장에서 결제하실 수 있어요 (카드·동백전·간편결제 가능).</p>
+    </div>
 
     <div class="done-card">
       <p class="dc-t">예약 내용</p>
@@ -511,7 +536,6 @@ footer .f-tel{border-bottom:1px solid #CFCEC9;color:var(--ink-2)}
         <div><dt>일시</dt><dd id="dnWhen"></dd></div>
         <div><dt>예약자</dt><dd id="dnName"></dd></div>
         <div><dt>연락처</dt><dd id="dnPhone"></dd></div>
-        <div><dt>이메일</dt><dd id="dnEmail" style="overflow-wrap:anywhere"></dd></div>
         <div id="dnReqRow" hidden><dt>요청사항</dt><dd id="dnReq"></dd></div>
         <div><dt>예상 금액</dt><dd id="dnPrice"></dd></div>
         <div><dt>예약금</dt><dd><b>20,000원</b><span class="sum-inline">입금 확인 후 확정 · 차액은 방문 당일 현장 결제</span></dd></div>
@@ -524,8 +548,8 @@ footer .f-tel{border-bottom:1px solid #CFCEC9;color:var(--ink-2)}
         <h3 class="ib-t">예약금 20,000원 · 입금 확인 후 확정</h3>
         <ol class="dep-steps">
           <li><b>접수 완료</b><span>지금은 접수만 된 상태입니다.</span></li>
-          <li><b>예약금 20,000원</b><span>문자로 보내드리는 <b>페이앱 결제 링크</b> 또는 안내드리는 계좌로 예약금을 보내 주세요.</span></li>
-          <li><b>예약 확정</b><span>입금이 확인되면 예약 확정 문자를 보내드립니다. 차액은 방문 당일 현장에서 결제하시면 됩니다.</span></li>
+          <li><b>예약금 20,000원</b><span>위 <b>국민은행 569201-01-436276(예금주 미오드모이)</b> 계좌로 입금해 주세요.</span></li>
+          <li><b>예약 확정</b><span>입금이 확인되면 예약 확정 문자를 보내드립니다. 차액은 방문 당일 현장에서 결제하실 수 있어요 (카드·동백전·간편결제 가능).</span></li>
         </ol>
         <p class="ib-note">당일 취소·변경은 어렵고, 노쇼 시 예약금은 환불되지 않습니다. 자세한 기준은 <a href="terms.html" target="_blank" rel="noopener">이용약관 및 환불 규정</a>에서 확인해 주세요.</p>
       </div>
@@ -595,7 +619,14 @@ footer .f-tel{border-bottom:1px solid #CFCEC9;color:var(--ink-2)}
     body_shopper:{label:'체형 · 얼굴형 분석 (대면) + 퍼스널쇼퍼', price:'390,000원부터', sub:'체형 · 얼굴형 분석 150,000원 + 퍼스널쇼퍼 2시간 240,000원'}
   };
 
-  var S = {prog:null, makeup:'oneday', date:null, time:null};
+  var BOOK_API = 'https://faewczlsnpsrfitptmmr.supabase.co/functions/v1/book';
+  var TIMES_HINT_DEFAULT = '날짜를 선택하면 예약 가능한 시간이 표시됩니다.';
+  var TIMES_HINT_LOADING = '예약 현황을 불러오는 중입니다...';
+  var TIMES_HINT_FAIL = '예약 현황을 불러오지 못했어요. 새로고침 후 다시 확인해 주세요.';
+  var ERR_WHEN_DEFAULT = '날짜와 시간을 모두 선택해 주세요.';
+
+  var S = {prog:null, makeup:'oneday', date:null, time:null,
+           avail:{booked:{}, blocked:{}}, availLoaded:false, availFailed:false, submitting:false};
 
   var $ = function(id){ return document.getElementById(id); };
   var form = $('bookForm'), done = $('done'), stepsNav = $('stepsNav');
@@ -605,7 +636,8 @@ footer .f-tel{border-bottom:1px solid #CFCEC9;color:var(--ink-2)}
   var errProg = $('errProg'), errWhen = $('errWhen');
   var sumProg = $('sumProg'), sumProgSub = $('sumProgSub'), sumWhen = $('sumWhen'), sumPrice = $('sumPrice');
   var shopperNote = $('shopperNote'), bodyTag = $('bodyTag'), makeupSub = $('makeupSub');
-  var fName = $('fName'), fPhone = $('fPhone'), fEmail = $('fEmail'), fReq = $('fReq');
+  var fName = $('fName'), fPhone = $('fPhone'), fReq = $('fReq');
+  var errSubmit = $('errSubmit');
   var agreePrivacy = $('agreePrivacy'), agreeTerms = $('agreeTerms'), consents = $('consents'), errConsent = $('errConsent');
 
   /* ---------- 날짜 유틸 ---------- */
@@ -680,9 +712,25 @@ footer .f-tel{border-bottom:1px solid #CFCEC9;color:var(--ink-2)}
     return (dow >= 1 && dow <= 4) ? SLOT_TIMES_WEEKDAY : SLOT_TIMES_WEEKEND;
   }
 
-  function closedFor(k){
-    var times = slotTimesFor(k);
-    return [times[1]];
+  /* 실제 예약·마감 현황 (book Edge Function GET — 날짜·시간 외 개인정보 없음) */
+  function loadAvailability(){
+    return fetch(BOOK_API, {method:'GET', cache:'no-store'})
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        if (!j || !j.ok) throw new Error('bad');
+        var booked = {}, blocked = {};
+        (j.booked || []).forEach(function(x){ booked[x.date + '|' + x.time] = 1; });
+        (j.blocked || []).forEach(function(x){ blocked[x.date + '|' + x.time] = 1; });
+        S.avail = {booked: booked, blocked: blocked};
+        S.availLoaded = true;
+        S.availFailed = false;
+      })
+      .catch(function(){ S.availLoaded = true; S.availFailed = true; })
+      .then(function(){ if (S.date) renderSlots(); });
+  }
+
+  function slotFull(date, time){
+    return !!(S.avail.blocked[date + '|ALL'] || S.avail.blocked[date + '|' + time] || S.avail.booked[date + '|' + time]);
   }
 
   function renderCal(){
@@ -737,21 +785,33 @@ footer .f-tel{border-bottom:1px solid #CFCEC9;color:var(--ink-2)}
   function renderSlots(){
     if (!S.date){
       timesDateFormat.textContent = '';
+      timesHint.textContent = TIMES_HINT_DEFAULT;
       timesHint.hidden = false;
       slotGrid.hidden = true;
       timesNote.hidden = true;
       return;
     }
     timesDateFormat.textContent = koDate(S.date);
-    timesHint.hidden = true;
+    if (!S.availLoaded){
+      timesHint.textContent = TIMES_HINT_LOADING;
+      timesHint.hidden = false;
+      slotGrid.hidden = true;
+      timesNote.hidden = true;
+      return;
+    }
+    if (S.availFailed){
+      timesHint.textContent = TIMES_HINT_FAIL;
+      timesHint.hidden = false;
+    } else {
+      timesHint.hidden = true;
+    }
     slotGrid.hidden = false;
     timesNote.hidden = false;
 
-    var closed = closedFor(S.date);
     var times = slotTimesFor(S.date);
     var html = '';
     for (var i = 0; i < times.length; i++){
-      var t = times[i], full = closed.indexOf(t) > -1, on = (S.time === t);
+      var t = times[i], full = slotFull(S.date, t), on = (S.time === t && !full);
       var cls = 'slot' + (on ? ' is-on' : '');
       html += '<button type="button" class="' + cls + '" data-time="' + t + '" aria-pressed="' + (on ? 'true' : 'false') + '"' + (full ? ' disabled' : '') + '><span>' + t + '</span>' + (full ? '<em>마감</em>' : '') + '</button>';
     }
@@ -841,18 +901,19 @@ footer .f-tel{border-bottom:1px solid #CFCEC9;color:var(--ink-2)}
     fld.classList.remove('is-err');
   }
   fName.addEventListener('input', function(){ clearFieldErr('fldName'); });
-  fEmail.addEventListener('input', function(){ clearFieldErr('fldEmail'); });
   agreePrivacy.addEventListener('change', function(){ errConsent.hidden = true; consents.classList.remove('is-err'); });
   agreeTerms.addEventListener('change', function(){ errConsent.hidden = true; consents.classList.remove('is-err'); });
 
   form.addEventListener('submit', function(e){
     e.preventDefault();
+    if (S.submitting) return;
     var ok = true, firstBad = null;
 
     if (!S.prog){ errProg.hidden = false; ok = false; firstBad = firstBad || errProg; }
     else errProg.hidden = true;
 
-    if (!S.date || !S.time){ errWhen.hidden = false; ok = false; firstBad = firstBad || errWhen; }
+    if (!S.date || !S.time){ errWhen.textContent = ERR_WHEN_DEFAULT; errWhen.hidden = false; ok = false; firstBad = firstBad || errWhen; }
+    else if (slotFull(S.date, S.time)){ errWhen.textContent = '선택한 시간은 마감되었습니다. 다른 시간을 선택해 주세요.'; errWhen.hidden = false; ok = false; firstBad = firstBad || errWhen; }
     else errWhen.hidden = true;
 
     var name = fName.value.trim();
@@ -863,11 +924,6 @@ footer .f-tel{border-bottom:1px solid #CFCEC9;color:var(--ink-2)}
     if (!digits){ setFieldErr('fldPhone', '휴대폰 번호를 입력해 주세요.'); ok = false; firstBad = firstBad || fPhone; }
     else if (!/^01[016789]\d{7,8}$/.test(digits)){ setFieldErr('fldPhone', '휴대폰 번호를 정확히 입력해 주세요. 예: 010-1234-5678'); ok = false; firstBad = firstBad || fPhone; }
     else clearFieldErr('fldPhone');
-
-    var email = fEmail.value.trim();
-    if (!email){ setFieldErr('fldEmail', '이메일을 입력해 주세요.'); ok = false; firstBad = firstBad || fEmail; }
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ setFieldErr('fldEmail', '이메일 주소를 정확히 입력해 주세요.'); ok = false; firstBad = firstBad || fEmail; }
-    else clearFieldErr('fldEmail');
 
     if (!agreePrivacy.checked || !agreeTerms.checked){
       errConsent.hidden = false; consents.classList.add('is-err'); ok = false;
@@ -884,10 +940,58 @@ footer .f-tel{border-bottom:1px solid #CFCEC9;color:var(--ink-2)}
       return;
     }
 
-    showDone({ name: name, phone: fmtPhone(digits), email: email, req: fReq.value.trim() });
+    /* 실제 저장 — book Edge Function POST */
+    errSubmit.hidden = true;
+    S.submitting = true;
+    var submitBtn = form.querySelector('.submit-btn');
+    if (submitBtn){ submitBtn.disabled = true; submitBtn.textContent = '접수 중...'; }
+
+    var payload = {
+      program_key: S.prog,
+      sub_option: (S.prog === 'makeup') ? S.makeup : null,
+      booking_date: S.date,
+      booking_time: S.time,
+      customer_name: name,
+      customer_phone: fmtPhone(digits),
+      notes: fReq.value.trim()
+    };
+
+    fetch(BOOK_API, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload)})
+      .then(function(r){
+        return r.json().then(function(j){ return {status: r.status, body: j}; })
+                   .catch(function(){ return {status: r.status, body: null}; });
+      })
+      .then(function(res){
+        if (res.status === 200 && res.body && res.body.ok){
+          S.avail.booked[S.date + '|' + S.time] = 1;
+          showDone({name: name, phone: fmtPhone(digits), req: fReq.value.trim()});
+          return;
+        }
+        var msg = (res.body && res.body.message) || '예약 접수 중 문제가 생겼어요. 잠시 후 다시 시도하시거나 카카오톡으로 문의해 주세요.';
+        if (res.status === 409){
+          S.time = null;
+          errWhen.textContent = msg;
+          errWhen.hidden = false;
+          loadAvailability();
+          renderSlots();
+          updateUI();
+          errWhen.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } else {
+          errSubmit.textContent = msg;
+          errSubmit.hidden = false;
+        }
+      })
+      .catch(function(){
+        errSubmit.textContent = '네트워크 연결을 확인한 뒤 다시 시도해 주세요.';
+        errSubmit.hidden = false;
+      })
+      .then(function(){
+        S.submitting = false;
+        if (submitBtn){ submitBtn.disabled = false; submitBtn.innerHTML = '예약 접수하기 <span class="ar">→</span>'; }
+      });
   });
 
-  /* ---------- 04 접수 완료 프리뷰 ---------- */
+  /* ---------- 04 접수 완료 ---------- */
   function showDone(d){
     var info = currentInfo();
     $('dnProg').textContent = info ? info.label : '';
@@ -897,7 +1001,6 @@ footer .f-tel{border-bottom:1px solid #CFCEC9;color:var(--ink-2)}
     $('dnWhen').textContent = koDate(S.date) + ' ' + S.time;
     $('dnName').textContent = d.name;
     $('dnPhone').textContent = d.phone;
-    $('dnEmail').textContent = d.email;
     if (d.req){ $('dnReqRow').hidden = false; $('dnReq').textContent = d.req; }
     else { $('dnReqRow').hidden = true; $('dnReq').textContent = ''; }
     $('dnPrice').textContent = info ? info.price : '';
@@ -908,18 +1011,46 @@ footer .f-tel{border-bottom:1px solid #CFCEC9;color:var(--ink-2)}
     window.scrollTo({ top: 0, behavior: 'auto' });
   }
 
+  /* 계좌번호 복사 버튼 */
+  var copyAcct = $('copyAcct');
+  if (copyAcct){
+    copyAcct.addEventListener('click', function(){
+      var num = '569201-01-436276';
+      var doneCb = function(){
+        copyAcct.textContent = '계좌번호 복사됨 ✓';
+        copyAcct.classList.add('done');
+        clearTimeout(copyAcct._t);
+        copyAcct._t = setTimeout(function(){ copyAcct.textContent = '계좌번호 복사'; copyAcct.classList.remove('done'); }, 2200);
+      };
+      var fallback = function(){
+        var ta = document.createElement('textarea');
+        ta.value = num; ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); doneCb(); } catch(err){ window.prompt('계좌번호를 길게 눌러 복사해 주세요', num); }
+        document.body.removeChild(ta);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(num).then(doneCb).catch(fallback);
+      else fallback();
+    });
+  }
+
   $('againBtn').addEventListener('click', function(){
     form.reset();
-    S = {prog:null, makeup:'oneday', date:null, time:null};
-    errProg.hidden = true; errWhen.hidden = true;
+    S.prog = null; S.makeup = 'oneday'; S.date = null; S.time = null; S.submitting = false;
+    errProg.hidden = true; errWhen.hidden = true; errWhen.textContent = ERR_WHEN_DEFAULT;
+    errSubmit.hidden = true;
     errConsent.hidden = true; consents.classList.remove('is-err');
-    clearFieldErr('fldName'); clearFieldErr('fldPhone'); clearFieldErr('fldEmail');
+    clearFieldErr('fldName'); clearFieldErr('fldPhone');
     done.hidden = true;
     form.hidden = false;
+    var sb = form.querySelector('.submit-btn');
+    if (sb){ sb.disabled = false; sb.innerHTML = '예약 접수하기 <span class="ar">→</span>'; }
     renderProgs();
     renderCal();
     renderSlots();
     updateUI();
+    loadAvailability();
     window.scrollTo({ top: 0, behavior: 'auto' });
   });
 
@@ -928,6 +1059,7 @@ footer .f-tel{border-bottom:1px solid #CFCEC9;color:var(--ink-2)}
   renderCal();
   renderSlots();
   updateUI();
+  loadAvailability();
 })();
 </script>
 </body></html>
