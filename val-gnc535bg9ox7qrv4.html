@@ -296,12 +296,12 @@ function bandOf(stepName){
 }
 function stepForL(L){ return stepOfL(nearestL(L)); }
 
-/* ---------- steps: 10 (N1-N10, L* 5..95) / 11 (N0-N10, L* 0..100) ---------- */
+/* ---------- steps: 10 (N1-N10, L* 5..95) / 11 (N0-N10, L* 0..100), laid out high->low (top: N10, bottom: N1/N0) ---------- */
 var steps = [];
 function makeSteps(){
   var arr = [], i;
-  if(state.layout === 10){ for(i = 1; i <= 10; i++) arr.push({ name:'N' + i, L: i * 10 - 5 }); }
-  else { for(i = 0; i <= 10; i++) arr.push({ name:'N' + i, L: i * 10 }); }
+  if(state.layout === 10){ for(i = 10; i >= 1; i--) arr.push({ name:'N' + i, L: i * 10 - 5 }); }
+  else { for(i = 10; i >= 0; i--) arr.push({ name:'N' + i, L: i * 10 }); }
   arr.forEach(function(s){ s.rgb = lstarToRgb(s.L); s.tc = pickTextColor(s.rgb); });
   steps = arr;
 }
