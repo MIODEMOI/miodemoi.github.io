@@ -335,14 +335,18 @@ details p{font-size:13px;color:var(--muted);padding:0 40px 20px 0;line-height:1.
 .book-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(22px,2.8vw,32px)}
 .book-note{margin-top:14px;font-size:11.5px;line-height:1.7;color:var(--muted)}
 .book-note b{font-weight:600;color:var(--ink-2)}
-.cal-embed{margin-top:clamp(18px,2.2vw,26px);border:0;background:transparent;border-radius:2px}
-.cal-embed>div{border-radius:2px}
-#my-cal-inline-private{min-height:380px;overflow:visible}
-#my-cal-inline-private cal-inline{display:block!important;height:auto!important;min-height:0!important;overflow:visible!important;align-items:flex-start!important}
-.cal-embed{scroll-margin-top:110px}
-.cal-hint{margin:0 0 10px;font-size:11.5px;line-height:1.7;color:var(--muted)}
+.book-card{background:var(--paper);border:1px solid var(--line);padding:clamp(24px,3vw,38px);display:flex;flex-direction:column;align-items:flex-start;scroll-margin-top:110px}
+.book-card .bc-kicker{font-size:10px;font-weight:600;letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--green)}
+.book-card .bc-title{margin-top:12px;font-size:clamp(22px,2.4vw,30px);font-weight:500;letter-spacing:-.022em;line-height:1.42;color:var(--ink)}
+.book-card .bc-lead{margin-top:8px;font-size:15px;line-height:1.8;letter-spacing:-.005em;color:var(--ink-2)}
+.book-card .bc-lead strong{font-weight:700;color:var(--ink)}
+.book-card .bc-rows{margin-top:20px;width:100%;border-top:1px solid var(--ink)}
+.book-card .bc-rows div{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--line-2)}
+.book-card .bc-rows dt{font-size:10.5px;letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.book-card .bc-rows dd{font-size:13.5px;color:var(--ink);letter-spacing:-.005em}
+.book-card .btn{margin-top:24px;width:100%}
+.book-card .bc-note{margin-top:12px;font-size:11.5px;line-height:1.7;color:var(--muted)}
 .book-main{display:flex;flex-direction:column;gap:clamp(22px,2.8vw,34px)}
-.book-block>.cal-embed{max-width:none;margin:0}
 section[id],.sec[id]{scroll-margin-top:84px}
 .visit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.8vw,40px);margin-top:clamp(24px,3vw,36px)}
 .visit-grid h3{font-size:10px;font-weight:600;letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--muted)}
@@ -404,13 +408,12 @@ footer nav a:hover{color:var(--ink)}
 .cta-bar .cb-s{margin-left:auto;font-size:10px;letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--muted);white-space:nowrap}
 .cta-bar .cb-ar{flex:none;width:34px;height:34px;border-radius:999px;background:var(--green-deep);color:#fff;display:grid;place-items:center;font-size:12px}
 
-.cal-alt{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:10px;padding:14px 2px 0}
 footer .f-tel{border-bottom:1px solid #CFCEC9;color:var(--ink-2)}
 /* ---------- responsive ---------- */
 @media (max-width:1080px){
   .about-grid,.color-grid,.book-block{grid-template-columns:1fr;gap:clamp(26px,3.6vw,40px)}
   .book-main{display:contents}
-  .book-block>.cal-embed{order:1;max-width:100%}
+  .book-block>.book-card{order:1;max-width:100%}
   .book-block>.book-main>div:nth-child(1){order:0}
   .book-block>.book-main>div:nth-child(2){order:2}
   .about-media{max-width:620px}
@@ -488,8 +491,6 @@ footer .f-tel{border-bottom:1px solid #CFCEC9;color:var(--ink-2)}
   .looks-grid,.cases-pair,.rev-grid{grid-template-columns:1fr}
   .cta-bar{display:flex}
   body.cta-bar-on{padding-bottom:64px}
-  .cal-alt{justify-content:stretch}
-  .cal-alt .btn-line{width:100%}
   .book{grid-template-columns:1fr;gap:20px}
   .book-copy{grid-template-columns:1fr}
   .book-cover{display:none}
@@ -988,10 +989,11 @@ sessionStorage.setItem(K,JSON.stringify({utm_source:c(u.get('utm_source')),utm_m
         <div><dt>그 외</dt><dd>지정 시간 외 예약은 문의 시 조율합니다</dd></div>
       </dl>
       <div class="book-cta">
-        <a class="btn" href="https://m.booking.naver.com/booking/13/bizes/1050893">네이버 예약 <span class="ar">↗</span></a>
+        <a class="btn" href="book.html">미오드모이 예약하기 <span class="ar">→</span></a>
+        <a class="btn-line" href="https://m.booking.naver.com/booking/13/bizes/1050893">네이버 예약 <span class="ar">↗</span></a>
         <a class="btn-line" href="https://open.kakao.com/o/scwBObIi">카카오톡 문의 <span class="ar">↗</span></a>
       </div>
-      <p class="book-note"><b>아래 캘린더에서 바로 예약하실 수 있습니다.</b> 예약금 <b>20,000원</b>은 노쇼 방지 차원에서 받고 있으며, 입금이 확인되면 예약이 확정되고 <b>차액만 현장에서 결제</b>하시면 됩니다. 타 사이트 우선 예약으로 실제 예약 가능한 시간과 다를 수 있고, 예약금 입금을 위해 순차적으로 연락드려 고객님이 원하는 시간대를 조율해 드립니다.</p>
+      <p class="book-note"><b>예약 페이지에서 바로 예약하실 수 있습니다.</b> 예약금 <b>20,000원</b>은 노쇼 방지 차원에서 받고 있으며, 입금이 확인되면 예약이 확정되고 <b>차액만 현장에서 결제</b>하시면 됩니다. 타 사이트 우선 예약으로 실제 예약 가능한 시간과 다를 수 있고, 예약금 입금을 위해 순차적으로 연락드려 고객님이 원하는 시간대를 조율해 드립니다.</p>
     </div>
     <div>
       <div class="visit-grid" style="grid-template-columns:1fr;margin-top:0">
@@ -1013,49 +1015,16 @@ sessionStorage.setItem(K,JSON.stringify({utm_source:c(u.get('utm_source')),utm_m
       </div>
     </div>
     </div>
-    <div class="cal-embed">
-      <p class="cal-hint">날짜를 선택하면 그날의 예약 가능한 시간이 이어서 표시됩니다.</p>
-      <!-- Cal inline embed code begins -->
-      <div style="width:100%;min-height:520px;overflow:hidden" id="my-cal-inline-private"></div>
-      <script type="text/javascript">
-      (function (C, A, L) {
-        let p = function (a, ar) { a.q.push(ar); };
-        let d = C.document;
-        C.Cal = C.Cal || function () {
-          let cal = C.Cal;
-          let ar = arguments;
-          if (!cal.loaded) {
-            cal.ns = {};
-            cal.q = cal.q || [];
-            d.head.appendChild(d.createElement("script")).src = A;
-            cal.loaded = true;
-          }
-          if (ar[0] === L) {
-            const api = function () { p(api, arguments); };
-            const namespace = ar[1];
-            api.q = api.q || [];
-            if (typeof namespace === "string") {
-              cal.ns[namespace] = cal.ns[namespace] || api;
-              p(cal.ns[namespace], ar);
-              p(cal, ["initNamespace", namespace]);
-            } else p(cal, ar);
-            return;
-          }
-          p(cal, ar);
-        };
-      })(window, "https://app.cal.com/embed/embed.js", "init");
-      Cal("init", "private", { origin: "https://app.cal.com" });
-      Cal.config = Cal.config || {};
-      Cal.config.forwardQueryParams = true;
-      Cal.ns.private("inline", {
-        elementOrSelector: "#my-cal-inline-private",
-        config: { layout: "month_view", useSlotsViewOnSmallScreen: "true", theme: "light" },
-        calLink: "miodemoi/private",
-      });
-      Cal.ns.private("ui", { theme: "light", hideEventTypeDetails: true, layout: "month_view" });
-      </script>
-      <!-- Cal inline embed code ends -->
-      <p class="cal-alt"><a class="btn-line" href="https://cal.com/miodemoi/private" target="_blank" rel="noopener">새 창에서 전체 시간표로 예약하기 <span class="ar">↗</span></a></p>
+    <div class="book-card">
+      <p class="bc-kicker">Book online</p>
+      <p class="bc-title">1:1 프라이빗 예약</p>
+      <p class="bc-lead">컨설팅 퀄리티를 위해 <strong>하루 세 팀만</strong> 운영합니다.</p>
+      <dl class="bc-rows">
+        <div><dt>예약</dt><dd>예약 페이지에서 날짜·시간 선택</dd></div>
+        <div><dt>예약금</dt><dd>20,000원 · 입금 확인 후 확정</dd></div>
+      </dl>
+      <a class="btn" href="book.html">예약 페이지에서 예약하기 <span class="ar">→</span></a>
+      <p class="bc-note">예약 페이지에서 실제 예약·마감 현황을 바로 확인하실 수 있습니다.</p>
     </div>
   </div>
   <div class="caution">
@@ -1128,7 +1097,6 @@ sessionStorage.setItem(K,JSON.stringify({utm_source:c(u.get('utm_source')),utm_m
     if(h.charAt(0)==='#'){if(h==='#book')send('click_book');return;}
     if(h.indexOf('tel:')===0){send('click_call');return;}
     if(h.indexOf('booking.naver.com')>-1||h.indexOf('naver.me')>-1){send('click_naver_booking');return;}
-    if(h.indexOf('cal.com')>-1){send('click_cal_booking');return;}
     if(h.indexOf('kakao.com')>-1){send('click_kakao');return;}
     if(h.indexOf('instagram.com')>-1){send('click_instagram');return;}
     if(h.indexOf('smartstore.naver.com')>-1){send('click_pay');return;}
