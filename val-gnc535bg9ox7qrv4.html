@@ -16,15 +16,15 @@
 <meta property="og:site_name" content="미오드모이 MIO DE MOI">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="명도체크 카메라 · 실시간 B&W 그레이스케일 | 미오드모이">
-<meta property="og:description" content="측정할 곳을 탭하면 N1–N10 명도 단계와 L* 값을 바로 보여드려요. 흰 천·A4용지로 화이트 기준점을 보정하고, 10단계·11단계 명도를 비교해 PNG로 저장할 수 있어요. 미오드모이 스튜디오 도구.">
+<meta property="og:description" content="측정할 곳을 탭하면 밝은 색 N1부터 어두운 색 N10까지의 명도 단계와 L* 값을 바로 보여드려요. 흰 천·A4용지로 화이트 기준점을 보정하고, 10단계·11단계 명도를 비교해 PNG로 저장할 수 있어요. 미오드모이 스튜디오 도구.">
 <meta property="og:url" content="https://miodemoi.shop/val-gnc535bg9ox7qrv4.html">
 <meta property="og:image" content="https://miodemoi.shop/og_valcheck.jpg?v=20261224">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="명도체크 카메라 — 실시간 B&W 그레이스케일, 화이트 기준점 보정, N1–N10 명도 바">
+<meta property="og:image:alt" content="명도체크 카메라 — 실시간 B&W 그레이스케일, 화이트 기준점 보정, N1–N10 명도 바(위가 N1 밝음, 아래가 N10 어두움)">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="명도체크 카메라 · 실시간 B&W 그레이스케일 | 미오드모이">
-<meta name="twitter:description" content="측정할 곳을 탭하면 N1–N10 명도 단계와 L* 값을 바로 보여드려요. 흰 천·A4용지로 화이트 기준점을 보정하고, 10단계·11단계 명도를 비교해 PNG로 저장할 수 있어요. 미오드모이 스튜디오 도구.">
+<meta name="twitter:description" content="측정할 곳을 탭하면 밝은 색 N1부터 어두운 색 N10까지의 명도 단계와 L* 값을 바로 보여드려요. 흰 천·A4용지로 화이트 기준점을 보정하고, 10단계·11단계 명도를 비교해 PNG로 저장할 수 있어요. 미오드모이 스튜디오 도구.">
 <meta name="twitter:image" content="https://miodemoi.shop/og_valcheck.jpg?v=20261224">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -170,7 +170,7 @@ button:focus-visible{outline:2px solid rgba(255,255,255,.85);outline-offset:2px}
   color:rgba(255,255,255,.56);transition:color .15s ease}
 .optbtn[aria-pressed="true"]{color:#fff}
 .optbtn[aria-pressed="true"]::after{content:"";position:absolute;left:50%;bottom:6px;width:3px;height:3px;margin-left:-1.5px;border-radius:50%;background:#fff}
-.calbtn{min-width:0;padding:0 9px;font-size:11.5px;letter-spacing:.01em;border-radius:999px}
+.calbtn{flex:0 0 auto;width:auto;min-width:0;padding:0 14px;font-size:11.5px;letter-spacing:.01em;white-space:nowrap;border-radius:999px}
 .calbtn:active{opacity:.82}
 .calbtn[aria-pressed="true"]{color:#fff;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.78)}
 .calbtn[aria-pressed="true"]::after{display:none}
@@ -280,7 +280,7 @@ button:focus-visible{outline:2px solid rgba(255,255,255,.85);outline-offset:2px}
       <div class="optgroup" id="segSteps" role="group" aria-label="명도 단계">
         <span class="optlabel" aria-hidden="true">단계</span>
         <button type="button" class="optbtn" data-layout="10" aria-pressed="true" aria-label="N1–N10 10단계">10</button>
-        <button type="button" class="optbtn" data-layout="11" aria-pressed="false" aria-label="N0–N10 11단계">11</button>
+        <button type="button" class="optbtn" data-layout="11" aria-pressed="false" aria-label="N1–N11 11단계">11</button>
       </div>
       <button type="button" class="optbtn calbtn" id="calBtn" aria-pressed="false" aria-label="화이트 기준 보정">화이트 보정</button>
       <div class="optgroup" id="segTone" role="group" aria-label="프레임 톤">
@@ -380,18 +380,18 @@ function calibrateL(rgb, whiteRefY, layout){
 function bandOf(stepName){
   var n = parseInt(String(stepName).replace(/[^0-9]/g, ''), 10);
   if(isNaN(n)) n = 5;
-  if(n <= 3) return '저명도';
+  if(n <= 3) return '고명도';
   if(n <= 7) return '중명도';
-  return '고명도';
+  return '저명도';
 }
 function stepForL(L){ return stepOfL(nearestL(L)); }
 
-/* ---------- steps: 10 (N1-N10, L* 5..95) / 11 (N0-N10, L* 0..100), laid out high->low (top: N10, bottom: N1/N0) ---------- */
+/* ---------- steps: 10 (N1-N10, L* 95..5) / 11 (N1-N11, L* 100..0), laid out high->low (top: N1 bright, bottom: N10/N11 dark) ---------- */
 var steps = [];
 function makeSteps(){
   var arr = [], i;
-  if(state.layout === 10){ for(i = 10; i >= 1; i--) arr.push({ name:'N' + i, L: i * 10 - 5 }); }
-  else { for(i = 10; i >= 0; i--) arr.push({ name:'N' + i, L: i * 10 }); }
+  if(state.layout === 10){ for(i = 1; i <= 10; i++) arr.push({ name:'N' + i, L: 105 - i * 10 }); }
+  else { for(i = 1; i <= 11; i++) arr.push({ name:'N' + i, L: 110 - i * 10 }); }
   arr.forEach(function(s){ s.rgb = lstarToRgb(s.L); s.tc = pickTextColor(s.rgb); });
   steps = arr;
 }
@@ -1154,7 +1154,7 @@ function tutCenterHole(){
 }
 function tutGetHole(i){
   if(i === 0){
-    var r = tutBox(calBtn, 8);
+    var r = tutBox(calBtn, 6);
     return r ? { rect:r, kind:'pill' } : null;
   }
   if(i === 3){
