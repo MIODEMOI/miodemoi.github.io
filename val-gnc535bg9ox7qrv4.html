@@ -152,6 +152,11 @@ button:focus-visible{outline:2px solid rgba(255,255,255,.85);outline-offset:2px}
   color:rgba(255,255,255,.56);transition:color .15s ease}
 .optbtn[aria-pressed="true"]{color:#fff}
 .optbtn[aria-pressed="true"]::after{content:"";position:absolute;left:50%;bottom:6px;width:3px;height:3px;margin-left:-1.5px;border-radius:50%;background:#fff}
+.calbtn{min-width:0;padding:0 9px;font-size:11.5px;letter-spacing:.01em;border-radius:999px}
+.calbtn:active{opacity:.82}
+.calbtn[aria-pressed="true"]{color:#fff;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.78)}
+.calbtn[aria-pressed="true"]::after{display:none}
+.calbtn.calibrating{color:#0A0A0A;background:rgba(255,255,255,.94);box-shadow:none}
 .tonebtn{width:44px;height:44px;padding:0;border:0;background:transparent;display:inline-flex;align-items:center;justify-content:center}
 .sw{display:block;width:18px;height:18px;border-radius:50%}
 .sw[data-v="dark"]{background:#0A0A0A;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}
@@ -228,6 +233,7 @@ button:focus-visible{outline:2px solid rgba(255,255,255,.85);outline-offset:2px}
         <button type="button" class="optbtn" data-layout="10" aria-pressed="true" aria-label="N1–N10 10단계">10</button>
         <button type="button" class="optbtn" data-layout="11" aria-pressed="false" aria-label="N0–N10 11단계">11</button>
       </div>
+      <button type="button" class="optbtn calbtn" id="calBtn" aria-pressed="false" aria-label="화이트 기준 보정">화이트 보정</button>
       <div class="optgroup" id="segTone" role="group" aria-label="프레임 톤">
         <button type="button" class="tonebtn" data-tone="dark" aria-pressed="true" aria-label="프레임 검정"><span class="sw" data-v="dark"></span></button>
         <button type="button" class="tonebtn" data-tone="mid" aria-pressed="false" aria-label="프레임 회색"><span class="sw" data-v="mid"></span></button>
@@ -261,7 +267,7 @@ var backLive = $('backLive'), sideBtn = $('sideBtn');
 var capBtn = $('capBtn'), pinEl = $('pin'), aimEl = $('aim');
 
 var TONE = { dark:'#0A0A0A', mid:'#808080', light:'#FFFFFF' };
-var state = { mode:'bw', layout:10, tone:'dark', side:'right', source:'none', selectedL:null, measure:null, stream:null, photo:null, photoURL:null };
+var state = { mode:'bw', layout:10, tone:'dark', side:'right', source:'none', selectedL:null, measure:null, stream:null, photo:null, photoURL:null, calibrating:false, whiteRefY:null };
 
 /* ---------- lightness math (CIELAB L* -> sRGB, neutral gray) ---------- */
 function lstarToRgb(L){
@@ -271,9 +277,19 @@ function lstarToRgb(L){
   var v = Math.round(Math.min(1, Math.max(0, enc)) * 255);
   return [v, v, v];
 }
+function linOf(v){
+  var c = v / 255;
+  return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+}
+var LIN256 = null;
+function linTable(){
+  if(LIN256) return LIN256;
+  LIN256 = new Float32Array(256);
+  for(var i = 0; i < 256; i++) LIN256[i] = linOf(i);
+  return LIN256;
+}
 function relLum(rgb){
-  var lin = rgb.map(function(v){ var c = v / 255; return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); });
-  return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2];
+  return 0.2126 * linOf(rgb[0]) + 0.7152 * linOf(rgb[1]) + 0.0722 * linOf(rgb[2]);
 }
 function pickTextColor(rgb){
   var lum = relLum(rgb);
@@ -287,6 +303,13 @@ function lumToLstar(Y){
   return Math.max(0, Math.min(100, L));
 }
 function rgbToLstar(rgb){ return lumToLstar(relLum(rgb)); }
+function lumFromLstar(L){ return L > 8 ? Math.pow((L + 16) / 116, 3) : L / 903.3; }
+function calibrateL(rgb, whiteRefY, layout){
+  if(whiteRefY === null || whiteRefY === undefined) return rgbToLstar(rgb);
+  var Yt = layout === 10 ? lumFromLstar(95) : lumFromLstar(98);
+  var Ycal = Math.min(1, Math.max(0, relLum(rgb) / whiteRefY * Yt));
+  return lumToLstar(Ycal);
+}
 function bandOf(stepName){
   var n = parseInt(String(stepName).replace(/[^0-9]/g, ''), 10);
   if(isNaN(n)) n = 5;
@@ -332,6 +355,11 @@ function renderBar(){
   });
 }
 function updateStatus(){
+  if(state.calibrating){
+    statusTxt.textContent = '흰 천·A4용지를 탭하세요';
+    statusEl.classList.add('on');
+    return;
+  }
   if(state.measure){
     var ms = stepForL(state.measure.L);
     if(ms){
@@ -374,7 +402,13 @@ wireSeg('segMode', 'mode', function(v){
 wireSeg('segSteps', 'layout', function(v){
   state.layout = Number(v);
   makeSteps();
-  if(state.selectedL !== null) state.selectedL = nearestL(state.measure ? state.measure.L : state.selectedL);
+  if(state.measure){
+    state.measure.L = calibrateL(state.measure.rgb, state.whiteRefY, state.layout);
+    var mst = stepForL(state.measure.L);
+    state.selectedL = mst ? mst.L : nearestL(state.measure.L);
+  } else if(state.selectedL !== null){
+    state.selectedL = nearestL(state.selectedL);
+  }
   renderBar();
   updateStatus();
   placePin(false);
@@ -438,8 +472,8 @@ function placePin(pop){
 }
 function sampleRgbAt(sx, sy, r){
   var sw = Math.round(r.sw), sh = Math.round(r.sh);
-  var n = Math.round(14 / r.s);
-  if(n < 15) n = 15;
+  var n = Math.round(22 / r.s);
+  if(n < 21) n = 21;
   n = Math.min(n, sw, sh);
   if(n < 1) return null;
   var x0 = Math.round(sx - n / 2), y0 = Math.round(sy - n / 2);
@@ -458,14 +492,30 @@ function sampleRgbAt(sx, sy, r){
   try { ctx.drawImage(src, x0, y0, n, n, 0, 0, n, n); } catch(e){ return null; }
   var d;
   try { d = ctx.getImageData(0, 0, n, n).data; } catch(e){ return null; }
-  var sr = 0, sg = 0, sb = 0, cnt = n * n;
-  for(var i = 0; i < d.length; i += 4){ sr += d[i]; sg += d[i + 1]; sb += d[i + 2]; }
-  return [Math.round(sr / cnt), Math.round(sg / cnt), Math.round(sb / cnt)];
+  /* wider patch + 15% trimmed mean by pixel luminance: ignores glints, creases and tiny shadows */
+  var cnt = n * n;
+  var yv = new Float32Array(cnt);
+  var order = new Array(cnt);
+  var tab = linTable();
+  for(var p = 0; p < cnt; p++){
+    var k = p * 4;
+    yv[p] = 0.2126 * tab[d[k]] + 0.7152 * tab[d[k + 1]] + 0.0722 * tab[d[k + 2]];
+    order[p] = p;
+  }
+  order.sort(function(a, b){ return yv[a] - yv[b]; });
+  var trim = Math.floor(cnt * 0.15);
+  if(trim * 2 >= cnt) trim = 0;
+  var sr = 0, sg = 0, sb = 0, used = cnt - trim * 2;
+  for(var q = trim; q < cnt - trim; q++){
+    var kk = order[q] * 4;
+    sr += d[kk]; sg += d[kk + 1]; sb += d[kk + 2];
+  }
+  return [Math.round(sr / used), Math.round(sg / used), Math.round(sb / used)];
 }
 function applyMeasure(sx, sy, r){
   var rgb = sampleRgbAt(sx, sy, r);
   if(!rgb) return false;
-  var L = rgbToLstar(rgb);
+  var L = calibrateL(rgb, state.whiteRefY, state.layout);
   var st = stepForL(L);
   if(!st) return false;
   state.measure = { u: Math.max(0, Math.min(1, sx / r.sw)), v: Math.max(0, Math.min(1, sy / r.sh)), rgb: rgb, L: L };
@@ -490,10 +540,92 @@ function measureCenter(){
   var sx = (r.mw / 2 - r.dx) / r.s, sy = (r.mh / 2 - r.dy) / r.s;
   return applyMeasure(sx, sy, r);
 }
+/* ---------- white reference calibration ---------- */
+var calBtn = $('calBtn');
+function updateCalBtn(){
+  calBtn.classList.toggle('calibrating', state.calibrating);
+  calBtn.setAttribute('aria-pressed', (state.calibrating || state.whiteRefY !== null) ? 'true' : 'false');
+  calBtn.textContent = state.calibrating ? '보정 취소' : (state.whiteRefY !== null ? '보정됨 ×' : '화이트 보정');
+  calBtn.setAttribute('aria-label', state.calibrating ? '화이트 보정 취소' : (state.whiteRefY !== null ? '화이트 보정 해제' : '화이트 기준 보정'));
+}
+function refreshMeasureL(){
+  if(!state.measure) return false;
+  var L = calibrateL(state.measure.rgb, state.whiteRefY, state.layout);
+  var st = stepForL(L);
+  if(!st) return false;
+  state.measure.L = L;
+  state.selectedL = st.L;
+  renderBar();
+  updateStatus();
+  return true;
+}
+function calibrateAtClient(clientX, clientY){
+  var r = fitRect(); if(!r) return false;
+  var mr = mediaEl.getBoundingClientRect();
+  var cx = clientX - mr.left, cy = clientY - mr.top;
+  var sx = (cx - r.dx) / r.s, sy = (cy - r.dy) / r.s;
+  if(sx < 0 || sy < 0 || sx >= r.sw || sy >= r.sh) return false;
+  var rgb = sampleRgbAt(sx, sy, r);
+  if(!rgb) return false;
+  var Y = relLum(rgb);
+  if(!(Y >= 0.05)){
+    toast('너무 어두워요. 밝은 흰색을 탭해 주세요');
+    return true;
+  }
+  state.whiteRefY = Y;
+  state.calibrating = false;
+  state.measure = null;
+  state.selectedL = null;
+  renderBar();
+  placePin(false);
+  updateCalBtn();
+  updateStatus();
+  toast('화이트 기준 보정 완료! 다시 탭하면 해제');
+  return true;
+}
+function dropCalibOnSourceSwitch(nextSource, force){
+  if(!force && state.source === nextSource) return false;
+  if(state.whiteRefY === null && !state.calibrating) return false;
+  state.whiteRefY = null;
+  state.calibrating = false;
+  updateCalBtn();
+  updateStatus();
+  return true;
+}
+calBtn.addEventListener('click', function(){
+  if(state.calibrating){
+    state.calibrating = false;
+    updateCalBtn();
+    updateStatus();
+    toast('화이트 보정을 취소했어요');
+    return;
+  }
+  if(state.whiteRefY !== null){
+    state.whiteRefY = null;
+    refreshMeasureL();
+    updateCalBtn();
+    updateStatus();
+    toast('기준 보정을 해제했어요');
+    return;
+  }
+  if(state.source === 'none'){
+    toast('카메라나 사진이 먼저 있어야 해요');
+    return;
+  }
+  state.calibrating = true;
+  state.measure = null;
+  state.selectedL = null;
+  renderBar();
+  placePin(false);
+  updateCalBtn();
+  updateStatus();
+  toast('흰 천·A4용지를 화면에서 탭하세요');
+});
 mediaEl.addEventListener('click', function(e){
   var t = e.target;
   if(t && t.closest && t.closest('button')) return;
   if(state.source === 'none') return;
+  if(state.calibrating){ calibrateAtClient(e.clientX, e.clientY); return; }
   measureAtClient(e.clientX, e.clientY);
 });
 capBtn.addEventListener('click', function(){
@@ -555,20 +687,25 @@ function startCamera(){
     audio: false
   }).then(function(stream){
     if(seq !== camSeq){ try { stream.getTracks().forEach(function(t){ t.stop(); }); } catch(e){} return; }
+    var calibCleared = dropCalibOnSourceSwitch('live');
     state.stream = stream;
     video.srcObject = stream;
     try { var p = video.play(); if(p && p.catch) p.catch(function(){}); } catch(e){}
     state.source = 'live';
     syncMedia();
+    if(calibCleared) toast('화면이 바뀌어 기준 보정을 해제했어요');
   }).catch(function(err){
     if(seq !== camSeq) return;
     state.stream = null;
-    state.source = state.photo ? 'photo' : 'none';
+    var nextSource = state.photo ? 'photo' : 'none';
+    var calibCleared = dropCalibOnSourceSwitch(nextSource);
+    state.source = nextSource;
     var name = (err && err.name) || '';
     if(name === 'NotAllowedError' || name === 'SecurityError' || name === 'PermissionDeniedError') showFallback('denied');
     else if(name === 'NotFoundError' || name === 'DevicesNotFoundError' || name === 'OverconstrainedError') showFallback('notfound');
     else showFallback('error');
     syncMedia();
+    if(calibCleared) toast('화면이 바뀌어 기준 보정을 해제했어요');
   });
 }
 $('fbRetry').addEventListener('click', function(){ startCamera(); });
@@ -589,6 +726,7 @@ pickInput.addEventListener('change', function(){
   var img = new Image();
   img.onload = function(){
     if(state.photoURL) URL.revokeObjectURL(state.photoURL);
+    var calibCleared = dropCalibOnSourceSwitch('photo', true);
     state.photoURL = url;
     state.photo = img;
     state.measure = null;
@@ -599,13 +737,14 @@ pickInput.addEventListener('change', function(){
     renderBar();
     updateStatus();
     syncMedia();
-    toast('사진을 불러왔어요');
+    toast(calibCleared ? '사진을 불러왔어요 · 기준 보정을 해제했어요' : '사진을 불러왔어요');
   };
   img.onerror = function(){ URL.revokeObjectURL(url); toast('사진을 열지 못했어요'); };
   img.src = url;
 });
 backLive.addEventListener('click', function(){
   if(!state.stream) return;
+  var calibCleared = dropCalibOnSourceSwitch('live');
   state.measure = null;
   state.selectedL = null;
   pinEl.hidden = true;
@@ -613,6 +752,7 @@ backLive.addEventListener('click', function(){
   renderBar();
   updateStatus();
   syncMedia();
+  if(calibCleared) toast('화면이 바뀌어 기준 보정을 해제했어요');
 });
 
 /* ---------- capture ---------- */
@@ -837,15 +977,16 @@ function composeCapture(){
   }
 
   /* measurement / selection badge (record of chosen step) */
+  var calTag = state.whiteRefY !== null ? ' (보정)' : '';
   if(state.measure){
     var mstep = stepForL(state.measure.L);
     if(mstep){
-      drawBadge(ctx, mstep.name + ' · ' + bandOf(mstep.name), '· L* ' + Math.round(state.measure.L), mx, my, mw);
+      drawBadge(ctx, mstep.name + ' · ' + bandOf(mstep.name), '· L* ' + Math.round(state.measure.L) + calTag, mx, my, mw);
     }
   } else if(state.selectedL !== null){
     var sel = stepOfL(state.selectedL);
     if(sel){
-      drawBadge(ctx, '선택 ' + sel.name + ' · ' + bandOf(sel.name), '· L* ' + sel.L, mx, my, mw);
+      drawBadge(ctx, '선택 ' + sel.name + ' · ' + bandOf(sel.name), '· L* ' + sel.L + calTag, mx, my, mw);
     }
   }
 
@@ -854,7 +995,7 @@ function composeCapture(){
   ctx.font = '500 ' + wf + 'px ' + FONT_STACK;
   ctx.textAlign = 'left';
   ctx.textBaseline = 'bottom';
-  var wm = 'MIO DE MOI · 명도체크 · ' + stampHuman();
+  var wm = 'MIO DE MOI · 명도체크 · ' + stampHuman() + (state.whiteRefY !== null ? ' (보정)' : '');
   var wx = mx + wf * 0.7, wy = my + mh - wf * 0.55;
   ctx.fillStyle = 'rgba(0,0,0,0.5)';
   ctx.fillText(wm, wx + 1.5, wy + 1.5, mw - wf * 1.4);
@@ -884,6 +1025,7 @@ function downloadBlob(blob, name){
 }
 shotBtn.addEventListener('click', function(){
   if(state.source === 'none'){ toast('카메라나 사진이 먼저 필요해요'); return; }
+  if(state.calibrating){ toast('흰 천·A4용지를 화면에서 탭하세요'); return; }
   if(!state.measure) measureCenter();
   var cv;
   try { cv = composeCapture(); } catch(e){ toast('촬영에 실패했어요'); return; }
