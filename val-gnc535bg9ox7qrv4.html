@@ -132,7 +132,10 @@ button:focus-visible{outline:2px solid rgba(255,255,255,.85);outline-offset:2px}
   background:linear-gradient(to bottom,rgba(0,0,0,.44) 0%,rgba(0,0,0,.2) 58%,rgba(0,0,0,0) 100%);
   pointer-events:none}
 .top > *{pointer-events:auto}
-.capbtn{flex:0 1 auto;display:inline-flex;align-items:center;height:44px;margin:-5px 0;padding:0;border:0;background:transparent;min-width:0;max-width:calc(100% - 122px)}
+.capbtn{flex:0 1 auto;display:inline-flex;align-items:center;height:44px;margin:-5px 0;padding:0;border:0;background:transparent;min-width:0;max-width:calc(100% - 186px)}
+.guidebtn{flex:0 0 auto;margin:0 0 0 auto;width:44px;height:44px;margin-top:-5px;margin-bottom:-5px;padding:0;border:0;background:transparent;display:inline-flex;align-items:center;justify-content:center}
+.gq{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--glass);border:1px solid var(--hair);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);font-size:12.5px;font-weight:700;line-height:1;color:rgba(255,255,255,.86)}
+.guidebtn:active .gq{background:rgba(22,22,22,.62)}
 .capbtn:active .capsule.on{background:rgba(22,22,22,.62)}
 .capsule{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 13px;border-radius:999px;min-width:0;max-width:100%;
   background:var(--glass);border:1px solid var(--hair);
@@ -203,9 +206,40 @@ button:focus-visible{outline:2px solid rgba(255,255,255,.85);outline-offset:2px}
   background:rgba(10,10,10,.72);border:1px solid var(--hair);color:#fff;font-size:12.5px;font-weight:500;letter-spacing:.01em;white-space:nowrap;
   -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 8px 24px rgba(0,0,0,.35);pointer-events:none;max-width:88vw;overflow:hidden;text-overflow:ellipsis}
 
+/* ---------- usage guide (first screen) ---------- */
+.guide{position:absolute;inset:0;z-index:60;display:flex;flex-direction:column;background:#0C0D0C;color:var(--ink);
+  padding:calc(env(safe-area-inset-top,0px) + 18px) calc(env(safe-area-inset-right,0px) + 22px) calc(env(safe-area-inset-bottom,0px) + 14px) calc(env(safe-area-inset-left,0px) + 22px);
+  overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.ghead{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.gkicker{margin:0;font-size:10.5px;font-weight:600;letter-spacing:.14em;color:rgba(255,255,255,.48)}
+.gtitle{margin:6px 0 0;font-size:26px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
+.gclose{flex:0 0 auto;width:44px;height:44px;margin:-8px -10px 0 0;padding:0;border:0;background:transparent;display:inline-flex;align-items:center;justify-content:center;color:rgba(255,255,255,.68)}
+.gclose svg{width:20px;height:20px;display:block}
+.gclose:active{color:#fff}
+.gsub{margin:10px 0 0;font-size:13.5px;line-height:1.55;color:rgba(255,255,255,.64);word-break:keep-all}
+.gsub b{color:#fff;font-weight:600}
+.glist{flex:0 0 auto;list-style:none;margin:22px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.gstep{display:flex;gap:12px;padding:14px 14px 14px 13px;border-radius:14px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08)}
+.gstep.key{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18)}
+.gnum{flex:0 0 auto;width:24px;height:24px;margin-top:1px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:700;font-variant-numeric:tabular-nums;border:1px solid rgba(255,255,255,.24);color:rgba(255,255,255,.8)}
+.gstep.key .gnum{background:#F5F5F7;border-color:#F5F5F7;color:#0A0A0A}
+.gbody{min-width:0}
+.gbody h2{margin:0;display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:14.5px;font-weight:700;letter-spacing:-.01em;line-height:1.35}
+.gkey{display:inline-flex;align-items:center;height:18px;padding:0 7px;border-radius:999px;background:#F5F5F7;color:#0A0A0A;font-size:10px;font-weight:600;letter-spacing:.02em}
+.gbody p{margin:5px 0 0;font-size:13px;line-height:1.58;color:rgba(255,255,255,.66);word-break:keep-all}
+.gbody p b{color:#fff;font-weight:600}
+.gbody p.gnote{margin-top:4px;font-size:12px;line-height:1.5;color:rgba(255,255,255,.44)}
+.gfoot{flex:0 0 auto;margin-top:auto;padding-top:22px}
+.gstart{width:100%;height:52px;padding:0;border:0;border-radius:999px;background:#F5F5F7;color:#0A0A0A;font-size:14.5px;font-weight:700;letter-spacing:-.01em}
+.gstart:active{opacity:.85}
+.ghint{margin:10px 0 0;text-align:center;font-size:11px;line-height:1.4;letter-spacing:.01em;color:rgba(255,255,255,.4)}
+
 @media (max-height:700px){
   :root{--dock-pad-top:16px;--shut-h:66px;--bar-top:calc(env(safe-area-inset-top,0px) + 54px);--bar-bottom:calc(var(--dock-h) + 2px)}
   .shutter{width:60px;height:60px}
+  .glist{margin-top:14px;gap:8px}
+  .gstep{padding:11px 12px}
+  .gfoot{padding-top:14px}
 }
 </style>
 </head>
@@ -234,6 +268,7 @@ button:focus-visible{outline:2px solid rgba(255,255,255,.85);outline-offset:2px}
 
   <header class="top" id="top">
     <button type="button" class="capbtn" id="capBtn" aria-label="측정 결과 지우기"><span class="capsule" id="status" aria-live="polite"><span class="dot" aria-hidden="true"></span><span class="stxt" id="statusTxt">측정할 곳을 탭하세요</span></span></button>
+    <button type="button" class="guidebtn" id="guideBtn" aria-label="사용법 다시 보기"><span class="gq" aria-hidden="true">?</span></button>
     <div class="modeswitch" id="segMode" role="group" aria-label="표시 모드">
       <button type="button" data-mode="bw" aria-pressed="true"><span class="pill">B&amp;W</span></button>
       <button type="button" data-mode="color" aria-pressed="false"><span class="pill">컬러</span></button>
@@ -266,6 +301,47 @@ button:focus-visible{outline:2px solid rgba(255,255,255,.85);outline-offset:2px}
   </footer>
 
   <div class="toast" id="toast" role="status" hidden></div>
+
+  <div class="guide" id="guide" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+    <div class="ghead">
+      <div>
+        <p class="gkicker">MIO DE MOI · 명도체크</p>
+        <h1 class="gtitle" id="guideTitle">사용법</h1>
+      </div>
+      <button type="button" class="gclose" id="guideClose" aria-label="사용법 닫기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <p class="gsub">측정 전에 <b>화이트 보정</b>부터 해 주세요.</p>
+    <ol class="glist">
+      <li class="gstep key">
+        <span class="gnum" aria-hidden="true">1</span>
+        <div class="gbody">
+          <h2>화이트 보정 <span class="gkey">먼저</span></h2>
+          <p>하단 <b>화이트 보정</b> 버튼을 누른 뒤, 흰 천·A4용지 같은 흰 물체를 화면에 비추고 그 위를 탭하세요. 흰색 기준점이 잡혀요.</p>
+          <p class="gnote">카메라와 사진을 전환하면 보정이 풀리니 다시 보정해 주세요. 조명이 바뀌었을 때도 다시 잡아 주세요.</p>
+        </div>
+      </li>
+      <li class="gstep">
+        <span class="gnum" aria-hidden="true">2</span>
+        <div class="gbody">
+          <h2>명도 측정</h2>
+          <p>측정할 옷·피부·화장품을 화면에서 탭하면 N1–N10 명도 단계와 L* 값이 바로 나와요.</p>
+        </div>
+      </li>
+      <li class="gstep">
+        <span class="gnum" aria-hidden="true">3</span>
+        <div class="gbody">
+          <h2>비교 · 저장</h2>
+          <p>단계 <b>10</b>·<b>11</b>과 프레임 톤(검정·회색·흰색)을 바꿔 가며 비교하세요. 아래 가운데 셔터 버튼을 누르면 결과를 PNG 이미지로 저장할 수 있어요.</p>
+        </div>
+      </li>
+    </ol>
+    <div class="gfoot">
+      <button type="button" class="gstart" id="guideStart">확인했어요 · 시작하기</button>
+      <p class="ghint">오른쪽 위 ? 버튼으로 언제든 다시 볼 수 있어요</p>
+    </div>
+  </div>
 </div>
 <input type="file" id="pickInput" accept="image/*" hidden>
 
@@ -1065,6 +1141,23 @@ shotBtn.addEventListener('click', function(){
   }
   downloadBlob(blob, name);
   toast('PNG로 저장했어요');
+});
+
+/* ---------- usage guide ---------- */
+var guideEl = $('guide'), guideBtn = $('guideBtn'), guideStart = $('guideStart'), guideClose = $('guideClose');
+function openGuide(){
+  guideEl.hidden = false;
+  guideEl.scrollTop = 0;
+}
+function closeGuide(){
+  if(guideEl.hidden) return;
+  guideEl.hidden = true;
+}
+guideBtn.addEventListener('click', openGuide);
+guideStart.addEventListener('click', closeGuide);
+guideClose.addEventListener('click', closeGuide);
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape' && !guideEl.hidden) closeGuide();
 });
 
 /* ---------- init ---------- */
