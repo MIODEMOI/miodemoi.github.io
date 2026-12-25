@@ -110,7 +110,6 @@ h3.nsec small{font-size:12.5px;font-weight:700;color:var(--teal)}
 .mini button{width:30px;height:30px;border:0;background:none;border-radius:50%;font:inherit;font-size:17px;font-weight:700;color:var(--navy);cursor:pointer;line-height:1;padding:0;-webkit-tap-highlight-color:transparent}
 .mini button:active{opacity:.5}.mini button:disabled{opacity:.22;cursor:default}
 .mini b{font-size:11.5px;font-weight:800;color:var(--muted);letter-spacing:0;min-width:33px;text-align:center}
-.knote{margin:0 0 14px;background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--teal);border-radius:12px;padding:11px 14px;font-size:12.5px;line-height:1.6;color:#3c3f4d;letter-spacing:-.02em}
 .row{display:flex;justify-content:space-between;align-items:baseline;margin-top:18px;font-size:14px}
 .row b{font-size:15px}
 .bar{height:8px;background:var(--soft);border-radius:99px;margin-top:8px;overflow:hidden}
@@ -178,7 +177,6 @@ html.sec .wrap{padding-top:14px}
 
 <section id="t-closet" hidden>
  <h2>내 옷장 <small id="cnt" style="color:var(--muted);font-weight:400"></small></h2>
- <p class="knote" id="knote" hidden>퍼스널쇼퍼 2회를 한 번에 구입하시면, 기존에 구입한 아이템과 중복되는 쇼핑 없이 스타일링북과 옷장을 계속 관리해 드려요.</p>
  <div class="chips" id="cf"></div>
  <p class="note" id="cnote">옷을 누르면 그 옷으로 만든 코디를 볼 수 있어요.</p>
  <div id="closet"></div>
@@ -699,11 +697,6 @@ function start(){useImg2(D);
   if(D.draft){program();['closet','shop'].forEach(t=>document.querySelector('nav button[data-t='+t+']').hidden=true);$('sits').innerHTML='';$('out').innerHTML='<div class="card"><p class="msg">미오드모이가 고객님 스타일링북을 만들고 있어요.<br>완성되면 카카오톡으로 알려 드릴게요.</p></div>';return}
   LATEST=Math.max(0,...Object.values(D.items||{}).map(rnd),...(D.outfits||[]).filter(o=>o.photos).map(o=>+o.round||0));
   if(D.book){document.querySelector('nav button[data-t=closet]').lastChild.textContent='스타일링북'}
-  /* 옷장 안내 문구: 체형+퍼스널쇼퍼는 항상, 퍼스널쇼퍼만·종합은 1회(오프라인 2시간 이하+온라인 0회, 또는 오프라인 0+온라인 1회 이하) 고객에게 보입니다. 다회권 고객은 숨김 */
-  const koff=+(D.program?.offline?.total)||0, kon=+(D.program?.online?.total)||0;
-  const kOnce=(koff<=2&&kon===0)||(koff===0&&kon<=1);
-  const showKnote=D.kind==='체형+퍼스널쇼퍼'||((D.kind==='퍼스널쇼퍼만'||D.kind==='종합')&&kOnce);
-  if(showKnote)$('knote').hidden=false;
   HASOUT=(D.outfits||[]).length>0;   /* 코디가 있는 고객에게만 '지금 입어야 하는 옷'·'기온' 칩을 보여 줍니다 */
   if(!HASOUT)ttab='all';
   chips();closet();shopList();program();noti();
