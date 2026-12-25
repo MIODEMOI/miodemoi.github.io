@@ -545,6 +545,7 @@ function closet(){
     $('closet').innerHTML=`<div class="grid">${P.map((o,i)=>{const c=cover(o,i);return `<button class="pg" data-pg="${i}">${LATEST&&+o.round===LATEST?'<span class="badge new">NEW</span>':''}${c?`<img src="${esc(c)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:''}<div><span class="pgt">${esc(KK.NM[c]||KK.keys(o)[0]||o.name||'코디 '+(i+1))}</span>${szTag(o.season)}</div></button>`}).join('')}</div><a class="btn ghost" style="margin-top:16px" href="stylebook.html?c=${encodeURIComponent(code)}" target="_blank" rel="noopener">스타일링북 한 번에 보기 · PDF 저장</a>`;
     $('closet').querySelectorAll('.pg').forEach(b=>b.onclick=()=>{keepY();todayTab('all');focus={page:P[+b.dataset.pg]};tab('today');render(true);pushView()});return}
   const ids=Object.keys(D.items);
+  if(ids.length===0){$('cnt').textContent='0벌 · 이번 쇼핑 0벌';$('cf').innerHTML='';$('cnote').textContent='';$('closet').innerHTML='<div class="card" style="text-align:center;padding:28px 20px"><p style="margin:0;font-size:16px;font-weight:700;color:var(--ink);line-height:1.6">쇼핑 이후에 옷장이 채워집니다!<br>기대해주세요.</p></div>';return}
   const n=ids.filter(id=>isNew(D.items[id])).length;
   $('cnt').textContent=`${ids.length}벌 · 이번 쇼핑 ${n}벌`;
   const has=g=>ids.some(id=>grp(D.items[id])===g);
