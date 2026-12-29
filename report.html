@@ -429,7 +429,8 @@ function perkCard(){
   const end1=rd?addMon(rd,1):null,end3=rd?addMon(rd,3):null;
   const d1=rd?left(end1):null,d3=rd?left(end3):null;
   const in20=rd?d1>=0:false, in10=rd?(d1<0&&d3>=0):false, exp=rd?d3<0:false;
-  const PRG='퍼스널컬러 · 얼굴형 · 체형분석 · 퍼스널쇼퍼 중 아직 받지 않으신 프로그램을 이어서 이용하시면 ';
+  const PRG='퍼스널컬러 · 얼굴형 · 체형분석 중 아직 받지 않으신 프로그램을 이어서 이용하시면 ';
+  const EXC='(퍼스널쇼퍼는 할인 제외)';
   let title='다른 프로그램 이용 시 최대 <em>20%</em> 할인';
   let when='<span class="nw">리포트 발급일로부터 1개월 이내 20%</span><br><span class="nw">3개월 이내 10%</span>',note='';
   let desc=PRG+'1개월 이내 20%, 3개월 이내 10%를 할인해 드려요.';
@@ -456,7 +457,7 @@ function perkCard(){
   const tier=(label,rate,st)=>`<li${st?` class="${st}"`:''}>${label}${st==='now'?'<em>지금</em>':''}<i>${rate}%</i></li>`;
   return `<div class="card perk${exp?' exp':''}"><p class="k">MEMBERS BENEFIT</p><p class="perk-t">${title}</p>`
     +`<ul class="perk-tiers">${tier('1개월 이내',20,s1)}${tier('3개월 이내',10,s2)}</ul>`
-    +`<p class="perk-d">${desc}</p><p class="perk-when">${when}${note?`<small>${note}</small>`:''}</p></div>`;
+    +`<p class="perk-d">${desc} ${EXC}</p><p class="perk-when">${when}${note?`<small>${note}</small>`:''}</p></div>`;
 }
 /* 추천 네크라인은 04 스타일 탭에서 '자켓 허리선의 중요성' 바로 다음에 놓는다.
    허리선 섹션이 없는 리포트(남성 등)는 예전처럼 첫 팬츠/바지 섹션 바로 앞에 둔다(그런 섹션도 없으면 원래 자리) */
