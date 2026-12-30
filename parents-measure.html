@@ -179,6 +179,36 @@ details.howto[open] summary em:after{content:' ▴'}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(12px);max-width:calc(100% - 32px);background:#141413;color:#fff;font-size:13px;font-weight:600;line-height:1.5;padding:12px 18px;border-radius:16px;box-shadow:0 12px 28px rgba(0,0,0,.22);z-index:100;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;text-align:center}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
+/* linked customer link (?c=code) */
+.lb{margin-top:16px;padding:14px 16px;border-radius:16px;border:1px solid var(--parents-line);border-left:3px solid var(--green);background:var(--parents-bg)}
+.lb.bad{border-color:#E9C3B7;border-left-color:var(--coral);background:#FDF4F0}
+.lb-k{font-family:var(--mark);font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--green);line-height:1.5}
+.lb.bad .lb-k{color:var(--coral-deep)}
+.lb-t{margin-top:4px;font-size:16.5px;font-weight:700;letter-spacing:-.02em;line-height:1.5;color:var(--ink)}
+.lb-t b{color:var(--green-deep);font-weight:700}
+.lb.bad .lb-t{font-size:15.5px;color:var(--coral-deep)}
+.lb-s{margin-top:3px;font-size:13px;line-height:1.6;color:var(--ink-2);letter-spacing:-.005em}
+.upl{margin-top:14px;border:1px solid var(--line);border-radius:16px;background:#fff;padding:2px 14px}
+.upl-h{padding:12px 0 4px;font-size:14px;font-weight:700;color:var(--ink);letter-spacing:-.01em;line-height:1.5}
+.upl-h small{font-size:11.5px;font-weight:500;color:var(--muted);margin-left:4px}
+.upl-row{position:relative;display:flex;align-items:center;gap:11px;padding:11px 0;border-top:1px solid var(--line-2)}
+.upl-thumb{flex:none;width:52px;height:66px;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--mist);display:grid;place-items:center;font-size:10.5px;font-weight:600;color:var(--muted);line-height:1.3;text-align:center;padding:2px}
+.upl-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.upl-info{flex:1;min-width:0}
+.upl-name{font-size:14.5px;font-weight:600;color:var(--ink);letter-spacing:-.01em;line-height:1.4}
+.upl-state{margin-top:2px;font-size:11.5px;line-height:1.5;color:var(--muted);letter-spacing:-.005em}
+.upl-state.ok{color:var(--green);font-weight:600}
+.upl-state.err{color:var(--coral-deep);font-weight:600}
+.upl-btn{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--green);background:#fff;color:var(--green-deep);font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap}
+.upl-btn.busy{opacity:.55;pointer-events:none}
+.finput{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.done{margin-top:14px;text-align:center}
+.done-ic{width:54px;height:54px;margin:2px auto 0;border-radius:50%;background:#fff;color:var(--green-deep);font-family:var(--mark);font-size:22px;font-weight:800;display:grid;place-items:center;line-height:1}
+.done-t{margin-top:12px;font-size:19px;font-weight:700;letter-spacing:-.025em;color:#fff;line-height:1.45}
+.done-s{margin-top:5px;font-size:13px;line-height:1.7;color:#D9E7E0}
+.done .btn-main{margin-top:16px}
+.btn-main:disabled{opacity:.6;pointer-events:none}
+
 /* footer */
 .foot{margin-top:22px;text-align:center;font-size:12px;line-height:1.75;color:var(--muted)}
 .foot a{font-weight:600;color:var(--green);border-bottom:1px solid var(--parents-line)}
@@ -191,10 +221,15 @@ details.howto[open] summary em:after{content:' ▴'}
 </div></header>
 
 <main class="wrap">
+<section class="lb" id="linkedBanner" hidden aria-live="polite">
+  <p class="lb-k" id="lbKicker">MIO DE MOI · 전용 링크</p>
+  <p class="lb-t" id="lbTitle"></p>
+  <p class="lb-s" id="lbSub" hidden></p>
+</section>
 <div class="hero">
   <p class="kicker">MIO DE MOI · PARENTS LOOK</p>
   <h1>엄마·아빠 옷 풀코디<br><em>사이즈 입력</em></h1>
-  <p class="lead">예약해 주셔서 감사해요. 아래 <b>5단계</b>만 천천히 따라 하시면 돼요. 마지막에 <b>입력 내용을 한 번에 복사</b>해 카카오톡 <b>'미오드모이'</b> 채널 대화방으로 보내 주세요.</p>
+  <p class="lead"><span id="leadDefault">예약해 주셔서 감사해요. 아래 <b>5단계</b>만 천천히 따라 하시면 돼요. 마지막에 <b>입력 내용을 한 번에 복사</b>해 카카오톡 <b>'미오드모이'</b> 채널 대화방으로 보내 주세요.</span><span id="leadLinked" hidden>예약해 주셔서 감사해요. 아래 <b>5단계</b>만 천천히 따라 하시면 돼요. 마지막에 <b>입력 완료 · 미오드모이로 바로 보내기</b> 버튼을 누르면 미오드모이로 바로 접수돼요.</span></p>
 </div>
 
 <section class="card channel" aria-labelledby="chT">
@@ -453,7 +488,7 @@ details.howto[open] summary em:after{content:' ▴'}
     <span class="step-no" aria-hidden="true">5</span>
     <div><p class="step-kicker">STEP 5</p><h2 id="s5t">사진 3장 준비 체크</h2></div>
   </div>
-  <p class="step-desc">아래 5가지를 확인하고 체크해 주세요. 사진은 이 페이지에서 보내지지 않아요. 입력 내용을 복사해 채널 대화방에 보낸 뒤, 같은 대화방에 사진 3장을 이어서 보내 주세요.</p>
+  <p class="step-desc"><span id="s5DescDefault">아래 5가지를 확인하고 체크해 주세요. 사진은 이 페이지에서 보내지지 않아요. 입력 내용을 복사해 채널 대화방에 보낸 뒤, 같은 대화방에 사진 3장을 이어서 보내 주세요.</span><span id="s5DescLinked" hidden>사진 3장(전신 정면·전신 측면·얼굴 정면)을 아래에서 바로 올려 주세요. 사진은 선택이에요. 사진 없이도 입력 내용을 보낼 수 있어요.</span></p>
   <ul class="check-list">
     <li><label class="ck"><input type="checkbox" id="ph1"><span>전신 정면 사진</span></label></li>
     <li><label class="ck"><input type="checkbox" id="ph2"><span>전신 측면 사진</span></label></li>
@@ -461,21 +496,53 @@ details.howto[open] summary em:after{content:' ▴'}
     <li><label class="ck"><input type="checkbox" id="ph4"><span>밝은 곳에서, 벽 앞에 서서 촬영했어요</span></label></li>
     <li><label class="ck"><input type="checkbox" id="ph5"><span>여성은 탑+레깅스, 남성은 반팔+반바지 차림이에요</span></label></li>
   </ul>
-  <p class="photo-note">사진 3장(전신 정면·전신 측면·얼굴 정면)은 카카오톡 '미오드모이' 채널 대화방에 이어서 보내 주세요.</p>
+  <div class="upl" id="uplBox" hidden>
+    <p class="upl-h">사진 올리기 <small>선택 · 한 장당 10MB 이하 · JPG·PNG·WEBP</small></p>
+    <div class="upl-row">
+      <div class="upl-thumb" id="thumbFront">사진</div>
+      <div class="upl-info"><p class="upl-name">전신 정면</p><p class="upl-state" id="stateFront">아직 안 올렸어요</p></div>
+      <label class="upl-btn" for="fileFront" id="btnFront">선택</label>
+      <input class="finput" type="file" id="fileFront" accept="image/jpeg,image/png,image/webp">
+    </div>
+    <div class="upl-row">
+      <div class="upl-thumb" id="thumbSide">사진</div>
+      <div class="upl-info"><p class="upl-name">전신 측면</p><p class="upl-state" id="stateSide">아직 안 올렸어요</p></div>
+      <label class="upl-btn" for="fileSide" id="btnSide">선택</label>
+      <input class="finput" type="file" id="fileSide" accept="image/jpeg,image/png,image/webp">
+    </div>
+    <div class="upl-row">
+      <div class="upl-thumb" id="thumbFace">사진</div>
+      <div class="upl-info"><p class="upl-name">얼굴 정면</p><p class="upl-state" id="stateFace">아직 안 올렸어요</p></div>
+      <label class="upl-btn" for="fileFace" id="btnFace">선택</label>
+      <input class="finput" type="file" id="fileFace" accept="image/jpeg,image/png,image/webp">
+    </div>
+  </div>
+  <p class="photo-note"><span id="s5NoteDefault">사진 3장(전신 정면·전신 측면·얼굴 정면)은 카카오톡 '미오드모이' 채널 대화방에 이어서 보내 주세요.</span><span id="s5NoteLinked" hidden>올린 사진은 미오드모이만 볼 수 있게 안전하게 보관돼요. 사진을 올리기 어려우면 카카오톡 '미오드모이' 채널 대화방으로 보내 주셔도 돼요.</span></p>
 </section>
 
 <!-- SEND -->
 <section class="send" id="send" aria-labelledby="sendT">
   <p class="kicker">SEND</p>
   <h2 id="sendT">입력 내용 한 번에 보내기</h2>
-  <p>아래 버튼을 누르면 <b>입력 내용이 한 번에 복사</b>되고 카카오톡 채널이 열려요. 채널 대화방에 붙여 넣고 <b>사진 3장</b>을 이어서 보내 주세요.</p>
-  <a class="btn-main" id="sendAll" href="https://open.kakao.com/o/scwBObIi" target="_blank" rel="noopener">입력 내용 복사하고 카카오톡 채널 열기 ↗</a>
-  <button type="button" class="btn-ghost" id="copyOnly">내용만 복사하기</button>
+  <p><span id="sendDescDefault">아래 버튼을 누르면 <b>입력 내용이 한 번에 복사</b>되고 카카오톡 채널이 열려요. 채널 대화방에 붙여 넣고 <b>사진 3장</b>을 이어서 보내 주세요.</span><span id="sendDescLinked" hidden>아래 버튼을 누르면 입력하신 내용이 <b>미오드모이로 바로 접수</b>돼요. 사진은 STEP 5에서 올린 사진이 함께 전달돼요.</span></p>
+  <div id="sendActions">
+    <button type="button" class="btn-main" id="sendDirect" hidden>입력 완료 · 미오드모이로 바로 보내기</button>
+    <a class="btn-main" id="sendAll" href="https://open.kakao.com/o/scwBObIi" target="_blank" rel="noopener">입력 내용 복사하고 카카오톡 채널 열기 ↗</a>
+    <button type="button" class="btn-ghost" id="copyOnly">내용만 복사하기</button>
+    <a class="btn-ghost" id="kakaoLinked" href="https://open.kakao.com/o/scwBObIi" target="_blank" rel="noopener" hidden>카카오톡 '미오드모이' 채널 열기 ↗</a>
+  </div>
+  <div class="done" id="doneBox" hidden>
+    <div class="done-ic" aria-hidden="true">✓</div>
+    <p class="done-t" id="doneT">미오드모이로 안전하게 접수됐어요!</p>
+    <p class="done-s" id="doneS"></p>
+    <a class="btn-main" href="https://open.kakao.com/o/scwBObIi" target="_blank" rel="noopener">카카오톡 '미오드모이' 채널 열기 ↗</a>
+    <button type="button" class="btn-ghost" id="editAgain">내용 고쳐서 다시 보내기</button>
+  </div>
   <p class="err" id="errMsg" role="alert" hidden></p>
   <textarea id="out" rows="12" readonly hidden aria-label="보낼 내용"></textarea>
 </section>
 
-<p class="foot">입력한 내용은 이 휴대폰에만 임시로 저장되고, 복사·전송하기 전에는 어디에도 보내지지 않아요.<br><a href="guide.html#parents">이용 안내 다시 보기</a> · <a href="index.html">미오드모이 홈</a></p>
+<p class="foot"><span id="footDefault">입력한 내용은 이 휴대폰에만 임시로 저장되고, 복사·전송하기 전에는 어디에도 보내지지 않아요.</span><span id="footLinked" hidden>입력한 내용은 이 휴대폰에만 임시로 저장되고, '바로 보내기'를 누르기 전에는 어디에도 보내지지 않아요. 올린 사진은 미오드모이만 볼 수 있는 비공개 저장소에 보관돼요.</span><br><a href="guide.html#parents">이용 안내 다시 보기</a> · <a href="index.html">미오드모이 홈</a></p>
 </main>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -483,12 +550,20 @@ details.howto[open] summary em:after{content:' ▴'}
 <script>
 (function(){
 const $=id=>document.getElementById(id);
-const KEY='miodemoi-parents-measure-v1';
+const FN='https://faewczlsnpsrfitptmmr.supabase.co/functions/v1/parents';
+const SBKEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZhZXdjemxzbnBzcmZpdHB0bW1yIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUwNjIzNTYsImV4cCI6MjExMDYzODM1Nn0.q1-A-oWbYziiRZbM9K-KkaOQ66o7zIkipk08oTAHFlQ';
+const KEY_BASE='miodemoi-parents-measure-v1';
+const MAX_BYTES=10*1024*1024;
 const NUMS=[['shoulder','어깨너비'],['chest','가슴둘레'],['waist','허리둘레'],['hip','엉덩이둘레'],['thigh','허벅지둘레'],['height','키'],['weight','몸무게'],['shoes','신발 사이즈']];
 const TXT=[['topSize','평소 상의 사이즈'],['bottomSize','평소 하의 사이즈']];
 const CLOTH=[['t_sh','상의 어깨너비'],['t_ch','상의 가슴단면'],['t_len','상의 총장'],['b_w','하의 허리단면'],['b_h','하의 엉덩이단면'],['b_r','하의 밑위'],['b_len','하의 총장']];
 const ALLIDS=['orderName','age','budget','memo',...NUMS.map(x=>x[0]),...TXT.map(x=>x[0]),...CLOTH.map(x=>x[0])];
+const SLOTS=[['front','전신 정면','fileFront','thumbFront','stateFront','btnFront'],['side','전신 측면','fileSide','thumbSide','stateSide','btnSide'],['face','얼굴 정면','fileFace','thumbFace','stateFace','btnFace']];
 let toastTimer=null;
+let urlCode='';
+try{urlCode=(new URLSearchParams(location.search).get('c')||'').trim().toLowerCase();}catch(e){}
+let linked=false,linkedCode='',linkedName='',linkedWho='엄마',storeKey=KEY_BASE,submitting=false;
+const uploaded={front:false,side:false,face:false};
 
 function radioVal(name){const el=document.querySelector('input[name="'+name+'"]:checked');return el?el.value:''}
 function situ(){return [...document.querySelectorAll('#situations .chip.on')].map(c=>c.dataset.v)}
@@ -498,12 +573,12 @@ function save(){
     const o={who:radioVal('who'),pantsSize:radioVal('pantsSize'),situations:situ()};
     ALLIDS.forEach(id=>o[id]=$(id).value);
     ['ph1','ph2','ph3','ph4','ph5'].forEach(id=>o[id]=$(id).checked);
-    localStorage.setItem(KEY,JSON.stringify(o));
+    localStorage.setItem(storeKey,JSON.stringify(o));
   }catch(e){}
 }
 function restore(){
   let o=null;
-  try{o=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+  try{o=JSON.parse(localStorage.getItem(storeKey)||'null')}catch(e){}
   if(!o)return;
   ALLIDS.forEach(id=>{if(typeof o[id]==='string'&&o[id])$(id).value=o[id]});
   ['who','pantsSize'].forEach(name=>{if(o[name]){const el=document.querySelector('input[name="'+name+'"][value="'+o[name]+'"]');if(el)el.checked=true}});
@@ -523,7 +598,7 @@ function clearMiss(){
   document.querySelectorAll('.miss').forEach(el=>el.classList.remove('miss'));
   $('errMsg').hidden=true;
 }
-function build(){
+function collect(){
   clearMiss();
   const who=radioVal('who'), ps=radioVal('pantsSize');
   const missing=[]; let first=null;
@@ -542,14 +617,23 @@ function build(){
     return null;
   }
   const v=id=>$(id).value.trim();
-  const s=situ();
+  const o={who:who,pantsSize:ps,situations:situ(),orderName:v('orderName'),age:v('age'),budget:v('budget'),memo:v('memo')};
+  NUMS.forEach(([id])=>o[id]=v(id));
+  TXT.forEach(([id])=>o[id]=v(id));
+  CLOTH.forEach(([id])=>o[id]=v(id));
+  ['ph1','ph2','ph3','ph4','ph5'].forEach(id=>o[id]=$(id).checked);
+  return o;
+}
+function buildText(o){
+  const v=id=>String(o[id]||'');
+  const s=Array.isArray(o.situations)?o.situations:[];
   const L=[];
   L.push('[미오드모이] 엄마·아빠 옷 풀코디 측정 입력');
   if(v('orderName'))L.push('주문자: '+v('orderName'));
-  L.push('입으실 분: '+who+(v('age')?' · 나이: '+v('age')+'세':''));
+  L.push('입으실 분: '+o.who+(v('age')?' · 나이: '+v('age')+'세':''));
   L.push('');
   L.push('■ 바지 사이즈 사전 체크');
-  L.push('평소 바지 사이즈: '+ps);
+  L.push('평소 바지 사이즈: '+o.pantsSize);
   L.push('');
   L.push('■ 신체 치수');
   L.push('- 어깨너비: '+v('shoulder')+'cm');
@@ -576,6 +660,7 @@ function build(){
   L.push('사진 3장(전신 정면·전신 측면·얼굴 정면)은 이어서 보내요.');
   return L.join('\n');
 }
+function build(){const o=collect();if(!o)return null;return buildText(o);}
 function fallbackCopy(text){
   $('out').hidden=false;$('out').value=text;$('out').focus();$('out').select();
   let ok=false;try{ok=document.execCommand('copy')}catch(e){}
@@ -595,6 +680,170 @@ function copyText(text){
     showToast(ok?'복사했어요! 카카오톡 \'미오드모이\' 채널 대화방에 붙여 넣어 주세요.':'자동 복사가 안 됐어요. 아래 내용을 길게 눌러 복사해 주세요.');
   }
 }
+
+/* ---------- 전용 고객 링크 (?c=code) ---------- */
+function fmtDateKor(s){
+  const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');
+  if(!m)return s||'';
+  const d=new Date(+m[1],+m[2]-1,+m[3]);
+  const wd=['일','월','화','수','목','금','토'][d.getDay()];
+  return m[1]+'년 '+(+m[2])+'월 '+(+m[3])+'일 ('+wd+')';
+}
+function setBanner(opt){
+  const b=$('linkedBanner');b.hidden=false;b.classList.toggle('bad',!!opt.bad);
+  $('lbKicker').textContent=opt.kicker||'MIO DE MOI · 전용 링크';
+  const t=$('lbTitle');t.textContent='';
+  (opt.titleParts||[[opt.title||'',false]]).forEach(([s,strong])=>{
+    const el=document.createElement(strong?'b':'span');el.textContent=s;t.appendChild(el);
+  });
+  const sub=$('lbSub');
+  if(opt.sub){sub.textContent=opt.sub;sub.hidden=false;}else{sub.textContent='';sub.hidden=true;}
+}
+function setLinkedUI(){
+  $('leadDefault').hidden=true;$('leadLinked').hidden=false;
+  $('s5DescDefault').hidden=true;$('s5DescLinked').hidden=false;
+  $('s5NoteDefault').hidden=true;$('s5NoteLinked').hidden=false;
+  $('sendDescDefault').hidden=true;$('sendDescLinked').hidden=false;
+  $('footDefault').hidden=true;$('footLinked').hidden=false;
+  $('s5t').textContent='사진 3장 올리기';
+  $('uplBox').hidden=false;
+  $('sendAll').hidden=true;
+  $('sendDirect').hidden=false;
+  $('kakaoLinked').hidden=false;
+}
+function applyPayload(p){
+  if(!p||typeof p!=='object'||Array.isArray(p))return;
+  ALLIDS.forEach(id=>{const val=p[id];if((typeof val==='string'||typeof val==='number')&&String(val).trim()!=='')$(id).value=String(val);});
+  ['who','pantsSize'].forEach(name=>{
+    const val=p[name];if(!val)return;
+    const el=document.querySelector('input[name="'+name+'"][value="'+val+'"]');if(el)el.checked=true;
+  });
+  if(Array.isArray(p.situations))document.querySelectorAll('#situations .chip').forEach(c=>{const on=p.situations.includes(c.dataset.v);c.classList.toggle('on',on);c.setAttribute('aria-pressed',on?'true':'false')});
+  ['ph1','ph2','ph3','ph4','ph5'].forEach(id=>{if(p[id]===true)$(id).checked=true;});
+  syncAlert();syncFigure();
+}
+function setSlotState(slot,state,opt){
+  const conf=SLOTS.find(s=>s[0]===slot);if(!conf)return;
+  const label=conf[1],thumbId=conf[3],stateId=conf[4],btnId=conf[5];
+  const st=$(stateId),btn=$(btnId),th=$(thumbId);
+  st.className='upl-state';
+  if(state==='uploading'){st.textContent='올리는 중…';btn.classList.add('busy');btn.textContent='올리는 중';}
+  else if(state==='done'){st.textContent='올렸어요 ✓';st.classList.add('ok');btn.classList.remove('busy');btn.textContent='다시 선택';}
+  else if(state==='server'){st.textContent='이미 올라가 있어요 ✓';st.classList.add('ok');btn.classList.remove('busy');btn.textContent='다시 선택';}
+  else if(state==='error'){st.textContent=(opt&&opt.msg)||'올리지 못했어요. 다시 시도해 주세요.';st.classList.add('err');btn.classList.remove('busy');btn.textContent='다시 선택';}
+  else{st.textContent='아직 안 올렸어요';btn.classList.remove('busy');btn.textContent='선택';}
+  if(state==='done'||state==='server'){
+    th.textContent='';
+    if(opt&&opt.preview){const img=document.createElement('img');img.src=opt.preview;img.alt=label+' 미리보기';th.appendChild(img);}
+    else{th.textContent=label;}
+  }
+}
+function uploadErrMsg(code){
+  if(code==='too_large')return '10MB 이하 사진만 올릴 수 있어요.';
+  if(code==='bad_content_type')return 'JPG·PNG·WEBP 이미지만 올릴 수 있어요.';
+  if(code==='not_found')return '링크를 찾을 수 없어요. 받으신 링크를 다시 확인해 주세요.';
+  return '사진을 올리지 못했어요. 다시 시도해 주세요.';
+}
+async function uploadSlot(slot,file){
+  if(!linked||!linkedCode||!file)return;
+  const conf=SLOTS.find(s=>s[0]===slot);if(!conf)return;
+  const label=conf[1];
+  const type=(file.type||'').toLowerCase();
+  if(['image/jpeg','image/png','image/webp','image/jpg'].indexOf(type)<0){setSlotState(slot,'error',{msg:'JPG·PNG·WEBP 이미지만 올릴 수 있어요.'});return;}
+  if(file.size>MAX_BYTES){setSlotState(slot,'error',{msg:'10MB 이하 사진만 올릴 수 있어요.'});return;}
+  setSlotState(slot,'uploading');
+  try{
+    let r;
+    try{r=await fetch(FN+'/upload-url',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({code:linkedCode,slot:slot,content_type:type,size_bytes:file.size})});}
+    catch(e){throw new Error('네트워크 연결을 확인해 주세요.');}
+    const d=await r.json().catch(()=>null);
+    if(!r.ok||!d||!d.ok)throw new Error(uploadErrMsg(d&&d.error));
+    let put;
+    try{put=await fetch(d.upload_url,{method:'PUT',headers:{'apikey':SBKEY,'content-type':type},body:file});}
+    catch(e){throw new Error('네트워크 연결을 확인해 주세요.');}
+    if(!put.ok)throw new Error('사진을 올리지 못했어요. 다시 시도해 주세요.');
+    uploaded[slot]=true;
+    let preview='';
+    try{preview=URL.createObjectURL(file);}catch(e){}
+    setSlotState(slot,'done',{preview:preview});
+  }catch(e){
+    setSlotState(slot,'error',{msg:(e&&e.message)||'사진을 올리지 못했어요. 다시 시도해 주세요.'});
+  }
+}
+function submitErrMsg(code){
+  if(code==='not_found')return '링크를 찾을 수 없어요. 받으신 링크를 다시 확인하시거나 카카오톡 \'미오드모이\' 채널로 문의해 주세요.';
+  if(code==='payload_too_large')return '입력 내용이 너무 길어요. 메모를 조금 줄여 다시 보내 주세요.';
+  return '보내지 못했어요. 잠시 후 다시 시도해 주세요.';
+}
+function showDone(){
+  $('sendActions').hidden=true;$('doneBox').hidden=false;$('errMsg').hidden=true;
+  const now=new Date();
+  const hh=String(now.getHours()).padStart(2,'0'),mm=String(now.getMinutes()).padStart(2,'0');
+  $('doneS').textContent=(linkedName?linkedName+'님 · ':'')+radioVal('who')+' 옷 풀코디 · '+(now.getMonth()+1)+'월 '+now.getDate()+'일 '+hh+':'+mm+' 접수';
+  const sub=$('lbSub');sub.hidden=false;sub.textContent='이미 접수된 내용이에요. 고치실 게 있으면 고쳐서 다시 보내 주세요.';
+  try{$('doneBox').scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}
+}
+async function sendDirect(){
+  if(!linked||!linkedCode||submitting)return;
+  const data=collect();
+  if(!data)return;
+  submitting=true;
+  const btn=$('sendDirect');
+  btn.disabled=true;btn.textContent='보내는 중…';
+  $('errMsg').hidden=true;
+  try{
+    let r;
+    try{r=await fetch(FN+'/submit',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({code:linkedCode,payload:data,pants_38_over:data.pantsSize==='38 이상'})});}
+    catch(e){throw new Error('네트워크 연결을 확인해 주세요. 잠시 후 다시 시도해 주세요.');}
+    const d=await r.json().catch(()=>null);
+    if(!r.ok||!d||!d.ok)throw new Error(submitErrMsg(d&&d.error));
+    showDone();
+  }catch(e){
+    $('errMsg').hidden=false;$('errMsg').textContent=(e&&e.message)||'보내지 못했어요. 잠시 후 다시 시도해 주세요.';
+    try{$('errMsg').scrollIntoView({behavior:'smooth',block:'center'})}catch(err){}
+  }finally{
+    submitting=false;btn.disabled=false;btn.textContent='입력 완료 · 미오드모이로 바로 보내기';
+  }
+}
+async function loadLink(){
+  setBanner({kicker:'MIO DE MOI · 전용 링크',title:'입력 링크를 확인하고 있어요…',sub:''});
+  let res=null,ok=false,errCode='';
+  try{
+    const r=await fetch(FN+'?code='+encodeURIComponent(urlCode));
+    res=await r.json().catch(()=>null);
+    ok=!!(r.ok&&res&&res.ok);
+    if(!ok)errCode=(res&&res.error)||('http_'+r.status);
+  }catch(e){errCode='network';}
+  if(!ok){
+    if(errCode==='not_found'){
+      setBanner({bad:true,kicker:'MIO DE MOI · 전용 링크',title:'링크를 찾을 수 없어요',sub:'받으신 링크를 다시 확인해 주세요. 문의는 카카오톡 \'미오드모이\' 채널로 주세요. 아래에서 입력은 계속할 수 있고, 마지막에 내용을 복사해 채널로 보내 주시면 돼요.'});
+    }else{
+      setBanner({bad:true,kicker:'MIO DE MOI · 전용 링크',title:'지금은 링크를 확인할 수 없어요',sub:'잠시 후 새로고침해 주세요. 급하시면 카카오톡 \'미오드모이\' 채널로 문의해 주세요. 아래에서 입력은 계속할 수 있고, 마지막에 내용을 복사해 채널로 보내 주시면 돼요.'});
+    }
+    restore();
+    return;
+  }
+  linked=true;linkedCode=res.code;linkedName=res.customer_name||'';linkedWho=res.target_who||'엄마';
+  storeKey=KEY_BASE+':'+linkedCode;
+  setLinkedUI();
+  restore();
+  applyPayload(res.payload);
+  if(!radioVal('who')){
+    const el=document.querySelector('input[name="who"][value="'+linkedWho+'"]');
+    if(el){el.checked=true;syncFigure();}
+  }
+  if(!radioVal('pantsSize')&&res.pants_38_over===true){
+    const el=document.querySelector('input[name="pantsSize"][value="38 이상"]');
+    if(el){el.checked=true;syncAlert();}
+  }
+  const subParts=[];
+  if(res.needed_date)subParts.push('옷이 필요한 날짜 · '+fmtDateKor(res.needed_date));
+  if(res.status==='submitted')subParts.push('이미 접수된 내용이에요. 고치실 게 있으면 고쳐서 다시 보내 주세요.');
+  setBanner({kicker:'MIO DE MOI · 전용 링크',titleParts:[[linkedName+'님',true],[' · '+linkedWho+' 옷 풀코디 사이즈 입력',false]],sub:subParts.join(' / ')});
+  if(Array.isArray(res.photo_slots))res.photo_slots.forEach(s=>{if(uploaded[s]!==undefined){uploaded[s]=true;setSlotState(s,'server');}});
+  save();
+}
+
 $('sendAll').addEventListener('click',e=>{
   const text=build();
   if(!text){e.preventDefault();return}
@@ -605,6 +854,19 @@ $('copyOnly').addEventListener('click',()=>{
   if(!text)return;
   copyText(text);
 });
+$('sendDirect').addEventListener('click',sendDirect);
+$('editAgain').addEventListener('click',()=>{
+  $('doneBox').hidden=true;$('sendActions').hidden=false;
+  try{$('send').scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}
+});
+SLOTS.forEach(([slot,,fileId])=>{
+  const inp=$(fileId);
+  inp.addEventListener('change',()=>{
+    const f=inp.files&&inp.files[0];
+    if(f)uploadSlot(slot,f);
+    inp.value='';
+  });
+});
 document.querySelectorAll('input[name="who"],input[name="pantsSize"]').forEach(r=>r.addEventListener('change',()=>{
   const g=r.closest('.opt-grid');if(g)g.classList.remove('miss');
   syncAlert();syncFigure();save();
@@ -614,7 +876,7 @@ document.querySelectorAll('#situations .chip').forEach(c=>c.addEventListener('cl
 }));
 ALLIDS.forEach(id=>$(id).addEventListener('input',()=>{$(id).classList.remove('miss');save()}));
 ['ph1','ph2','ph3','ph4','ph5'].forEach(id=>$(id).addEventListener('change',save));
-restore();
+if(urlCode){loadLink();}else{restore();}
 })();
 </script>
 </body>
