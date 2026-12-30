@@ -148,6 +148,11 @@ img{max-width:100%;display:block}
 .badge.st-done{background:var(--green-deep);color:#fff;border-color:var(--green-deep)}
 .badge.over{background:var(--coral-deep);color:#fff;border-color:var(--coral-deep)}
 .badge.code{background:transparent;color:var(--muted);border-color:var(--line);font-family:var(--mark);font-weight:700;letter-spacing:.03em}
+.badge.src-direct{background:#fff7e8;color:#8a5a00;border-color:#e8d3a0}
+.cc-parent{margin-top:6px;font-size:14px;font-weight:600;color:var(--ink);line-height:1.5;letter-spacing:-.01em}
+.cc-parent b{font-weight:700;color:var(--green-deep)}
+.cc-parent span{color:var(--ink-2);font-weight:500}
+.cc-parent .sep{color:#C9C6BF;margin:0 4px;font-weight:400}
 .cc-meta{margin-top:8px;display:flex;flex-wrap:wrap;align-items:center;gap:3px 6px;font-size:12.5px;line-height:1.5;color:var(--muted);letter-spacing:-.005em}
 .cc-meta .sep{color:#C9C6BF}
 .cc-code{font-family:var(--mark);font-weight:600;letter-spacing:.03em;font-size:11.5px}
@@ -281,7 +286,7 @@ img{max-width:100%;display:block}
       <button type="button" class="tab" data-f="done" role="tab" aria-selected="false">완료 <b id="cnt-done">0</b></button>
     </div>
     <div class="tool-row">
-      <label class="search"><span class="sr">고객 검색</span><input id="searchInput" type="search" placeholder="고객명 · 코드 검색" autocomplete="off"></label>
+      <label class="search"><span class="sr">고객 검색</span><input id="searchInput" type="search" placeholder="고객명 · 부모님 이름 · 코드 검색" autocomplete="off"></label>
       <button class="refresh" id="refreshBtn" type="button" aria-label="목록 새로고침" title="목록 새로고침">↻</button>
     </div>
   </div>
@@ -411,7 +416,9 @@ const MSG={
   bad_status:'상태 값이 올바르지 않아요.',
   nothing_to_update:'바뀐 내용이 없어요.',
   bad_id:'고객 정보를 찾을 수 없어요.',
-  code_conflict:'링크 코드가 겹쳤어요. 한 번 더 눌러 주세요.'
+  code_conflict:'링크 코드가 겹쳤어요. 한 번 더 눌러 주세요.',
+  bad_parent_name:'부모님 이름을 1~30자로 입력해 주세요.',
+  bad_parent_age:'부모님 나이를 1~120 사이 숫자로 입력해 주세요.'
 };
 let token='',tokExp=0,rows=[],filter='all',query='',current=null,pendingDelete=null,saving=false,creating=false,detailDirty=false,createdItem=null;
 let toastTimer=null;
@@ -469,6 +476,7 @@ function fillBadges(row,host){
   host.appendChild(badge(row.target_who==='아빠'?'who-dad':'who-mom',row.target_who==='아빠'?'아빠':'엄마'));
   const st=STATUS[row.status]||{label:row.status||'대기',cls:'st-waiting'};
   host.appendChild(badge('st '+st.cls,st.label));
+  if(row.source==='direct')host.appendChild(badge('src-direct','직접 접수'));
   if(row.pants_38_over)host.appendChild(badge('over','바지 38 이상'));
   host.appendChild(badge('code','코드 '+row.code));
 }
@@ -564,7 +572,7 @@ function visibleRows(){
   return rows.filter(r=>{
     if(filter!=='all'&&r.status!==filter)return false;
     if(q){
-      const hay=((r.customer_name||'')+' '+(r.code||'')).toLowerCase();
+      const hay=((r.customer_name||'')+' '+(r.parent_name||'')+' '+(r.code||'')).toLowerCase();
       if(hay.indexOf(q)<0)return false;
     }
     return true;
@@ -576,8 +584,20 @@ function cardEl(r){
   const nm=document.createElement('h3');nm.className='cc-name';nm.textContent=r.customer_name||'(이름 없음)';top.appendChild(nm);
   top.appendChild(badge(r.target_who==='아빠'?'who-dad':'who-mom',r.target_who==='아빠'?'아빠':'엄마'));
   const st=STATUS[r.status]||{label:r.status||'대기',cls:'st-waiting'};top.appendChild(badge('st '+st.cls,st.label));
+  if(r.source==='direct')top.appendChild(badge('src-direct','직접 접수'));
   if(r.pants_38_over)top.appendChild(badge('over','바지 38 이상'));
   el.appendChild(top);
+
+  // 부모님 이름 · 나이 (있을 때만)
+  if(r.parent_name||r.parent_age){
+    const pp=document.createElement('p');pp.className='cc-parent';
+    const pn=document.createElement('b');pn.textContent=r.parent_name||'이름 미입력';pp.appendChild(pn);
+    if(r.parent_age!==null&&r.parent_age!==undefined&&r.parent_age!==''){
+      const sep=document.createElement('span');sep.className='sep';sep.textContent='·';pp.appendChild(sep);
+      const pa=document.createElement('span');pa.textContent=r.parent_age+'세';pp.appendChild(pa);
+    }
+    el.appendChild(pp);
+  }
 
   const meta=document.createElement('p');meta.className='cc-meta';
   const s1=document.createElement('span');s1.textContent='옷 필요일 '+(r.needed_date?fmtDate(r.needed_date):'미정');meta.appendChild(s1);
@@ -681,9 +701,10 @@ function fillPayload(row){
     box.appendChild(e);return;
   }
   addGroup(box,'기본 정보',[
+    ['부모님 이름',v('parent_name')||(row.parent_name||'')],
+    ['부모님 나이',unit(v('parent_age')||(row.parent_age!==null&&row.parent_age!==undefined?String(row.parent_age):''),'세')],
     ['입으실 분',v('who')||row.target_who||''],
     ['주문자 성함',v('orderName')],
-    ['나이',unit(v('age'),'세')],
     ['평소 바지 사이즈',v('pantsSize')]
   ]);
   addGroup(box,'신체 치수',[
@@ -762,7 +783,10 @@ function fillQuick(row){
   const v=k=>{const x=p[k];return (x===undefined||x===null||typeof x==='object')?'':String(x).trim();};
   const hs=[unit(v('height'),' cm'),unit(v('weight'),' kg')].filter(Boolean).join(' · ');
   const cs=consentText(p);
+  const pAge=v('parent_age')||(row.parent_age!==null&&row.parent_age!==undefined?String(row.parent_age):'');
   const rows=[
+    ['부모님 이름',v('parent_name')||row.parent_name||'',''],
+    ['부모님 나이',unit(pAge,'세'),''],
     ['키 · 몸무게',hs,''],
     ['즐겨 입는 브랜드',v('favBrand'),''],
     ['평소 상의 사이즈',v('topSize'),''],
