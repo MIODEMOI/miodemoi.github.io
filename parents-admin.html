@@ -192,18 +192,13 @@ img{max-width:100%;display:block}
 .ckv li{font-size:12.5px;line-height:1.55;color:var(--muted);letter-spacing:-.005em}
 .ckv li.on{color:var(--green-deep);font-weight:600}
 
-/* photos */
-.phgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
-.phtile{position:relative;display:block;width:100%;aspect-ratio:3/4;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--mist);padding:0}
-.phtile img{width:100%;height:100%;object-fit:cover}
-.phtile span{position:absolute;left:0;right:0;bottom:0;padding:16px 4px 6px;background:linear-gradient(transparent,rgba(0,0,0,.6));color:#fff;font-size:11px;font-weight:600;text-align:center;line-height:1.3}
-.phtile:hover{border-color:var(--green)}
-.phnone{aspect-ratio:3/4;border-radius:14px;border:1px dashed #D6D3CC;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;color:var(--muted);text-align:center;padding:6px;line-height:1.35}
-.phnone b{font-size:11.5px;font-weight:600;color:var(--ink-2)}
-.phnote{margin-top:8px;font-size:11px;line-height:1.6;color:var(--muted)}
+/* quick summary */
+.qgrid{display:grid;grid-template-columns:1fr;margin-top:6px}
 .d-foot{display:flex;gap:8px;margin-top:22px}
 .d-foot .bs{flex:1}
 .d-foot .bs.del{flex:none}
+.kv-v.ok{color:var(--green-deep)}
+.kv-v.warnv{color:var(--coral-deep)}
 
 /* create result */
 .okbanner{display:flex;gap:10px;align-items:flex-start;margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--parents-bg);border:1px solid var(--parents-line)}
@@ -213,13 +208,6 @@ img{max-width:100%;display:block}
 .linkbox{margin-top:6px;padding:11px 12px;border-radius:12px;background:var(--mist);border:1px solid var(--line);font-size:12.5px;font-weight:600;line-height:1.55;color:var(--green-deep);word-break:break-all;overflow-wrap:anywhere;letter-spacing:-.005em}
 .msgbox{margin-top:6px;padding:12px;border-radius:12px;background:var(--mist);border:1px solid var(--line);font-size:13px;line-height:1.65;color:var(--ink-2);white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;letter-spacing:-.005em}
 .cf-text{margin-top:10px;font-size:13.5px;line-height:1.7;color:var(--ink-2);letter-spacing:-.01em}
-
-/* lightbox */
-.lightbox{position:fixed;inset:0;z-index:95;background:rgba(12,12,11,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px}
-.lightbox img{max-width:100%;max-height:calc(100vh - 110px);width:auto;height:auto;border-radius:10px;object-fit:contain}
-.lb-cap{margin-top:12px;font-size:12.5px;font-weight:600;color:#E5E4E0;letter-spacing:-.005em}
-.lb-x{position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:20px;display:grid;place-items:center;line-height:1}
-.lb-x:hover{background:rgba(255,255,255,.26)}
 
 /* toast */
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(12px);max-width:calc(100% - 32px);background:#141413;color:#fff;font-size:13px;font-weight:600;line-height:1.5;padding:12px 18px;border-radius:16px;box-shadow:0 12px 28px rgba(0,0,0,.22);z-index:100;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;text-align:center}
@@ -257,7 +245,7 @@ img{max-width:100%;display:block}
   <div class="login-card">
     <p class="kick">MIO DE MOI · PARENTS</p>
     <h1 class="h1">부모님 전용<br><em>어드민</em></h1>
-    <p class="lead">고객별 사이즈 입력 링크를 만들고, 고객이 보낸 사이즈·사진을 정리하는 페이지예요.</p>
+    <p class="lead">고객별 사이즈 입력 링크를 만들고, 고객이 보낸 키·몸무게·브랜드·사이즈와 동의 기록을 정리하는 페이지예요.</p>
     <label class="tfield"><span>어드민 비밀번호</span><input id="pw" type="password" autocomplete="current-password" placeholder="비밀번호 입력"></label>
     <button class="btn-primary" id="loginBtn" type="button">들어가기</button>
     <p class="hint">기존 미오드모이 어드민과 같은 비밀번호를 사용해요.</p>
@@ -357,6 +345,11 @@ img{max-width:100%;display:block}
     </div>
 
     <div class="sec">
+      <p class="sec-h">한눈에 보기</p>
+      <div class="qgrid" id="ddQuick"></div>
+    </div>
+
+    <div class="sec">
       <p class="sec-h">진행 관리</p>
       <div class="frow">
         <label class="tfield"><span>상태</span><select id="dStatus">
@@ -375,12 +368,6 @@ img{max-width:100%;display:block}
     <div class="sec">
       <p class="sec-h">고객이 보낸 내용</p>
       <div id="ddPayload"></div>
-    </div>
-
-    <div class="sec">
-      <p class="sec-h">사진 3장</p>
-      <div class="phgrid" id="ddPhotos"></div>
-      <p class="phnote">사진은 1시간 유효한 보안 링크로 불러와요. 오래 열어 두었다면 새로고침해 주세요.</p>
     </div>
 
     <div class="d-foot">
@@ -403,13 +390,6 @@ img{max-width:100%;display:block}
   </div>
 </div>
 
-<!-- LIGHTBOX -->
-<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="사진 크게 보기">
-  <button class="lb-x" id="lbClose" type="button" aria-label="닫기">×</button>
-  <img id="lbImg" alt="">
-  <p class="lb-cap" id="lbCap"></p>
-</div>
-
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -419,8 +399,6 @@ const FN='https://faewczlsnpsrfitptmmr.supabase.co/functions/v1/parents';
 const SITE='https://miodemoi.shop';
 const TKEY='mio-parents-admin-token';
 const STATUS={waiting:{label:'대기',cls:'st-waiting'},submitted:{label:'제출완료',cls:'st-submitted'},in_progress:{label:'진행중',cls:'st-progress'},done:{label:'완료',cls:'st-done'}};
-const SLOTS=[['front','전신 정면'],['side','전신 측면'],['face','얼굴 정면']];
-const PH_LABELS=[['ph1','전신 정면 사진'],['ph2','전신 측면 사진'],['ph3','얼굴 정면 사진'],['ph4','밝은 곳에서, 벽 앞에 서서 촬영했어요'],['ph5','여성 탑+레깅스 / 남성 반팔+반바지 차림']];
 const MSG={
   pw:'비밀번호가 맞지 않아요.',
   auth:'다시 로그인해 주세요.',
@@ -503,8 +481,9 @@ function kakaoText(item){
   L.push('');
   if(item.needed_date)L.push('· 옷이 필요한 날짜: '+item.needed_date);
   L.push('· 집에 있는 줄자가 필요해요. (택배 키트는 보내지 않아요)');
+  L.push('· 키·몸무게, 평소 즐겨 입으시는 브랜드, 상의·하의 사이즈와 실측 사이즈를 입력해 주세요.');
   L.push('· 바지 사이즈가 38 이상이면 쇼핑이 어려울 수 있어요.');
-  L.push("· 카카오톡에서 '미오드모이' 채널을 채널추가해 주세요. 사진 3장은 채널 대화방으로 보내시거나 링크 페이지에서 바로 올려 주셔도 돼요.");
+  L.push("· 카카오톡에서 '미오드모이' 채널을 채널추가해 주세요.");
   L.push('· 옷이 필요한 날짜 최소 20일 전에 신청해 주세요.');
   return L.join('\n');
 }
@@ -603,8 +582,6 @@ function cardEl(r){
   const meta=document.createElement('p');meta.className='cc-meta';
   const s1=document.createElement('span');s1.textContent='옷 필요일 '+(r.needed_date?fmtDate(r.needed_date):'미정');meta.appendChild(s1);
   const sp1=document.createElement('span');sp1.className='sep';sp1.textContent='·';meta.appendChild(sp1);
-  const s2=document.createElement('span');s2.textContent='사진 '+(r.photo_count||0)+'/3';meta.appendChild(s2);
-  const sp2=document.createElement('span');sp2.className='sep';sp2.textContent='·';meta.appendChild(sp2);
   const s3=document.createElement('span');s3.className='cc-code';s3.textContent='코드 '+r.code;meta.appendChild(s3);
   el.appendChild(meta);
 
@@ -639,7 +616,7 @@ function setFilter(f){
 }
 
 /* ---------- modal helpers ---------- */
-function syncLock(){document.body.classList.toggle('locked',!!document.querySelector('.modal:not([hidden]), .lightbox:not([hidden])'));}
+function syncLock(){document.body.classList.toggle('locked',!!document.querySelector('.modal:not([hidden])'));}
 function openModal(id){$(id).hidden=false;syncLock();}
 function closeModal(id){$(id).hidden=true;syncLock();}
 
@@ -669,7 +646,7 @@ async function doCreate(){
   try{
     const d=await api('/admin/create',{method:'POST',body});
     if(!d.item)throw apiError('server');
-    createdItem={...d.item,photos:{},photo_count:0};
+    createdItem={...d.item};
     rows.unshift(createdItem);
     renderAll();
     showCreateResult(createdItem);
@@ -719,7 +696,8 @@ function fillPayload(row){
     ['몸무게',unit(v('weight'),' kg')],
     ['신발 사이즈',unit(v('shoes'),' mm')]
   ]);
-  addGroup(box,'평소 옷 사이즈',[
+  addGroup(box,'평소 옷 브랜드 · 사이즈',[
+    ['즐겨 입는 브랜드',v('favBrand')],
     ['평소 상의 사이즈',v('topSize')],
     ['평소 하의 사이즈',v('bottomSize')]
   ]);
@@ -745,15 +723,6 @@ function fillPayload(row){
     const m=document.createElement('div');m.className='memo-box';m.textContent=v('memo');
     g.append(k,m);box.appendChild(g);
   }
-  if(PH_LABELS.some(([k])=>p[k]!==undefined)){
-    const g=document.createElement('div');g.className='pg';
-    const h=document.createElement('p');h.className='pg-h';h.textContent='사진 체크리스트';
-    const ul=document.createElement('ul');ul.className='ckv';
-    PH_LABELS.forEach(([k,l])=>{
-      const li=document.createElement('li');const on=p[k]===true;li.className=on?'on':'';li.textContent=(on?'✓ ':'– ')+l;ul.appendChild(li);
-    });
-    g.append(h,ul);box.appendChild(g);
-  }
 }
 function addGroup(box,title,pairs){
   const g=document.createElement('div');g.className='pg';
@@ -767,29 +736,44 @@ function addGroup(box,title,pairs){
   });
   g.appendChild(grid);box.appendChild(g);
 }
-function fillPhotos(row){
-  const box=$('ddPhotos');box.innerHTML='';
-  const ph=(row.photos&&typeof row.photos==='object')?row.photos:{};
-  SLOTS.forEach(([slot,label])=>{
-    const it=ph[slot];
-    if(it&&it.url){
-      const b=document.createElement('button');b.type='button';b.className='phtile';b.setAttribute('aria-label',label+' 사진 크게 보기');
-      const img=document.createElement('img');img.src=it.url;img.alt=label;img.loading='lazy';
-      img.addEventListener('error',()=>{
-        b.innerHTML='';b.className='phnone';
-        const bb=document.createElement('b');bb.textContent=label;const sp=document.createElement('span');sp.textContent='불러오지 못했어요';
-        b.append(bb,sp);b.disabled=true;
-      });
-      const cap=document.createElement('span');cap.textContent=label;
-      b.append(img,cap);
-      b.addEventListener('click',()=>openLightbox(it.url,label));
-      box.appendChild(b);
-    }else{
-      const d=document.createElement('div');d.className='phnone';
-      const bb=document.createElement('b');bb.textContent=label;
-      const sp=document.createElement('span');sp.textContent=it?'불러오지 못했어요':'아직 없어요';
-      d.append(bb,sp);box.appendChild(d);
-    }
+function fmtDateTime(iso){
+  const d=new Date(iso);
+  if(!iso||isNaN(d.getTime()))return '';
+  const p=n=>String(n).padStart(2,'0');
+  return d.getFullYear()+'.'+p(d.getMonth()+1)+'.'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes());
+}
+function consentText(p){
+  const c=p.privacy_consent;
+  if(!c||typeof c!=='object'||Array.isArray(c))return {text:'',ok:false};
+  const agreed=c.agreed===true, parent=c.parents_consent===true;
+  if(!agreed&&!parent)return {text:'',ok:false};
+  const at=c.agreed_at?fmtDateTime(String(c.agreed_at)):'';
+  const parts=[];
+  parts.push(agreed?'동의 ✓':'동의 ✗');
+  parts.push(parent?'부모님 본인 동의 확인 ✓':'부모님 본인 동의 확인 ✗');
+  let out=parts.join(' · ');
+  if(at)out+=' · '+at+' 접수';
+  if(c.policy_version)out+=' · 방침 v'+String(c.policy_version);
+  return {text:out,ok:agreed&&parent};
+}
+function fillQuick(row){
+  const box=$('ddQuick');box.innerHTML='';
+  const p=(row.payload&&typeof row.payload==='object'&&!Array.isArray(row.payload))?row.payload:{};
+  const v=k=>{const x=p[k];return (x===undefined||x===null||typeof x==='object')?'':String(x).trim();};
+  const hs=[unit(v('height'),' cm'),unit(v('weight'),' kg')].filter(Boolean).join(' · ');
+  const cs=consentText(p);
+  const rows=[
+    ['키 · 몸무게',hs,''],
+    ['즐겨 입는 브랜드',v('favBrand'),''],
+    ['평소 상의 사이즈',v('topSize'),''],
+    ['평소 하의 사이즈',v('bottomSize'),''],
+    ['동의 기록',cs.text,cs.text?(cs.ok?' ok':' warnv'):' dash']
+  ];
+  rows.forEach(([k,val,cls])=>{
+    const r=document.createElement('div');r.className='kv-row';
+    const kk=document.createElement('span');kk.className='kv-k';kk.textContent=k;
+    const vv=document.createElement('span');vv.className='kv-v'+(val?(' '+cls):' dash');vv.textContent=val||(k==='동의 기록'?'미기록':'—');
+    r.append(kk,vv);box.appendChild(r);
   });
 }
 function fillDetail(row){
@@ -800,8 +784,8 @@ function fillDetail(row){
   $('dDate').value=row.needed_date||'';
   $('dMemo').value=row.admin_memo||'';
   $('dErr').hidden=true;
+  fillQuick(row);
   fillPayload(row);
-  fillPhotos(row);
 }
 async function openDetail(id){
   const row=rows.find(r=>r.id===id);if(!row)return;
@@ -812,7 +796,7 @@ async function openDetail(id){
     if(d&&d.item){
       const i=rows.findIndex(r=>r.id===d.item.id);
       if(i>=0)rows[i]=d.item;
-      if(current&&current.id===d.item.id){current=d.item;if(!detailDirty)fillDetail(current);else fillPhotos(current);}
+      if(current&&current.id===d.item.id){current=d.item;if(!detailDirty)fillDetail(current);else fillQuick(current);}
       renderAll();
     }
   }catch(e){
@@ -839,7 +823,7 @@ async function saveDetail(){
 function askDelete(){
   if(!current)return;
   pendingDelete=current;
-  $('cfText').textContent="'"+current.customer_name+"' 고객을 삭제할까요? 고객이 입력한 내용과 사진이 모두 지워지고 되돌릴 수 없어요.";
+  $('cfText').textContent="'"+current.customer_name+"' 고객을 삭제할까요? 고객이 입력한 내용이 모두 지워지고 되돌릴 수 없어요.";
   $('cfErr').hidden=true;$('cfOk').disabled=false;$('cfOk').textContent='삭제';
   openModal('modalConfirm');
 }
@@ -860,13 +844,6 @@ async function doDelete(){
   }
 }
 
-/* ---------- lightbox ---------- */
-function openLightbox(url,label){
-  $('lbImg').src=url;$('lbImg').alt=label||'사진';$('lbCap').textContent=label||'';
-  $('lightbox').hidden=false;syncLock();
-}
-function closeLightbox(){$('lightbox').hidden=true;$('lbImg').removeAttribute('src');syncLock();}
-
 /* ---------- events ---------- */
 $('loginBtn').addEventListener('click',doLogin);
 $('pw').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();doLogin();}});
@@ -882,8 +859,6 @@ $('dClose').addEventListener('click',closeDetail);
 $('dDelete').addEventListener('click',askDelete);
 $('cfCancel').addEventListener('click',()=>{closeModal('modalConfirm');pendingDelete=null;});
 $('cfOk').addEventListener('click',doDelete);
-$('lbClose').addEventListener('click',closeLightbox);
-$('lightbox').addEventListener('click',e=>{if(e.target===$('lightbox')||e.target===$('lbImg'))closeLightbox();});
 ['dStatus','dDate','dMemo'].forEach(id=>{
   $(id).addEventListener('input',()=>{detailDirty=true;});
   $(id).addEventListener('change',()=>{detailDirty=true;});
@@ -900,7 +875,6 @@ document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',
 $('modalConfirm').addEventListener('click',e=>{if(e.target===$('modalConfirm')){closeModal('modalConfirm');pendingDelete=null;}});
 document.addEventListener('keydown',e=>{
   if(e.key!=='Escape')return;
-  if(!$('lightbox').hidden){closeLightbox();return;}
   if(!$('modalConfirm').hidden){closeModal('modalConfirm');pendingDelete=null;return;}
   if(!$('modalDetail').hidden){closeDetail();return;}
   if(!$('modalCreate').hidden){closeModal('modalCreate');}

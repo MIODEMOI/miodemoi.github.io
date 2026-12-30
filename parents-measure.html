@@ -160,7 +160,19 @@ details.howto[open] summary em:after{content:' ▴'}
 .ck{display:flex;align-items:flex-start;gap:10px;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:14px;line-height:1.5;color:var(--ink-2);cursor:pointer;letter-spacing:-.01em}
 .ck input{flex:none;width:20px;height:20px;accent-color:var(--green);margin-top:1px}
 .ck input:checked+span{color:var(--green-deep);font-weight:600}
-.photo-note{margin-top:10px;font-size:12.5px;line-height:1.65;color:var(--muted)}
+.stepnote{margin-top:10px;font-size:12.5px;line-height:1.65;color:var(--muted)}
+/* privacy consent */
+.cbox{margin-top:12px;border:1px solid var(--parents-line);border-radius:16px;background:var(--parents-bg);padding:2px 14px 12px}
+.crow{padding:10px 0;border-top:1px solid var(--parents-line-2);font-size:12.5px;line-height:1.6;color:var(--ink-2);letter-spacing:-.005em}
+.crow:first-child{border-top:0}
+.crow dt{font-size:11px;font-weight:700;color:var(--green-deep);letter-spacing:.01em;line-height:1.5}
+.crow dd{margin:2px 0 0}
+.crow dd b{font-weight:600;color:var(--ink)}
+.tag-nophoto{display:inline-block;margin-left:4px;padding:1px 7px;border-radius:999px;background:#fff;border:1px solid var(--parents-line);font-size:10.5px;font-weight:600;color:var(--green-deep);vertical-align:1px;white-space:nowrap}
+.clink{display:inline-flex;align-items:center;gap:4px;margin-top:8px;font-size:12.5px;font-weight:600;color:var(--green-deep);border-bottom:1px solid var(--parents-line);padding-bottom:1px}
+.consent-list{margin-top:10px}
+.consent-list.miss .ck{border-color:#C0503A;background:#FDF4F0}
+.gate{margin-top:10px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);color:#fff;font-size:12.5px;font-weight:600;line-height:1.55}
 
 /* send */
 .send{margin-top:18px;background:var(--green-deep);color:#fff;border-radius:20px;padding:22px 18px}
@@ -188,20 +200,6 @@ details.howto[open] summary em:after{content:' ▴'}
 .lb-t b{color:var(--green-deep);font-weight:700}
 .lb.bad .lb-t{font-size:15.5px;color:var(--coral-deep)}
 .lb-s{margin-top:3px;font-size:13px;line-height:1.6;color:var(--ink-2);letter-spacing:-.005em}
-.upl{margin-top:14px;border:1px solid var(--line);border-radius:16px;background:#fff;padding:2px 14px}
-.upl-h{padding:12px 0 4px;font-size:14px;font-weight:700;color:var(--ink);letter-spacing:-.01em;line-height:1.5}
-.upl-h small{font-size:11.5px;font-weight:500;color:var(--muted);margin-left:4px}
-.upl-row{position:relative;display:flex;align-items:center;gap:11px;padding:11px 0;border-top:1px solid var(--line-2)}
-.upl-thumb{flex:none;width:52px;height:66px;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--mist);display:grid;place-items:center;font-size:10.5px;font-weight:600;color:var(--muted);line-height:1.3;text-align:center;padding:2px}
-.upl-thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.upl-info{flex:1;min-width:0}
-.upl-name{font-size:14.5px;font-weight:600;color:var(--ink);letter-spacing:-.01em;line-height:1.4}
-.upl-state{margin-top:2px;font-size:11.5px;line-height:1.5;color:var(--muted);letter-spacing:-.005em}
-.upl-state.ok{color:var(--green);font-weight:600}
-.upl-state.err{color:var(--coral-deep);font-weight:600}
-.upl-btn{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--green);background:#fff;color:var(--green-deep);font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap}
-.upl-btn.busy{opacity:.55;pointer-events:none}
-.finput{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .done{margin-top:14px;text-align:center}
 .done-ic{width:54px;height:54px;margin:2px auto 0;border-radius:50%;background:#fff;color:var(--green-deep);font-family:var(--mark);font-size:22px;font-weight:800;display:grid;place-items:center;line-height:1}
 .done-t{margin-top:12px;font-size:19px;font-weight:700;letter-spacing:-.025em;color:#fff;line-height:1.45}
@@ -243,7 +241,7 @@ details.howto[open] summary em:after{content:' ▴'}
   <ul class="nlist">
     <li><b>줄자가 필요해요.</b> 택배 키트는 보내지 않아요. 집에 있는 줄자를 준비해 주세요.</li>
     <li><b>보내드리는 사이즈 측정법</b>을 보고 사이즈를 보내주세요.</li>
-    <li><b>평소 즐겨 입으시는 옷의 사이즈와 실측 사이즈</b>도 함께 보내주세요.</li>
+    <li><b>평소 즐겨 입으시는 옷의 브랜드·사이즈와 실측 사이즈</b>도 함께 보내주세요.</li>
     <li class="coral"><b>부모님 바지 사이즈가 38 이상</b>인 경우에는 쇼핑이 어려워요.</li>
     <li>옷이 필요한 날짜로부터 <b>최소 20일 전</b>에 신청해 주세요.</li>
   </ul>
@@ -285,6 +283,13 @@ details.howto[open] summary em:after{content:' ▴'}
   </div>
   <p class="step-desc">보내드리는 사이즈 측정법을 보고 사이즈를 보내주세요. 줄자는 몸에 살짝 닿게 두르고, 숨을 편하게 내쉰 상태에서 재 주세요.</p>
 
+  <p class="subhead">키 · 몸무게</p>
+  <div class="fields">
+    <label class="mrow"><span class="mtxt"><span class="mname">키</span><span class="mhint">신발 벗고 벽에 붙어서</span></span><span class="minp"><input id="height" type="number" step="0.1" inputmode="decimal" placeholder="160"><em>cm</em></span></label>
+    <label class="mrow"><span class="mtxt"><span class="mname">몸무게</span><span class="mhint">가볍게 입은 상태로</span></span><span class="minp"><input id="weight" type="number" step="0.1" inputmode="decimal" placeholder="60"><em>kg</em></span></label>
+  </div>
+
+  <p class="subhead">줄자로 재는 신체 치수</p>
   <div class="figbox">
     <div class="figwrap" id="figMom">
       <img class="figimg" src="assets/measure-mom.png" width="640" height="1000" alt="엄마 체형 측정 위치: 1 어깨너비, 2 가슴둘레, 3 허리둘레, 4 엉덩이둘레, 5 허벅지둘레">
@@ -357,10 +362,8 @@ details.howto[open] summary em:after{content:' ▴'}
     <label class="mrow"><span class="mtxt"><span class="mname"><i>5</i>허벅지둘레</span><span class="mhint">가랑이 바로 아래, 허벅지 가장 굵은 위쪽을 한 바퀴 (중앙 X)</span></span><span class="minp"><input id="thigh" type="number" step="0.1" inputmode="decimal" placeholder="54"><em>cm</em></span></label>
   </div>
 
-  <p class="subhead">키 · 몸무게 · 신발 사이즈</p>
+  <p class="subhead">참고 정보</p>
   <div class="fields">
-    <label class="mrow"><span class="mtxt"><span class="mname">키</span><span class="mhint">신발 벗고 벽에 붙어서</span></span><span class="minp"><input id="height" type="number" step="0.1" inputmode="decimal" placeholder="160"><em>cm</em></span></label>
-    <label class="mrow"><span class="mtxt"><span class="mname">몸무게</span><span class="mhint">가볍게 입은 상태로</span></span><span class="minp"><input id="weight" type="number" step="0.1" inputmode="decimal" placeholder="60"><em>kg</em></span></label>
     <label class="mrow"><span class="mtxt"><span class="mname">신발 사이즈</span><span class="mhint">평소 신으시는 신발의 240처럼</span></span><span class="minp"><input id="shoes" type="number" step="1" inputmode="numeric" placeholder="240"><em>mm</em></span></label>
     <label class="mrow"><span class="mtxt"><span class="mname">나이 <small style="font-weight:500;color:var(--muted);font-size:11.5px">선택</small></span><span class="mhint">스타일 추천에 참고해요</span></span><span class="minp"><input id="age" type="number" step="1" inputmode="numeric" placeholder="64"><em>세</em></span></label>
   </div>
@@ -372,8 +375,9 @@ details.howto[open] summary em:after{content:' ▴'}
     <span class="step-no" aria-hidden="true">3</span>
     <div><p class="step-kicker">STEP 3</p><h2 id="s3t">평소 즐겨 입으시는 옷 사이즈 · 실측</h2></div>
   </div>
-  <p class="step-desc">평소 즐겨 입으시는 옷의 사이즈와 실측 사이즈도 함께 보내주세요. 가장 잘 맞는 <b>상의 1벌, 바지 1벌</b>을 바닥에 펴 놓고 재면 돼요.</p>
+  <p class="step-desc">평소 즐겨 입으시는 옷의 브랜드와 사이즈, 실측 사이즈도 함께 보내주세요. 가장 잘 맞는 <b>상의 1벌, 바지 1벌</b>을 바닥에 펴 놓고 재면 돼요.</p>
 
+  <label class="tfield"><span>기존 즐겨 입으시는 브랜드 <small>상의·하의가 달라도 자유롭게</small></span><input id="favBrand" type="text" placeholder="예: 유니클로, 올리비아로렌, 닥스 등"></label>
   <label class="tfield"><span>평소 상의 사이즈</span><input id="topSize" type="text" placeholder="예: 66 / M / L"></label>
   <label class="tfield"><span>평소 하의 사이즈</span><input id="bottomSize" type="text" placeholder="예: 30 / 32 / L"></label>
 
@@ -486,45 +490,30 @@ details.howto[open] summary em:after{content:' ▴'}
 <section class="step" id="step5" aria-labelledby="s5t">
   <div class="step-head">
     <span class="step-no" aria-hidden="true">5</span>
-    <div><p class="step-kicker">STEP 5</p><h2 id="s5t">사진 3장 준비 체크</h2></div>
+    <div><p class="step-kicker">STEP 5</p><h2 id="s5t">개인정보 수집·이용 동의</h2></div>
   </div>
-  <p class="step-desc"><span id="s5DescDefault">아래 5가지를 확인하고 체크해 주세요. 사진은 이 페이지에서 보내지지 않아요. 입력 내용을 복사해 채널 대화방에 보낸 뒤, 같은 대화방에 사진 3장을 이어서 보내 주세요.</span><span id="s5DescLinked" hidden>사진 3장(전신 정면·전신 측면·얼굴 정면)을 아래에서 바로 올려 주세요. 사진은 선택이에요. 사진 없이도 입력 내용을 보낼 수 있어요.</span></p>
-  <ul class="check-list">
-    <li><label class="ck"><input type="checkbox" id="ph1"><span>전신 정면 사진</span></label></li>
-    <li><label class="ck"><input type="checkbox" id="ph2"><span>전신 측면 사진</span></label></li>
-    <li><label class="ck"><input type="checkbox" id="ph3"><span>얼굴 정면 사진</span></label></li>
-    <li><label class="ck"><input type="checkbox" id="ph4"><span>밝은 곳에서, 벽 앞에 서서 촬영했어요</span></label></li>
-    <li><label class="ck"><input type="checkbox" id="ph5"><span>여성은 탑+레깅스, 남성은 반팔+반바지 차림이에요</span></label></li>
+  <p class="step-desc">입력하신 정보는 <b>비대면 엄마·아빠 옷 풀코디 큐레이션 및 리포트 제작</b>에만 사용해요. 사진은 받지 않아요.</p>
+  <div class="cbox">
+    <dl class="crow"><dt>수집 목적</dt><dd>비대면 엄마·아빠 옷 풀코디 큐레이션 및 리포트 제작</dd></dl>
+    <dl class="crow"><dt>수집 항목</dt><dd>신체 치수(키·몸무게·둘레), 평소 즐겨 입는 브랜드·상의·하의 사이즈와 실측, 착용 상황·예산·메모 <span class="tag-nophoto">사진 수집 없음</span></dd></dl>
+    <dl class="crow"><dt>보유·파기 기간</dt><dd>리포트 발송 완료 후 <b>30일 이내 파기</b>, 요청 시 즉시 파기</dd></dl>
+    <dl class="crow"><dt>보관 방식</dt><dd>비공개 저장소 보관, 외부 공개 없음</dd></dl>
+    <dl class="crow"><dt>동의 거부권 및 불이익</dt><dd>동의를 거부할 수 있으나, 거부 시 비대면 맞춤 추천 진행이 제한될 수 있어요.</dd></dl>
+    <a class="clink" href="privacy.html" target="_blank" rel="noopener">개인정보처리방침 보기 ›</a>
+  </div>
+  <ul class="check-list consent-list">
+    <li><label class="ck"><input type="checkbox" id="csAgree"><span>[필수] 개인정보 수집·이용에 동의합니다.</span></label></li>
+    <li><label class="ck"><input type="checkbox" id="csParent"><span>[필수] 입으실 분(부모님) 본인의 정보 제공 동의를 확인했습니다.</span></label></li>
   </ul>
-  <div class="upl" id="uplBox" hidden>
-    <p class="upl-h">사진 올리기 <small>선택 · 한 장당 10MB 이하 · JPG·PNG·WEBP</small></p>
-    <div class="upl-row">
-      <div class="upl-thumb" id="thumbFront">사진</div>
-      <div class="upl-info"><p class="upl-name">전신 정면</p><p class="upl-state" id="stateFront">아직 안 올렸어요</p></div>
-      <label class="upl-btn" for="fileFront" id="btnFront">선택</label>
-      <input class="finput" type="file" id="fileFront" accept="image/jpeg,image/png,image/webp">
-    </div>
-    <div class="upl-row">
-      <div class="upl-thumb" id="thumbSide">사진</div>
-      <div class="upl-info"><p class="upl-name">전신 측면</p><p class="upl-state" id="stateSide">아직 안 올렸어요</p></div>
-      <label class="upl-btn" for="fileSide" id="btnSide">선택</label>
-      <input class="finput" type="file" id="fileSide" accept="image/jpeg,image/png,image/webp">
-    </div>
-    <div class="upl-row">
-      <div class="upl-thumb" id="thumbFace">사진</div>
-      <div class="upl-info"><p class="upl-name">얼굴 정면</p><p class="upl-state" id="stateFace">아직 안 올렸어요</p></div>
-      <label class="upl-btn" for="fileFace" id="btnFace">선택</label>
-      <input class="finput" type="file" id="fileFace" accept="image/jpeg,image/png,image/webp">
-    </div>
-  </div>
-  <p class="photo-note"><span id="s5NoteDefault">사진 3장(전신 정면·전신 측면·얼굴 정면)은 카카오톡 '미오드모이' 채널 대화방에 이어서 보내 주세요.</span><span id="s5NoteLinked" hidden>올린 사진은 미오드모이만 볼 수 있게 안전하게 보관돼요. 사진을 올리기 어려우면 카카오톡 '미오드모이' 채널 대화방으로 보내 주셔도 돼요.</span></p>
+  <p class="stepnote">두 항목 모두 체크해야 제출·복사할 수 있어요.</p>
 </section>
 
 <!-- SEND -->
 <section class="send" id="send" aria-labelledby="sendT">
   <p class="kicker">SEND</p>
   <h2 id="sendT">입력 내용 한 번에 보내기</h2>
-  <p><span id="sendDescDefault">아래 버튼을 누르면 <b>입력 내용이 한 번에 복사</b>되고 카카오톡 채널이 열려요. 채널 대화방에 붙여 넣고 <b>사진 3장</b>을 이어서 보내 주세요.</span><span id="sendDescLinked" hidden>아래 버튼을 누르면 입력하신 내용이 <b>미오드모이로 바로 접수</b>돼요. 사진은 STEP 5에서 올린 사진이 함께 전달돼요.</span></p>
+  <p><span id="sendDescDefault">아래 버튼을 누르면 <b>입력 내용이 한 번에 복사</b>되고 카카오톡 채널이 열려요. 채널 대화방에 붙여 넣어 보내 주세요.</span><span id="sendDescLinked" hidden>아래 버튼을 누르면 입력하신 내용이 <b>미오드모이로 바로 접수</b>돼요.</span></p>
+  <p class="gate" id="gateNote">제출·복사 전에 STEP 5 개인정보 수집·이용 동의 2가지를 체크해 주세요.</p>
   <div id="sendActions">
     <button type="button" class="btn-main" id="sendDirect" hidden>입력 완료 · 미오드모이로 바로 보내기</button>
     <a class="btn-main" id="sendAll" href="https://open.kakao.com/o/scwBObIi" target="_blank" rel="noopener">입력 내용 복사하고 카카오톡 채널 열기 ↗</a>
@@ -542,7 +531,7 @@ details.howto[open] summary em:after{content:' ▴'}
   <textarea id="out" rows="12" readonly hidden aria-label="보낼 내용"></textarea>
 </section>
 
-<p class="foot"><span id="footDefault">입력한 내용은 이 휴대폰에만 임시로 저장되고, 복사·전송하기 전에는 어디에도 보내지지 않아요.</span><span id="footLinked" hidden>입력한 내용은 이 휴대폰에만 임시로 저장되고, '바로 보내기'를 누르기 전에는 어디에도 보내지지 않아요. 올린 사진은 미오드모이만 볼 수 있는 비공개 저장소에 보관돼요.</span><br><a href="guide.html#parents">이용 안내 다시 보기</a> · <a href="index.html">미오드모이 홈</a></p>
+<p class="foot"><span id="footDefault">입력한 내용은 이 휴대폰에만 임시로 저장되고, 복사·전송하기 전에는 어디에도 보내지지 않아요.</span><span id="footLinked" hidden>입력한 내용은 이 휴대폰에만 임시로 저장되고, '바로 보내기'를 누르기 전에는 어디에도 보내지지 않아요. 접수된 정보는 미오드모이만 볼 수 있는 비공개 저장소에 보관되고, 리포트 발송 후 30일 이내 파기돼요.</span><br><a href="guide.html#parents">이용 안내 다시 보기</a> · <a href="index.html">미오드모이 홈</a></p>
 </main>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -551,19 +540,15 @@ details.howto[open] summary em:after{content:' ▴'}
 (function(){
 const $=id=>document.getElementById(id);
 const FN='https://faewczlsnpsrfitptmmr.supabase.co/functions/v1/parents';
-const SBKEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZhZXdjemxzbnBzcmZpdHB0bW1yIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUwNjIzNTYsImV4cCI6MjExMDYzODM1Nn0.q1-A-oWbYziiRZbM9K-KkaOQ66o7zIkipk08oTAHFlQ';
 const KEY_BASE='miodemoi-parents-measure-v1';
-const MAX_BYTES=10*1024*1024;
 const NUMS=[['shoulder','어깨너비'],['chest','가슴둘레'],['waist','허리둘레'],['hip','엉덩이둘레'],['thigh','허벅지둘레'],['height','키'],['weight','몸무게'],['shoes','신발 사이즈']];
-const TXT=[['topSize','평소 상의 사이즈'],['bottomSize','평소 하의 사이즈']];
+const TXT=[['favBrand','즐겨 입으시는 브랜드'],['topSize','평소 상의 사이즈'],['bottomSize','평소 하의 사이즈']];
 const CLOTH=[['t_sh','상의 어깨너비'],['t_ch','상의 가슴단면'],['t_len','상의 총장'],['b_w','하의 허리단면'],['b_h','하의 엉덩이단면'],['b_r','하의 밑위'],['b_len','하의 총장']];
 const ALLIDS=['orderName','age','budget','memo',...NUMS.map(x=>x[0]),...TXT.map(x=>x[0]),...CLOTH.map(x=>x[0])];
-const SLOTS=[['front','전신 정면','fileFront','thumbFront','stateFront','btnFront'],['side','전신 측면','fileSide','thumbSide','stateSide','btnSide'],['face','얼굴 정면','fileFace','thumbFace','stateFace','btnFace']];
 let toastTimer=null;
 let urlCode='';
 try{urlCode=(new URLSearchParams(location.search).get('c')||'').trim().toLowerCase();}catch(e){}
 let linked=false,linkedCode='',linkedName='',linkedWho='엄마',storeKey=KEY_BASE,submitting=false;
-const uploaded={front:false,side:false,face:false};
 
 function radioVal(name){const el=document.querySelector('input[name="'+name+'"]:checked');return el?el.value:''}
 function situ(){return [...document.querySelectorAll('#situations .chip.on')].map(c=>c.dataset.v)}
@@ -572,7 +557,6 @@ function save(){
   try{
     const o={who:radioVal('who'),pantsSize:radioVal('pantsSize'),situations:situ()};
     ALLIDS.forEach(id=>o[id]=$(id).value);
-    ['ph1','ph2','ph3','ph4','ph5'].forEach(id=>o[id]=$(id).checked);
     localStorage.setItem(storeKey,JSON.stringify(o));
   }catch(e){}
 }
@@ -583,7 +567,6 @@ function restore(){
   ALLIDS.forEach(id=>{if(typeof o[id]==='string'&&o[id])$(id).value=o[id]});
   ['who','pantsSize'].forEach(name=>{if(o[name]){const el=document.querySelector('input[name="'+name+'"][value="'+o[name]+'"]');if(el)el.checked=true}});
   if(Array.isArray(o.situations))document.querySelectorAll('#situations .chip').forEach(c=>{const on=o.situations.includes(c.dataset.v);c.classList.toggle('on',on);c.setAttribute('aria-pressed',on?'true':'false')});
-  ['ph1','ph2','ph3','ph4','ph5'].forEach(id=>{if(o[id])$(id).checked=true});
   syncAlert();syncFigure();
 }
 
@@ -621,7 +604,6 @@ function collect(){
   NUMS.forEach(([id])=>o[id]=v(id));
   TXT.forEach(([id])=>o[id]=v(id));
   CLOTH.forEach(([id])=>o[id]=v(id));
-  ['ph1','ph2','ph3','ph4','ph5'].forEach(id=>o[id]=$(id).checked);
   return o;
 }
 function buildText(o){
@@ -645,7 +627,8 @@ function buildText(o){
   L.push('- 몸무게: '+v('weight')+'kg');
   L.push('- 신발 사이즈: '+v('shoes')+'mm');
   L.push('');
-  L.push('■ 평소 즐겨 입으시는 옷 사이즈·실측');
+  L.push('■ 평소 즐겨 입으시는 옷 브랜드·사이즈·실측');
+  L.push('- 기존 즐겨 입으시는 브랜드: '+(v('favBrand')||'미입력'));
   L.push('- 평소 상의 사이즈: '+v('topSize'));
   L.push('- 상의 실측: 어깨너비 '+v('t_sh')+'cm · 가슴단면 '+v('t_ch')+'cm · 총장 '+v('t_len')+'cm');
   L.push('- 평소 하의 사이즈: '+v('bottomSize'));
@@ -656,8 +639,9 @@ function buildText(o){
   L.push('- 예산: '+(v('budget')||'미입력'));
   L.push('- 선호 무드·요청: '+(v('memo')||'미입력'));
   L.push('');
-  L.push('■ 사진');
-  L.push('사진 3장(전신 정면·전신 측면·얼굴 정면)은 이어서 보내요.');
+  L.push('■ 개인정보 수집·이용 동의');
+  L.push('- 개인정보 수집·이용: 동의함');
+  L.push('- 입으실 분(부모님) 본인 정보 제공 동의 확인: 확인함');
   return L.join('\n');
 }
 function build(){const o=collect();if(!o)return null;return buildText(o);}
@@ -701,12 +685,8 @@ function setBanner(opt){
 }
 function setLinkedUI(){
   $('leadDefault').hidden=true;$('leadLinked').hidden=false;
-  $('s5DescDefault').hidden=true;$('s5DescLinked').hidden=false;
-  $('s5NoteDefault').hidden=true;$('s5NoteLinked').hidden=false;
   $('sendDescDefault').hidden=true;$('sendDescLinked').hidden=false;
   $('footDefault').hidden=true;$('footLinked').hidden=false;
-  $('s5t').textContent='사진 3장 올리기';
-  $('uplBox').hidden=false;
   $('sendAll').hidden=true;
   $('sendDirect').hidden=false;
   $('kakaoLinked').hidden=false;
@@ -719,56 +699,7 @@ function applyPayload(p){
     const el=document.querySelector('input[name="'+name+'"][value="'+val+'"]');if(el)el.checked=true;
   });
   if(Array.isArray(p.situations))document.querySelectorAll('#situations .chip').forEach(c=>{const on=p.situations.includes(c.dataset.v);c.classList.toggle('on',on);c.setAttribute('aria-pressed',on?'true':'false')});
-  ['ph1','ph2','ph3','ph4','ph5'].forEach(id=>{if(p[id]===true)$(id).checked=true;});
   syncAlert();syncFigure();
-}
-function setSlotState(slot,state,opt){
-  const conf=SLOTS.find(s=>s[0]===slot);if(!conf)return;
-  const label=conf[1],thumbId=conf[3],stateId=conf[4],btnId=conf[5];
-  const st=$(stateId),btn=$(btnId),th=$(thumbId);
-  st.className='upl-state';
-  if(state==='uploading'){st.textContent='올리는 중…';btn.classList.add('busy');btn.textContent='올리는 중';}
-  else if(state==='done'){st.textContent='올렸어요 ✓';st.classList.add('ok');btn.classList.remove('busy');btn.textContent='다시 선택';}
-  else if(state==='server'){st.textContent='이미 올라가 있어요 ✓';st.classList.add('ok');btn.classList.remove('busy');btn.textContent='다시 선택';}
-  else if(state==='error'){st.textContent=(opt&&opt.msg)||'올리지 못했어요. 다시 시도해 주세요.';st.classList.add('err');btn.classList.remove('busy');btn.textContent='다시 선택';}
-  else{st.textContent='아직 안 올렸어요';btn.classList.remove('busy');btn.textContent='선택';}
-  if(state==='done'||state==='server'){
-    th.textContent='';
-    if(opt&&opt.preview){const img=document.createElement('img');img.src=opt.preview;img.alt=label+' 미리보기';th.appendChild(img);}
-    else{th.textContent=label;}
-  }
-}
-function uploadErrMsg(code){
-  if(code==='too_large')return '10MB 이하 사진만 올릴 수 있어요.';
-  if(code==='bad_content_type')return 'JPG·PNG·WEBP 이미지만 올릴 수 있어요.';
-  if(code==='not_found')return '링크를 찾을 수 없어요. 받으신 링크를 다시 확인해 주세요.';
-  return '사진을 올리지 못했어요. 다시 시도해 주세요.';
-}
-async function uploadSlot(slot,file){
-  if(!linked||!linkedCode||!file)return;
-  const conf=SLOTS.find(s=>s[0]===slot);if(!conf)return;
-  const label=conf[1];
-  const type=(file.type||'').toLowerCase();
-  if(['image/jpeg','image/png','image/webp','image/jpg'].indexOf(type)<0){setSlotState(slot,'error',{msg:'JPG·PNG·WEBP 이미지만 올릴 수 있어요.'});return;}
-  if(file.size>MAX_BYTES){setSlotState(slot,'error',{msg:'10MB 이하 사진만 올릴 수 있어요.'});return;}
-  setSlotState(slot,'uploading');
-  try{
-    let r;
-    try{r=await fetch(FN+'/upload-url',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({code:linkedCode,slot:slot,content_type:type,size_bytes:file.size})});}
-    catch(e){throw new Error('네트워크 연결을 확인해 주세요.');}
-    const d=await r.json().catch(()=>null);
-    if(!r.ok||!d||!d.ok)throw new Error(uploadErrMsg(d&&d.error));
-    let put;
-    try{put=await fetch(d.upload_url,{method:'PUT',headers:{'apikey':SBKEY,'content-type':type},body:file});}
-    catch(e){throw new Error('네트워크 연결을 확인해 주세요.');}
-    if(!put.ok)throw new Error('사진을 올리지 못했어요. 다시 시도해 주세요.');
-    uploaded[slot]=true;
-    let preview='';
-    try{preview=URL.createObjectURL(file);}catch(e){}
-    setSlotState(slot,'done',{preview:preview});
-  }catch(e){
-    setSlotState(slot,'error',{msg:(e&&e.message)||'사진을 올리지 못했어요. 다시 시도해 주세요.'});
-  }
 }
 function submitErrMsg(code){
   if(code==='not_found')return '링크를 찾을 수 없어요. 받으신 링크를 다시 확인하시거나 카카오톡 \'미오드모이\' 채널로 문의해 주세요.';
@@ -783,10 +714,30 @@ function showDone(){
   const sub=$('lbSub');sub.hidden=false;sub.textContent='이미 접수된 내용이에요. 고치실 게 있으면 고쳐서 다시 보내 주세요.';
   try{$('doneBox').scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}
 }
+function consentState(){
+  return {a:$('csAgree').checked,p:$('csParent').checked,ok:$('csAgree').checked&&$('csParent').checked};
+}
+function updateGate(){$('gateNote').hidden=consentState().ok;}
+function requireConsent(){
+  const c=consentState();
+  if(c.ok){$('gateNote').hidden=true;return true;}
+  const list=document.querySelector('.consent-list');
+  if(list)list.classList.add('miss');
+  const miss=[];
+  if(!c.a)miss.push('개인정보 수집·이용 동의');
+  if(!c.p)miss.push('부모님 본인 동의 확인');
+  const msg='STEP 5에서 '+miss.join(', ')+'에 체크해 주세요.';
+  const el=$('errMsg');el.hidden=false;el.textContent=msg;
+  showToast(msg);
+  try{$('step5').scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}
+  return false;
+}
 async function sendDirect(){
   if(!linked||!linkedCode||submitting)return;
   const data=collect();
   if(!data)return;
+  if(!requireConsent())return;
+  data.privacy_consent={agreed:true,parents_consent:true,agreed_at:new Date().toISOString(),policy_version:'2026-12-30'};
   submitting=true;
   const btn=$('sendDirect');
   btn.disabled=true;btn.textContent='보내는 중…';
@@ -840,32 +791,25 @@ async function loadLink(){
   if(res.needed_date)subParts.push('옷이 필요한 날짜 · '+fmtDateKor(res.needed_date));
   if(res.status==='submitted')subParts.push('이미 접수된 내용이에요. 고치실 게 있으면 고쳐서 다시 보내 주세요.');
   setBanner({kicker:'MIO DE MOI · 전용 링크',titleParts:[[linkedName+'님',true],[' · '+linkedWho+' 옷 풀코디 사이즈 입력',false]],sub:subParts.join(' / ')});
-  if(Array.isArray(res.photo_slots))res.photo_slots.forEach(s=>{if(uploaded[s]!==undefined){uploaded[s]=true;setSlotState(s,'server');}});
   save();
 }
 
 $('sendAll').addEventListener('click',e=>{
   const text=build();
   if(!text){e.preventDefault();return}
+  if(!requireConsent()){e.preventDefault();return}
   copyText(text);
 });
 $('copyOnly').addEventListener('click',()=>{
   const text=build();
   if(!text)return;
+  if(!requireConsent())return;
   copyText(text);
 });
 $('sendDirect').addEventListener('click',sendDirect);
 $('editAgain').addEventListener('click',()=>{
   $('doneBox').hidden=true;$('sendActions').hidden=false;
   try{$('send').scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}
-});
-SLOTS.forEach(([slot,,fileId])=>{
-  const inp=$(fileId);
-  inp.addEventListener('change',()=>{
-    const f=inp.files&&inp.files[0];
-    if(f)uploadSlot(slot,f);
-    inp.value='';
-  });
 });
 document.querySelectorAll('input[name="who"],input[name="pantsSize"]').forEach(r=>r.addEventListener('change',()=>{
   const g=r.closest('.opt-grid');if(g)g.classList.remove('miss');
@@ -875,7 +819,11 @@ document.querySelectorAll('#situations .chip').forEach(c=>c.addEventListener('cl
   const on=!c.classList.contains('on');c.classList.toggle('on',on);c.setAttribute('aria-pressed',on?'true':'false');save();
 }));
 ALLIDS.forEach(id=>$(id).addEventListener('input',()=>{$(id).classList.remove('miss');save()}));
-['ph1','ph2','ph3','ph4','ph5'].forEach(id=>$(id).addEventListener('change',save));
+['csAgree','csParent'].forEach(id=>$(id).addEventListener('change',()=>{
+  if(consentState().ok){const l=document.querySelector('.consent-list');if(l)l.classList.remove('miss');$('errMsg').hidden=true;}
+  updateGate();
+}));
+updateGate();
 if(urlCode){loadLink();}else{restore();}
 })();
 </script>
