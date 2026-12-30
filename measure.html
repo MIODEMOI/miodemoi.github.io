@@ -41,6 +41,8 @@ ol{margin:0;padding-left:20px;display:grid;gap:4px;font-size:14px}
 .foot{margin:0;font-size:12px;color:var(--muted);line-height:1.7}
 [hidden]{display:none!important}
 .notice{margin:0;background:#fff;border:1px solid #111;padding:13px 15px;font-size:14px;font-weight:600;line-height:1.7}
+.notices{display:grid;gap:8px;min-width:0}
+.notice-sub{margin:0;background:#fffdf0;border:1px dashed #111;border-radius:12px;padding:11px 13px;font-size:13px;font-weight:500;line-height:1.7;color:var(--ink)}.notice-sub a{font-weight:700;border-bottom:1px solid #111;white-space:nowrap;color:#111}
 .pics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .pic{position:relative;aspect-ratio:3/4;border:1.5px dashed #111;background:#fffdf0 center/cover no-repeat;display:flex;align-items:flex-end;justify-content:center;cursor:pointer;color:var(--ink);font-size:13px;font-weight:700}
 .pic input{position:absolute;inset:0;opacity:0;cursor:pointer}
@@ -55,7 +57,8 @@ ol{margin:0;padding-left:20px;display:grid;gap:4px;font-size:14px}
 <h1>측정한 값을<br><mark>한 번에</mark> 보내세요</h1>
 </div>
 <p class="lead">결제해 주셔서 감사해요.<br>측정 가이드를 보고 잰 값을 입력한 뒤,<br>맨 아래 버튼으로 카카오톡에 보내 주세요.</p>
-<p class="notice">📦 결제 후, 집에 줄자와 측정 가이드가<br>도착한 다음에 재서 보내 주시면 돼요.</p>
+<div class="notices"><p class="notice">📦 결제 후, 집에 줄자와 측정 가이드가<br>도착한 다음에 재서 보내 주시면 돼요.</p>
+<p class="notice-sub">(비대면 엄마·아빠 옷 풀코디 큐레이션은 택배 키트 없이 줄자를 준비해 보내드리는 측정법을 보고 입력해 주세요. 바지 사이즈 38 이상은 쇼핑이 어려워요.)<br><a href="parents-measure.html">전용 측정 앱(parents-measure.html) 열기 ›</a></p></div>
 
 <form id="f" novalidate>
 <div class="box" style="margin-bottom:26px">
