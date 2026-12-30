@@ -113,6 +113,12 @@ h2{margin-top:1px;font-size:20px;font-weight:700;letter-spacing:-.03em;line-heig
 .ov-num{fill:#fff;font-family:var(--mark);font-size:26px;font-weight:800;text-anchor:middle}
 .figcap{margin-top:4px;font-size:11.5px;line-height:1.5;color:var(--muted)}
 
+/* garment flat-lay figures */
+.gfig{margin:10px 0 0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 8px 10px;text-align:center}
+.gfig .figwrap{max-width:300px}
+.gfig.pants .figwrap{max-width:230px}
+.gcap{margin-top:6px;font-size:11.5px;line-height:1.6;color:var(--muted);letter-spacing:-.005em}
+
 /* measurement rows */
 .fields{margin-top:6px}
 .mrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-top:1px solid var(--line-2)}
@@ -249,60 +255,60 @@ details.howto[open] summary em:after{content:' ▴'}
       <img class="figimg" src="assets/measure-mom.png" width="640" height="1000" alt="엄마 체형 측정 위치: 1 어깨너비, 2 가슴둘레, 3 허리둘레, 4 엉덩이둘레, 5 허벅지둘레">
       <svg class="figov" viewBox="0 0 640 1000" aria-hidden="true">
         <line x1="462" y1="274" x2="578" y2="274" class="ov-lead"/>
-        <line x1="421" y1="448" x2="578" y2="448" class="ov-lead"/>
-        <line x1="62" y1="498" x2="220" y2="498" class="ov-lead"/>
+        <line x1="431" y1="386" x2="578" y2="386" class="ov-lead"/>
+        <line x1="62" y1="478" x2="220" y2="478" class="ov-lead"/>
         <line x1="453" y1="684" x2="578" y2="684" class="ov-lead"/>
-        <line x1="62" y1="786" x2="194" y2="786" class="ov-lead"/>
+        <line x1="62" y1="736" x2="189" y2="736" class="ov-lead"/>
         <line x1="182" y1="274" x2="457" y2="274" class="ov-line"/>
-        <line x1="223" y1="448" x2="416" y2="448" class="ov-line"/>
-        <line x1="225" y1="498" x2="414" y2="498" class="ov-line"/>
+        <line x1="214" y1="386" x2="426" y2="386" class="ov-line"/>
+        <line x1="225" y1="478" x2="415" y2="478" class="ov-line"/>
         <line x1="191" y1="684" x2="448" y2="684" class="ov-line"/>
-        <line x1="199" y1="786" x2="312" y2="786" class="ov-line"/>
+        <line x1="194" y1="736" x2="316" y2="736" class="ov-line"/>
         <line x1="182" y1="265" x2="182" y2="283" class="ov-tick"/>
         <line x1="457" y1="265" x2="457" y2="283" class="ov-tick"/>
-        <line x1="223" y1="439" x2="223" y2="457" class="ov-tick"/>
-        <line x1="416" y1="439" x2="416" y2="457" class="ov-tick"/>
-        <line x1="225" y1="489" x2="225" y2="507" class="ov-tick"/>
-        <line x1="414" y1="489" x2="414" y2="507" class="ov-tick"/>
+        <line x1="214" y1="377" x2="214" y2="395" class="ov-tick"/>
+        <line x1="426" y1="377" x2="426" y2="395" class="ov-tick"/>
+        <line x1="225" y1="469" x2="225" y2="487" class="ov-tick"/>
+        <line x1="415" y1="469" x2="415" y2="487" class="ov-tick"/>
         <line x1="191" y1="675" x2="191" y2="693" class="ov-tick"/>
         <line x1="448" y1="675" x2="448" y2="693" class="ov-tick"/>
-        <line x1="199" y1="777" x2="199" y2="795" class="ov-tick"/>
-        <line x1="312" y1="777" x2="312" y2="795" class="ov-tick"/>
+        <line x1="194" y1="727" x2="194" y2="745" class="ov-tick"/>
+        <line x1="316" y1="727" x2="316" y2="745" class="ov-tick"/>
         <g><circle cx="602" cy="274" r="21" class="ov-badge"/><text x="602" y="283" class="ov-num">1</text></g>
-        <g><circle cx="602" cy="448" r="21" class="ov-badge"/><text x="602" y="457" class="ov-num">2</text></g>
-        <g><circle cx="38" cy="498" r="21" class="ov-badge"/><text x="38" y="507" class="ov-num">3</text></g>
+        <g><circle cx="602" cy="386" r="21" class="ov-badge"/><text x="602" y="395" class="ov-num">2</text></g>
+        <g><circle cx="38" cy="478" r="21" class="ov-badge"/><text x="38" y="487" class="ov-num">3</text></g>
         <g><circle cx="602" cy="684" r="21" class="ov-badge"/><text x="602" y="693" class="ov-num">4</text></g>
-        <g><circle cx="38" cy="786" r="21" class="ov-badge"/><text x="38" y="795" class="ov-num">5</text></g>
+        <g><circle cx="38" cy="736" r="21" class="ov-badge"/><text x="38" y="745" class="ov-num">5</text></g>
       </svg>
     </div>
     <div class="figwrap" id="figDad" hidden>
       <img class="figimg" src="assets/measure-dad.png" width="640" height="1000" alt="아빠 체형 측정 위치: 1 어깨너비, 2 가슴둘레, 3 허리둘레, 4 엉덩이둘레, 5 허벅지둘레">
       <svg class="figov" viewBox="0 0 640 1000" aria-hidden="true">
         <line x1="473" y1="274" x2="578" y2="274" class="ov-lead"/>
-        <line x1="436" y1="468" x2="578" y2="468" class="ov-lead"/>
-        <line x1="62" y1="520" x2="202" y2="520" class="ov-lead"/>
+        <line x1="441" y1="400" x2="578" y2="400" class="ov-lead"/>
+        <line x1="62" y1="492" x2="205" y2="492" class="ov-lead"/>
         <line x1="450" y1="692" x2="578" y2="692" class="ov-lead"/>
-        <line x1="62" y1="800" x2="194" y2="800" class="ov-lead"/>
+        <line x1="62" y1="765" x2="192" y2="765" class="ov-lead"/>
         <line x1="171" y1="274" x2="468" y2="274" class="ov-line"/>
-        <line x1="208" y1="468" x2="431" y2="468" class="ov-line"/>
-        <line x1="207" y1="520" x2="432" y2="520" class="ov-line"/>
+        <line x1="204" y1="400" x2="436" y2="400" class="ov-line"/>
+        <line x1="210" y1="492" x2="430" y2="492" class="ov-line"/>
         <line x1="194" y1="692" x2="445" y2="692" class="ov-line"/>
-        <line x1="199" y1="800" x2="312" y2="800" class="ov-line"/>
+        <line x1="197" y1="765" x2="317" y2="765" class="ov-line"/>
         <line x1="171" y1="265" x2="171" y2="283" class="ov-tick"/>
         <line x1="468" y1="265" x2="468" y2="283" class="ov-tick"/>
-        <line x1="208" y1="459" x2="208" y2="477" class="ov-tick"/>
-        <line x1="431" y1="459" x2="431" y2="477" class="ov-tick"/>
-        <line x1="207" y1="511" x2="207" y2="529" class="ov-tick"/>
-        <line x1="432" y1="511" x2="432" y2="529" class="ov-tick"/>
+        <line x1="204" y1="391" x2="204" y2="409" class="ov-tick"/>
+        <line x1="436" y1="391" x2="436" y2="409" class="ov-tick"/>
+        <line x1="210" y1="483" x2="210" y2="501" class="ov-tick"/>
+        <line x1="430" y1="483" x2="430" y2="501" class="ov-tick"/>
         <line x1="194" y1="683" x2="194" y2="701" class="ov-tick"/>
         <line x1="445" y1="683" x2="445" y2="701" class="ov-tick"/>
-        <line x1="199" y1="791" x2="199" y2="809" class="ov-tick"/>
-        <line x1="312" y1="791" x2="312" y2="809" class="ov-tick"/>
+        <line x1="197" y1="756" x2="197" y2="774" class="ov-tick"/>
+        <line x1="317" y1="756" x2="317" y2="774" class="ov-tick"/>
         <g><circle cx="602" cy="274" r="21" class="ov-badge"/><text x="602" y="283" class="ov-num">1</text></g>
-        <g><circle cx="602" cy="468" r="21" class="ov-badge"/><text x="602" y="477" class="ov-num">2</text></g>
-        <g><circle cx="38" cy="520" r="21" class="ov-badge"/><text x="38" y="529" class="ov-num">3</text></g>
+        <g><circle cx="602" cy="400" r="21" class="ov-badge"/><text x="602" y="409" class="ov-num">2</text></g>
+        <g><circle cx="38" cy="492" r="21" class="ov-badge"/><text x="38" y="501" class="ov-num">3</text></g>
         <g><circle cx="602" cy="692" r="21" class="ov-badge"/><text x="602" y="701" class="ov-num">4</text></g>
-        <g><circle cx="38" cy="800" r="21" class="ov-badge"/><text x="38" y="809" class="ov-num">5</text></g>
+        <g><circle cx="38" cy="765" r="21" class="ov-badge"/><text x="38" y="774" class="ov-num">5</text></g>
       </svg>
     </div>
     <p class="figcap">그림의 번호 ①~⑤ 위치를 따라 순서대로 재 주세요.</p>
@@ -311,9 +317,9 @@ details.howto[open] summary em:after{content:' ▴'}
   <div class="fields">
     <label class="mrow"><span class="mtxt"><span class="mname"><i>1</i>어깨너비</span><span class="mhint">등 뒤 어깨 끝에서 끝까지, 수평으로</span></span><span class="minp"><input id="shoulder" type="number" step="0.1" inputmode="decimal" placeholder="40"><em>cm</em></span></label>
     <label class="mrow"><span class="mtxt"><span class="mname"><i>2</i>가슴둘레</span><span class="mhint">겨드랑이 바로 아래, 가장 넓은 곳을 한 바퀴</span></span><span class="minp"><input id="chest" type="number" step="0.1" inputmode="decimal" placeholder="92"><em>cm</em></span></label>
-    <label class="mrow"><span class="mtxt"><span class="mname"><i>3</i>허리둘레</span><span class="mhint">배꼽 위, 가장 가는 곳을 한 바퀴</span></span><span class="minp"><input id="waist" type="number" step="0.1" inputmode="decimal" placeholder="80"><em>cm</em></span></label>
+    <label class="mrow"><span class="mtxt"><span class="mname"><i>3</i>허리둘레</span><span class="mhint">배꼽 위, 몸에서 가장 들어간 곳을 한 바퀴</span></span><span class="minp"><input id="waist" type="number" step="0.1" inputmode="decimal" placeholder="80"><em>cm</em></span></label>
     <label class="mrow"><span class="mtxt"><span class="mname"><i>4</i>엉덩이둘레</span><span class="mhint">엉덩이에서 가장 나온 곳을 한 바퀴</span></span><span class="minp"><input id="hip" type="number" step="0.1" inputmode="decimal" placeholder="96"><em>cm</em></span></label>
-    <label class="mrow"><span class="mtxt"><span class="mname"><i>5</i>허벅지둘레</span><span class="mhint">한쪽 허벅지에서 가장 굵은 곳을 한 바퀴</span></span><span class="minp"><input id="thigh" type="number" step="0.1" inputmode="decimal" placeholder="54"><em>cm</em></span></label>
+    <label class="mrow"><span class="mtxt"><span class="mname"><i>5</i>허벅지둘레</span><span class="mhint">가랑이 바로 아래, 허벅지 가장 굵은 위쪽을 한 바퀴 (중앙 X)</span></span><span class="minp"><input id="thigh" type="number" step="0.1" inputmode="decimal" placeholder="54"><em>cm</em></span></label>
   </div>
 
   <p class="subhead">키 · 몸무게 · 신발 사이즈</p>
@@ -337,6 +343,29 @@ details.howto[open] summary em:after{content:' ▴'}
   <label class="tfield"><span>평소 하의 사이즈</span><input id="bottomSize" type="text" placeholder="예: 30 / 32 / L"></label>
 
   <p class="subhead">잘 맞는 상의 1벌 실측</p>
+  <figure class="gfig">
+    <div class="figwrap">
+      <img class="figimg" src="assets/measure-top-flat.png" width="640" height="640" alt="평평하게 편 긴팔 라운드넥 상의 실측 위치: 1 어깨너비, 2 가슴단면, 3 총장">
+      <svg class="figov" viewBox="0 0 640 640" aria-hidden="true">
+        <line x1="461" y1="117" x2="578" y2="117" class="ov-lead"/>
+        <line x1="445" y1="322" x2="578" y2="322" class="ov-lead"/>
+        <line x1="260" y1="510" x2="260" y2="518" class="ov-lead"/>
+        <line x1="184" y1="117" x2="455" y2="117" class="ov-line"/>
+        <line x1="199" y1="322" x2="440" y2="322" class="ov-line"/>
+        <line x1="260" y1="80" x2="260" y2="507" class="ov-line"/>
+        <line x1="184" y1="108" x2="184" y2="126" class="ov-tick"/>
+        <line x1="455" y1="108" x2="455" y2="126" class="ov-tick"/>
+        <line x1="199" y1="313" x2="199" y2="331" class="ov-tick"/>
+        <line x1="440" y1="313" x2="440" y2="331" class="ov-tick"/>
+        <line x1="251" y1="80" x2="269" y2="80" class="ov-tick"/>
+        <line x1="251" y1="507" x2="269" y2="507" class="ov-tick"/>
+        <g><circle cx="602" cy="117" r="21" class="ov-badge"/><text x="602" y="126" class="ov-num">1</text></g>
+        <g><circle cx="602" cy="322" r="21" class="ov-badge"/><text x="602" y="331" class="ov-num">2</text></g>
+        <g><circle cx="260" cy="540" r="21" class="ov-badge"/><text x="260" y="549" class="ov-num">3</text></g>
+      </svg>
+    </div>
+    <figcaption class="gcap">① 어깨 이음선 끝–끝 · ② 겨드랑이 아래 끝–끝 · ③ 목 옆→밑단</figcaption>
+  </figure>
   <div class="fields">
     <label class="mrow"><span class="mtxt"><span class="mname">어깨너비</span><span class="mhint">왼쪽 어깨 이음선 끝 → 오른쪽 끝</span></span><span class="minp"><input id="t_sh" type="number" step="0.1" inputmode="decimal" placeholder="42"><em>cm</em></span></label>
     <label class="mrow"><span class="mtxt"><span class="mname">가슴단면</span><span class="mhint">양쪽 겨드랑이 바로 아래, 끝에서 끝까지</span></span><span class="minp"><input id="t_ch" type="number" step="0.1" inputmode="decimal" placeholder="50"><em>cm</em></span></label>
@@ -344,6 +373,34 @@ details.howto[open] summary em:after{content:' ▴'}
   </div>
 
   <p class="subhead">잘 맞는 바지 1벌 실측</p>
+  <figure class="gfig pants">
+    <div class="figwrap">
+      <img class="figimg" src="assets/measure-pants-flat.png" width="480" height="820" alt="평평하게 편 일자 바지 실측 위치: 1 허리단면, 2 엉덩이단면, 3 밑위, 4 총장">
+      <svg class="figov" viewBox="0 0 480 820" aria-hidden="true">
+        <line x1="366" y1="82" x2="415" y2="82" class="ov-lead"/>
+        <line x1="387" y1="256" x2="415" y2="256" class="ov-lead"/>
+        <line x1="228" y1="268" x2="62" y2="268" class="ov-lead"/>
+        <line x1="315" y1="731" x2="315" y2="739" class="ov-lead"/>
+        <line x1="119" y1="82" x2="360" y2="82" class="ov-line"/>
+        <line x1="98" y1="256" x2="381" y2="256" class="ov-line"/>
+        <line x1="239.5" y1="80" x2="239.5" y2="268" class="ov-line"/>
+        <line x1="315" y1="82" x2="315" y2="728" class="ov-line"/>
+        <line x1="119" y1="73" x2="119" y2="91" class="ov-tick"/>
+        <line x1="360" y1="73" x2="360" y2="91" class="ov-tick"/>
+        <line x1="98" y1="247" x2="98" y2="265" class="ov-tick"/>
+        <line x1="381" y1="247" x2="381" y2="265" class="ov-tick"/>
+        <line x1="230.5" y1="80" x2="248.5" y2="80" class="ov-tick"/>
+        <line x1="230.5" y1="268" x2="248.5" y2="268" class="ov-tick"/>
+        <line x1="306" y1="82" x2="324" y2="82" class="ov-tick"/>
+        <line x1="306" y1="728" x2="324" y2="728" class="ov-tick"/>
+        <g><circle cx="440" cy="82" r="21" class="ov-badge"/><text x="440" y="91" class="ov-num">1</text></g>
+        <g><circle cx="440" cy="256" r="21" class="ov-badge"/><text x="440" y="265" class="ov-num">2</text></g>
+        <g><circle cx="40" cy="268" r="21" class="ov-badge"/><text x="40" y="277" class="ov-num">3</text></g>
+        <g><circle cx="315" cy="762" r="21" class="ov-badge"/><text x="315" y="771" class="ov-num">4</text></g>
+      </svg>
+    </div>
+    <figcaption class="gcap">① 허리 밴드 끝–끝 · ② 가랑이 위 가장 넓은 곳<br>③ 허리→가랑이 · ④ 허리→밑단</figcaption>
+  </figure>
   <div class="fields">
     <label class="mrow"><span class="mtxt"><span class="mname">허리단면</span><span class="mhint">허리 밴드 윗선, 끝에서 끝까지</span></span><span class="minp"><input id="b_w" type="number" step="0.1" inputmode="decimal" placeholder="39"><em>cm</em></span></label>
     <label class="mrow"><span class="mtxt"><span class="mname">엉덩이단면</span><span class="mhint">가랑이보다 조금 위, 가장 넓은 곳 끝에서 끝까지</span></span><span class="minp"><input id="b_h" type="number" step="0.1" inputmode="decimal" placeholder="50"><em>cm</em></span></label>
