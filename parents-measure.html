@@ -724,6 +724,7 @@ function submitErrMsg(code){
 }
 function showDone(info){
   $('sendActions').hidden=true;$('doneBox').hidden=false;$('errMsg').hidden=true;
+  clearTimeout(toastTimer);$('toast').classList.remove('show');
   const now=new Date();
   const hh=String(now.getHours()).padStart(2,'0'),mm=String(now.getMinutes()).padStart(2,'0');
   $('doneT').textContent='정상 접수되었습니다!';
