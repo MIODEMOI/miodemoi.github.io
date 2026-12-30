@@ -151,6 +151,15 @@ img{max-width:100%;display:block;height:auto}
 .band.parents ul.prules li:before{content:'';position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:var(--coral)}
 .band.parents ul.prules li b{font-weight:600;color:var(--ink);margin-right:5px}
 
+/* ---------- parents style mood gallery ---------- */
+.parents .p-mood{display:grid;gap:14px;min-width:0;margin:14px 0 18px}
+.parents .p-mood-grp{min-width:0}
+.parents .p-mood-t{margin:0 0 6px;font-size:11px;font-weight:600;letter-spacing:-.01em;line-height:1.4;color:var(--green)}
+.parents .p-mood-rail{display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;scrollbar-width:none;padding:2px 0}
+.parents .p-mood-rail::-webkit-scrollbar{display:none}
+.parents .p-mood-rail figure{flex:none;margin:0;padding:3px;height:clamp(150px,21vw,215px);background:#FBF9F3;border:1px solid #E8E1D2;border-radius:14px;overflow:hidden;scroll-snap-align:start}
+.parents .p-mood-rail img{display:block;height:100%;width:auto;max-width:none;border-radius:11px}
+
 /* ---------- gift (오늘 뭐 입지?) ---------- */
 .gift{background:var(--mist);padding:clamp(40px,6vw,70px) 0;text-align:center}
 .gift .k{font-family:var(--mark);font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
@@ -257,7 +266,26 @@ sessionStorage.setItem(K,JSON.stringify({utm_source:c(u.get('utm_source')),utm_m
 <div class="band"><button class="bh" aria-expanded="false"><span><em>450,000원~</em><strong>체형분석 + 퍼스널쇼퍼</strong></span><i aria-hidden="true"></i></button><div class="bb"><div class="price"><div class="row"><span>체형분석 + 퍼스널쇼퍼 3시간</span><b><s>510,000</s>450,000</b></div><div class="row"><span>체형분석 + 퍼스널쇼퍼 5시간</span><b><s>750,000</s>630,000</b></div><div class="row"><span>퍼스널 스타일리스트 · 1년 프로그램 (10시간)</span><b><s>1,350,000</s>972,000</b></div></div><ul><li>처음 퍼스널쇼퍼를 이용하시는 분은 여기서 시작해요</li><li>분석은 미오드모이 스튜디오에서 진행</li><li>분석부터 쇼핑, 이후 코디까지 한 번에</li></ul><a class="cta" href="https://naver.me/5CW71ZCo">네이버로 예약하기</a></div></div>
 <div class="band"><button class="bh" aria-expanded="false"><span><em>체형분석 후 이용 · 300,000원~</em><strong>퍼스널쇼퍼</strong></span><i aria-hidden="true"></i></button><div class="bb"><div class="warn"><b>퍼스널쇼퍼는 단독으로 이용할 수 없어요</b>체형을 모른 채 쇼핑하면 결과가 완벽하지 않고, 나중에 혼자 쇼핑할 때 원래의 나로 다시 돌아가요. 그래서 체형분석을 먼저 받으신 분만 이용할 수 있어요.</div><div class="price"><div class="row"><span>3시간</span><b><s>360,000</s>300,000</b></div><div class="row"><span>5시간</span><b><s>600,000</s>480,000</b></div><div class="row"><span>10시간</span><b><s>1,200,000</s>822,000</b></div><div class="row"><span>1시간 <em class="tag">추가 구매</em><small>3시간(3회) 이상 구입 고객님 추가 시</small></span><b>120,000</b></div></div><ul><li>처음이라면 위의 "체형분석 + 퍼스널쇼퍼"로 시작하세요</li><li>예산에 맞춰 온라인·오프라인으로 함께 쇼핑</li><li>오프라인 1회 2시간, 온라인 1회 1시간 차감</li><li>이용 고객 모두 전용 앱 "오늘 뭐 입지?" 제공</li><li>1시간(1회) 구입은 3시간(3회) 이상 구입 고객님이 추가로 구입하실 때만 가능해요</li></ul><a class="cta" href="https://naver.me/5CW71ZCo">네이버로 예약하기</a></div></div>
 <div class="band"><button class="bh" aria-expanded="false"><span><em>120,000원</em><strong>비대면 체형·얼굴형 분석</strong></span><i aria-hidden="true"></i></button><div class="bb"><div class="price"><div class="row"><span>비대면 체형·얼굴형 분석 (부가세 포함)</span><b>120,000</b></div></div><ul><li>부산 외 지역 고객 전용</li><li>줄자·측정 가이드 택배 → 카톡으로 측정값·사진 → 7~10일 뒤 결과 링크</li></ul><a class="mini" href="bodycheck.html">줄자로 내 체형부터 무료로 확인해 보기 ›</a><a class="cta" href="https://smartstore.naver.com/miodemoi/products/13864990147">스마트스토어에서 구매</a></div></div>
-<div class="band parents" id="parents"><button class="bh" aria-expanded="true"><span><em>비대면 · 120,000원</em><strong>[비대면] 엄마·아빠 옷 풀코디 큐레이션</strong></span><i aria-hidden="true"></i></button><div class="bb"><div class="warn"><b>방문 없이, 부모님 1세트</b>4층 계단이나 지역·일정 때문에 스튜디오 방문이 어려운 부모님을 위한 비대면 프로그램이에요. 18년 패션 현장 경력의 대표가 직접 정리해요. 대면 퍼스널쇼퍼와는 별도로, <strong>아우터 + 이너 + 팬츠 + 신발</strong> 풀 코디 1세트와 바로 구매하실 수 있는 링크 리포트를 드려요.</div><div class="price"><div class="row"><span>엄마·아빠 옷 풀코디 큐레이션 (1인 기준)</span><b>120,000</b></div></div><ul><li>구성 — 아우터 + 이너 + 팬츠 + 신발 · 풀 코디 1세트</li><li>기간 — 옷이 필요한 날짜로부터 최소 20일 전에 연락해 주세요.</li><li>결과물 — 바로 구매하실 수 있는 링크 리포트</li><li>상황 — 효도·생신 선물, 상견례, 결혼식, 일상 외출복까지</li><li>의류 구매 비용은 별도예요</li></ul><div class="warn"><b>접수 방법</b><ol class="psteps"><li>예약이 완료되면 카카오톡에서 <strong>'미오드모이'</strong> 채널을 검색해 채널추가해 주세요.</li><li>채널로 <strong>사이즈 재는 방법 앱</strong>을 보내드리니 입력만 하시면 돼요.</li><li>앱에 <strong>키·몸무게, 평소 즐겨 입으시는 브랜드, 상의·하의 사이즈와 실측</strong>을 입력해 주세요.</li><li><strong>개인정보 수집·이용 동의</strong>를 체크하고 <strong>입력 내용을 복사</strong>해 카카오톡 채널 대화방으로 보내 주세요.</li></ol></div><div class="warn caution"><b>준비물 · 유의 사항</b><ul class="prules"><li><b>줄자</b>택배 키트는 보내지 않아요. 집에 있는 줄자가 필요해요.</li><li><b>측정법</b>보내드리는 사이즈 측정법을 보고 사이즈를 보내주세요.</li><li><b>평소 옷</b>평소 즐겨 입으시는 브랜드와 옷의 사이즈·실측 사이즈도 함께 보내주세요.</li><li><b>바지 사이즈</b>부모님 바지 사이즈가 38 이상인 경우에는 쇼핑이 어려워요.</li></ul></div><a class="mini" href="parents-measure.html">전용 측정 앱(parents-measure.html) 열기 ›</a><a class="cta" href="https://open.kakao.com/o/scwBObIi">카카오톡 '미오드모이' 채널로 문의·신청</a></div></div><ul><li>구성 — 아우터 + 이너 + 팬츠 + 신발 · 풀 코디 1세트</li><li>기간 — 옷이 필요한 날짜로부터 최소 20일 전에 연락해 주세요.</li><li>결과물 — 바로 구매하실 수 있는 링크 리포트</li><li>상황 — 효도·생신 선물, 상견례, 결혼식, 일상 외출복까지</li><li>의류 구매 비용은 별도예요</li></ul><div class="warn"><b>접수 방법</b>결제 후 비대면 양식(miodemoi.shop/measure.html)으로 부모님 신체 치수·평소 즐겨 입으시는 브랜드·잘 맞는 옷 실측을 보내 주세요. 주문자 이름·치수는 실제 입으실 부모님 기준으로 입력하고, 상황(일상·생신·상견례·결혼식 등)과 예산은 스타일 메모 칸에 적어 주세요.</div><a class="mini" href="measure.html">비대면 측정 양식(measure.html) 열기 ›</a><a class="cta" href="https://open.kakao.com/o/scwBObIi">카카오톡으로 문의·신청</a></div></div>
+<div class="band parents" id="parents"><button class="bh" aria-expanded="true"><span><em>비대면 · 120,000원</em><strong>[비대면] 엄마·아빠 옷 풀코디 큐레이션</strong></span><i aria-hidden="true"></i></button><div class="bb"><div class="warn"><b>방문 없이, 부모님 1세트</b>4층 계단이나 지역·일정 때문에 스튜디오 방문이 어려운 부모님을 위한 비대면 프로그램이에요. 18년 패션 현장 경력의 대표가 직접 정리해요. 대면 퍼스널쇼퍼와는 별도로, <strong>아우터 + 이너 + 팬츠 + 신발</strong> 풀 코디 1세트와 바로 구매하실 수 있는 링크 리포트를 드려요.</div><div class="p-mood" aria-label="스타일 무드">
+<div class="p-mood-grp">
+<p class="p-mood-t">엄마 룩 무드</p>
+<div class="p-mood-rail">
+<figure><img src="assets/parents-style-04.jpg" width="720" height="1381" alt="엄마 룩 무드 — 브라운 체크 블레이저와 차콜 롱스커트, 그린 삭스, 블랙 로퍼" loading="lazy" decoding="async"></figure>
+<figure><img src="assets/parents-style-05.jpg" width="720" height="1108" alt="엄마 룩 무드 — 다크 그레이 니트와 라이트 그레이 트라우저, 패턴 스카프" loading="lazy" decoding="async"></figure>
+<figure><img src="assets/parents-style-06.jpg" width="720" height="1344" alt="엄마 룩 무드 — 그레이 카디건과 그레이 스카프, 카멜 팬츠, 브라운 로퍼" loading="lazy" decoding="async"></figure>
+<figure><img src="assets/parents-style-07.jpg" width="720" height="1167" alt="엄마 룩 무드 — 그레이 니트 세트와 펄 목걸이, 블랙 앵클 스트랩 플랫" loading="lazy" decoding="async"></figure>
+<figure><img src="assets/parents-style-08.jpg" width="720" height="956" alt="엄마 룩 무드 — 네이비 트렌치와 라이트 블루 니트, 블루 스카프" loading="lazy" decoding="async"></figure>
+</div>
+</div>
+<div class="p-mood-grp">
+<p class="p-mood-t">아빠 룩 무드</p>
+<div class="p-mood-rail">
+<figure><img src="assets/parents-style-01.jpg" width="411" height="594" alt="아빠 룩 무드 — 네이비 블레이저와 검정 티, 인디고 진, 브라운 스웨이드 슈즈" loading="lazy" decoding="async"></figure>
+<figure><img src="assets/parents-style-02.jpg" width="720" height="1279" alt="아빠 룩 무드 — 아이보리 카디건과 화이트 셔츠, 네이비 와이드 슬랙스" loading="lazy" decoding="async"></figure>
+<figure><img src="assets/parents-style-03.jpg" width="650" height="1155" alt="아빠 룩 무드 — 아이보리 니트 폴로와 베이지 치노, 브라운 스웨이드 슈즈" loading="lazy" decoding="async"></figure>
+</div>
+</div>
+</div><div class="price"><div class="row"><span>엄마·아빠 옷 풀코디 큐레이션 (1인 기준)</span><b>120,000</b></div></div><ul><li>구성 — 아우터 + 이너 + 팬츠 + 신발 · 풀 코디 1세트</li><li>기간 — 옷이 필요한 날짜로부터 최소 20일 전에 연락해 주세요.</li><li>결과물 — 바로 구매하실 수 있는 링크 리포트</li><li>상황 — 효도·생신 선물, 상견례, 결혼식, 일상 외출복까지</li><li>의류 구매 비용은 별도예요</li></ul><div class="warn"><b>접수 방법</b><ol class="psteps"><li>예약이 완료되면 카카오톡에서 <strong>'미오드모이'</strong> 채널을 검색해 채널추가해 주세요.</li><li>채널로 <strong>사이즈 재는 방법 앱</strong>을 보내드리니 입력만 하시면 돼요.</li><li>앱에 <strong>키·몸무게, 평소 즐겨 입으시는 브랜드, 상의·하의 사이즈와 실측</strong>을 입력해 주세요.</li><li><strong>개인정보 수집·이용 동의</strong>를 체크하고 <strong>입력 내용을 복사</strong>해 카카오톡 채널 대화방으로 보내 주세요.</li></ol></div><div class="warn caution"><b>준비물 · 유의 사항</b><ul class="prules"><li><b>줄자</b>택배 키트는 보내지 않아요. 집에 있는 줄자가 필요해요.</li><li><b>측정법</b>보내드리는 사이즈 측정법을 보고 사이즈를 보내주세요.</li><li><b>평소 옷</b>평소 즐겨 입으시는 브랜드와 옷의 사이즈·실측 사이즈도 함께 보내주세요.</li><li><b>바지 사이즈</b>부모님 바지 사이즈가 38 이상인 경우에는 쇼핑이 어려워요.</li></ul></div><a class="mini" href="parents-measure.html">전용 측정 앱(parents-measure.html) 열기 ›</a><a class="cta" href="https://open.kakao.com/o/scwBObIi">카카오톡 '미오드모이' 채널로 문의·신청</a></div></div>
 </div>
 </section>
 
