@@ -458,6 +458,23 @@ footer .f-tel{border-bottom:1px solid #CFCEC9;color:var(--ink-2)}
   .parents-grid{grid-template-columns:1fr;gap:16px}
   .parents-cta .btn,.parents-cta .btn-line{width:100%}
 }
+/* ---------- entry cards : 전문직 · 크리에이터 ---------- */
+.entry-band{margin-top:clamp(32px,4vw,52px);padding-top:clamp(20px,2.4vw,30px);border-top:1px solid var(--ink)}
+.entry-band .h3{margin-top:10px;font-size:clamp(16px,1.5vw,19px);font-weight:500;letter-spacing:-.02em;line-height:1.45;color:var(--ink)}
+.entry-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.5vw,18px);margin-top:clamp(14px,1.8vw,20px)}
+.entry-card{position:relative;display:flex;flex-direction:column;gap:4px;padding:clamp(18px,2vw,26px);background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--ac);transition:border-color .2s,background .2s}
+.entry-card:hover{background:#FBF9F3;border-color:#D9D7D1;border-top-color:var(--ac)}
+.ec-exec{--ac:var(--green)}
+.ec-creator{--ac:var(--coral)}
+.ec-label{font-size:9.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)}
+.ec-title{margin-top:6px;font-size:clamp(15px,1.4vw,18px);font-weight:600;letter-spacing:-.02em;line-height:1.4;color:var(--ink)}
+.ec-desc{margin-top:2px;font-size:12.5px;line-height:1.65;color:var(--muted)}
+.ec-go{margin-top:14px;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;letter-spacing:.01em;color:var(--ink)}
+.ec-go .ar{color:var(--ac);font-size:11px}
+@media (max-width:720px){
+  .entry-grid{grid-template-columns:1fr}
+}
+
 /* ---------- responsive ---------- */
 @media (max-width:1080px){
   .about-grid,.color-grid,.book-block{grid-template-columns:1fr;gap:clamp(26px,3.6vw,40px)}
@@ -928,6 +945,25 @@ sessionStorage.setItem(K,JSON.stringify({utm_source:c(u.get('utm_source')),utm_m
       <figure><img src="assets/landing/hair-ref.jpg" alt="추천 헤어스타일 사진 모음 화면 — 사진과 문구는 블러 처리" width="780" height="1300" loading="lazy"><figcaption><b>헤어스타일 추천</b>얼굴형에 맞춘 헤어 컷</figcaption></figure>
     </div>
   </div>
+
+  <div class="entry-band" aria-labelledby="entryT">
+    <p class="sec-index"><span class="idx">+</span>For Professionals &amp; Creators</p>
+    <h3 class="h3" id="entryT">전문직과 채널 운영자를 위한 안내는 따로 정리했습니다.</h3>
+    <div class="entry-grid">
+      <a class="entry-card ec-exec" href="executive.html">
+        <span class="ec-label">Professionals</span>
+        <strong class="ec-title">의사·변호사·사업가·임원</strong>
+        <span class="ec-desc">상담실·법정·프로필 앞의 신뢰감</span>
+        <span class="ec-go">전문직 이미지 컨설팅 <span class="ar">→</span></span>
+      </a>
+      <a class="entry-card ec-creator" href="creator.html">
+        <span class="ec-label">Creators</span>
+        <strong class="ec-title">유튜버·채널 운영자</strong>
+        <span class="ec-desc">카메라에 담기는 상반신 기준</span>
+        <span class="ec-go">크리에이터 안내 <span class="ar">→</span></span>
+      </a>
+    </div>
+  </div>
 </div></section>
 
 <section id="look" class="sec sec-tint"><div class="wrap">
@@ -1184,6 +1220,8 @@ sessionStorage.setItem(K,JSON.stringify({utm_source:c(u.get('utm_source')),utm_m
       <a href="terms.html">이용약관·환불 규정</a>
       <a href="privacy.html">개인정보 처리방침</a>
       <a href="guide.html">이용가이드</a>
+      <a href="executive.html">전문직 안내</a>
+      <a href="creator.html">크리에이터 안내</a>
       <a href="visit.html">방문 전 확인</a>
       <a href="class-guide.html">수업 안내</a>
       <a href="https://www.instagram.com/miodemoi_official">인스타그램</a>
