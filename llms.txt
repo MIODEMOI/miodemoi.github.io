@@ -76,3 +76,5 @@
 - 크리에이터 안내 (Creator — 유튜버·채널 운영자 1:1 이미지 컨설팅): https://miodemoi.shop/creator.html
 - 이용약관·환불 규정 (Terms): https://miodemoi.shop/terms.html
 - 개인정보 처리방침 (Privacy): https://miodemoi.shop/privacy.html
+
+Full version: https://miodemoi.shop/llms-full.txt
